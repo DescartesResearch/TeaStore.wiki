@@ -2,7 +2,7 @@
 
 The Pet Supply Store is a micro-service reference and test application developed by the Descartes Research Group at the University of Würzburg. The Pet Supply Store emulates a basic web store for automatically generated, fictitious pet supplies. It is a Java application designed to run in any Java container environment, but primarily tested with Apache Tomcat.
 
-The Pet Supply Store is a distributed micro-service application featuring five distinct services plus a registry. Each service may be replicated without limit and deployed on separate devices as desired. Services communicated using REST and using the Netflix "[Ribbon](https://github.com/Netflix/ribbon)" client side load balancer.
+The Pet Supply Store is a distributed micro-service application featuring five distinct services plus a registry. Each service may be replicated without limit and deployed on separate devices as desired. Services communicate using REST and using the Netflix "[Ribbon](https://github.com/Netflix/ribbon)" client side load balancer.
 
 The Pet Supply Store is designed to be a reference / test application to be used in benchmarks and tests. Some of its envisioned use-cases are:
 * Testing performance model extractors and predictors for distributed applications
