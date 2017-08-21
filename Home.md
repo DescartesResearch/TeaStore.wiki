@@ -14,7 +14,7 @@ The Pet Supply Store is designed to be a reference / test application to be used
 To get started, we recommend running the Pet Supply Store in an environment of your choice. We offer three ways of deploying and running the Pet Supply Store:
 * Run Pet Supply Store Container(s) using Docker (Recommended)
 * Deploy the Pet Supply Store in one or several Java Application Container(s)
-* Setup and run the Pet Supply Store Development Environment
+* [Setup and run the Pet Supply Store Development Environment](Getting-Started#setup-and-run-the-pet-supply-store-development-environment)
 
 ## Pet Supply Store Architecture and Services
 The Pet Supply Store is a micro-service based web application. It features five distinct services and is specifically desined to allow each service to be replicated as desired without functional constraints. Services communicate with each other using Netfix's client side load balancer [Ribbon](https://github.com/Netflix/ribbon). The five servies are as follows:
