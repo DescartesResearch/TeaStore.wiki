@@ -30,7 +30,7 @@ Note that the Pet Supply Store does not feature a front-end load balancer for th
 
 To use the Pet Supply Store for benchmarking and/or testing, one usually needs at least a load generator. More commonly, a testing harness with integrated load generation is employed. In addition, some instrumentation may be required or useful.
 
-Also note our general comments on testing and benchmarking using the Pet Supply Store.
+Also note our general comments on [testing and benchmarking using the Pet Supply Store](Testing-and-Benchmarking).
 
 ### Testing Harness / Load Generator
 
@@ -41,6 +41,6 @@ The following testing harnesses have been tested for use with the Pet Supply Sto
 
 ### Instrumenting the Pet Supply Store
 
-In theory, the Pet Supply Store can be instrumented with any application monitoring solution. You can, of course, also clone the repository and instrument the code yourself (see Setting up the Development Environment).
+In theory, the Pet Supply Store can be instrumented with any application monitoring solution. You can, of course, also clone the repository and instrument the code yourself (see [Setting up the Development Environment](Getting-Started#setup-and-run-the-pet-supply-store-development-environment)).
 
 For using an application monitoring solution, we recommend using [Kieker](http://kieker-monitoring.net). We provide pre-packaged Docker containers already running Kieker alongside the Pet Supply Store. You can find a description of how to run and use them in our Getting Started Section (TODO).
