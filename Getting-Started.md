@@ -12,11 +12,11 @@ TODO
 
 The Pet Supply Store is built to Java WARs, which can be deployed on any Java application container with support for Java Servlet 3.1. It has been primarily tested on Tomcat 8.5, which is the recommended container to use. The Pet Supply Store has six WARs, one for each of the five services and one for the registry.
 
-Generally, different services may be co-located in the same application container or be distributed across multiple application server instances as desired. However, multiple instances of the same service must be distributed and can not run in the same application container.
+Generally, different services may be co-located in the same application container or be distributed across multiple application server instances as desired. However, multiple instances of the same service must be distributed and can not run in the same application container. At least one instance of each service must be running at any time for the Pet Supply Store to remain functional.
 
 ## 1. Running in a Single Container
 
-To run the Pet Supply Store in a single container, simply deploy all the WARs on that container and start it. The services will always assume that the registry runs locally on port 8080, unless otherwise configured.
+To run the Pet Supply Store in a single container, simply deploy all the WARs on that container and start it. The services will always assume that the registry runs locally on port 8080, unless otherwise configured. If the port is not 8080, specify the Java environment variable as documented below for the multiple container setup.
 
 ## 2. Running on Multiple Containers
 
@@ -37,7 +37,7 @@ Usually, we use the Tomcat's root _context.xml_ for specifying the environment v
             type="java.lang.String" override="false"/>
     </Context>
 
-Note that the Pet Supply Store's registry is simple on purpose and does not require any special configuration. However, it is always recommended to start the container with the registry first before any other services are started.
+Note that the Pet Supply Store's registry is simple on purpose and does not require any special configuration. However, it is always recommended to start the container with the registry first before any other services are started. Other containers may be started and stopped (using an orderly shutdown) at any time during run-time, as long as at least one instance of each service remains active. The registry will also detect services failures when they miss sending their heartbeat.
 
 # Setup and Run the Pet Supply Store Development Environment
 
