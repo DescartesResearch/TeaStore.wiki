@@ -22,7 +22,7 @@ To run the Pet Supply Store in a single container, simply deploy all the WARs on
 
 When running the Pet Supply Store on multiple containers, each container must be configured so that services can register with the registry.  This is done by setting Java environment variables. In a tomcat environment, this can be achieved using the _context.xml_. We allow specification of the following environment variables:
 * _servicePort_ : The port under which the services in the container are reachable.
-* _registryURL_ : Url of the registry. Services in this container will use this URL to register.
+* _registryURL_ : Url of the registry service's REST endpoint. Services in this container will use this URL to register.
 
 Usually, we use the Tomcat's root _context.xml_ for specifying the environment variables, as they are the same for all services on this Tomcat. Below is an example _context.xml_ that configures a Tomcat that runs on port 8081 and registers its services on another container running on localhost at port 8080:
 
