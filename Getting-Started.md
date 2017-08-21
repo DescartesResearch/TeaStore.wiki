@@ -14,17 +14,17 @@ The Pet Supply Store is built to Java WARs, which can be deployed on any Java ap
 
 Generally, different services may be co-located in the same application container or be distributed across multiple application server instances as desired. However, multiple instances of the same service must be distributed and can not run in the same application container.
 
-## Running in a Single Container
+## 1. Running in a Single Container
 
 To run the Pet Supply Store in a single container, simply deploy all the WARs on that container and start it. The services will always assume that the registry runs locally on port 8080, unless otherwise configured.
 
-## Running on multiple Containers
+## 2. Running on multiple Containers
 
-When running the Pet Supply Store on multiple containers, each container must be configured so that services can register with the registry.  This is done by setting Java environment variables. In a tomcat environment, this can be achieved using the context.xml. We allow specification of the following environment variables:
+When running the Pet Supply Store on multiple containers, each container must be configured so that services can register with the registry.  This is done by setting Java environment variables. In a tomcat environment, this can be achieved using the _context.xml_. We allow specification of the following environment variables:
 * _servicePort_ : The port under which the services in the container are reachable.
 * _registryURL_ : Url of the registry. Services in this container will use this URL to register.
 
-Example config.xml that configures a Tomcat that runs on port 8081 and registers its services on another container running on localhost at port 8080:
+Usually, we use the Tomcat's root _context.xml_ for specifying the environment variables, as they are the same for all services on this Tomcat. Below is an example _context.xml_ that configures a Tomcat that runs on port 8081 and registers its services on another container running on localhost at port 8080:
 
     <?xml version="1.0" encoding="UTF-8"?>
     <Context>
@@ -37,7 +37,7 @@ Example config.xml that configures a Tomcat that runs on port 8081 and registers
             type="java.lang.String" override="false"/>
     </Context>
 
-TODO
+Note that the Pet Supply Store's registry is simple on purpose and does not require any special configuration. However, it is always recommended to start the container with the registry first before any other services are started.
 
 # Setup and Run the Pet Supply Store Development Environment
 
