@@ -9,6 +9,34 @@ To get started, we recommend running the Pet Supply Store in an environment of y
 TODO
 
 # Deploy the Pet Supply Store in Java Application Container(s)
+
+The Pet Supply Store is built to Java WARs, which can be deployed on any Java application container with support for Java Servlet 3.1. It has been primarily tested on Tomcat 8.5, which is the recommended container to use. The Pet Supply Store has six WARs, one for each of the five services and one for the registry.
+
+Generally, different services may be co-located in the same application container or be distributed across multiple application server instances as desired. However, multiple instances of the same service must be distributed and can not run in the same application container.
+
+## Running in a Single Container
+
+To run the Pet Supply Store in a single container, simply deploy all the WARs on that container and start it. The services will always assume that the registry runs locally on port 8080, unless otherwise configured.
+
+## Running on multiple Containers
+
+When running the Pet Supply Store on multiple containers, each container must be configured so that services can register with the registry.  This is done by setting Java environment variables. In a tomcat environment, this can be achieved using the context.xml. We allow specification of the following environment variables:
+* _servicePort_ : The port under which the services in the container are reachable.
+* _registryURL_ : Url of the registry. Services in this container will use this URL to register.
+
+Example config.xml that configures a Tomcat that runs on port 8081 and registers its services on another container running on localhost at port 8080:
+
+    <?xml version="1.0" encoding="UTF-8"?>
+    <Context>
+    
+        <!-- Default configuration and other configuration values here.    -->
+
+        <Environment name="servicePort" value="8081"
+            type="java.lang.String" override="false"/>
+        <Environment name="registryURL" value="http://localhost:8080/tools.descartes.petstore.registry/rest/services/"
+            type="java.lang.String" override="false"/>
+    </Context>
+
 TODO
 
 # Setup and Run the Pet Supply Store Development Environment
