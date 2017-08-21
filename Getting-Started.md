@@ -18,7 +18,7 @@ Generally, different services may be co-located in the same application containe
 
 To run the Pet Supply Store in a single container, simply deploy all the WARs on that container and start it. The services will always assume that the registry runs locally on port 8080, unless otherwise configured.
 
-## 2. Running on multiple Containers
+## 2. Running on Multiple Containers
 
 When running the Pet Supply Store on multiple containers, each container must be configured so that services can register with the registry.  This is done by setting Java environment variables. In a tomcat environment, this can be achieved using the _context.xml_. We allow specification of the following environment variables:
 * _servicePort_ : The port under which the services in the container are reachable.
