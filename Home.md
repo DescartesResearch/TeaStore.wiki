@@ -1,4 +1,4 @@
-The Pet Supply Store is a micro-service reference and test application developed by the Descartes Research Group at the University of Würzburg. The Pet Supply Store emulates a basic web store for automatically generated, fictitious pet supplies. It is primarily a test application, so it also features UI elements for database generation and service resetting. 
+The Pet Supply Store is a micro-service reference and test application developed by the Descartes Research Group at the University of Würzburg. The Pet Supply Store emulates a basic web store for automatically generated, fictitious pet supplies. As it is primarily a test application, it features UI elements for database generation and service resetting in addition to the store itself. 
 
 The Pet Supply Store is a distributed micro-service application featuring five distinct services plus a registry. Each service may be replicated without limit and deployed on separate devices as desired. Services communicate using REST and using the Netflix "[Ribbon](https://github.com/Netflix/ribbon)" client side load balancer.
 
@@ -29,6 +29,8 @@ Note that the Pet Supply Store does not feature a front-end load balancer for th
 ## Using the Pet Supply Store for Testing and Benchmarking
 
 To use the Pet Supply Store for benchmarking and/or testing, one usually needs at least a load generator. More commonly, a testing harness with integrated load generation is employed. In addition, some instrumentation may be required or useful.
+
+Also note our general comments on testing and benchmarking using the Pet Supply Store.
 
 ### Testing Harness / Load Generator
 
