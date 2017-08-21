@@ -11,7 +11,7 @@ TODO
 # Deploy the Pet Supply Store in Java Application Container(s)
 TODO
 
-# Setup and run the Pet Supply Store Development Environment
+# Setup and Run the Pet Supply Store Development Environment
 
 The Pet Supply Store is developed using the Eclipse IDE and built using Maven. Following, we describe how to setup an Eclipse development environment and Tomcat 8.5 Container for developing, running, and testing the Pet Supply Store.
 
