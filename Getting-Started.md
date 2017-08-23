@@ -18,7 +18,7 @@ Generally, different services may be co-located in the same application containe
 
 To run the Pet Supply Store in a single container, simply deploy all the WARs on that container and start it. The services will always assume that the registry runs locally on port 8080, unless otherwise configured. If the port is not 8080, specify the Java environment variable as documented below for the multiple container setup.
 
-The Pet supply store requires a running and configured MySQL/MariaDB database ase detailed below in [3. Database configuration](#). Note that the container must have a working MySQL/MariaDB driver installed, the driver is not provided with the services.
+The Pet supply store requires a running and configured MySQL/MariaDB database ase detailed below in [3. Database configuration](#3-database-configuration). Note that the container must have a working MySQL/MariaDB driver installed, the driver is not provided with the services.
 
 ## 2. Running on Multiple Containers
 
@@ -52,7 +52,7 @@ Note that the Pet Supply Store's registry is simple on purpose and does not requ
 
 ## 3. Database configuration
 
-The Pet Supply Store's persistence services use a MySQL/MariaDB database. The database host and port must be configured in the Java environemnt of all containers running persistence services (unless it's localhost:3306). The Pet Supply Store then expects the MySQL/MariaDB database to have a database named "_petsupplydb_" that can be accessed with the user "_petsupplyuser_" using the password "_petsupplypassword_". The store automatically creates the required tables and resets them using the web UI.
+The Pet Supply Store's persistence services use a MySQL/MariaDB database. The database host and port must be configured in the Java environemnt of all containers running persistence services (unless it's localhost:3306). In addition, all containers running persistence services must have a MySQL/MariaDB driver installed. The Pet Supply Store then expects the MySQL/MariaDB database to have a database named "_petsupplydb_" that can be accessed with the user "_petsupplyuser_" using the password "_petsupplypassword_". The store automatically creates the required tables and resets them using the web UI.
 
 To summarize, Database settings:
 * Default Host: **localhost**; can be changed in Java environment (_context.xml_)
