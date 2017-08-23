@@ -183,6 +183,6 @@ package them in a separate folder. There are a lot of libraries there. A common
 practice is copying the auto-downloaded Maven libraries from the Maven working
 directory after running "mvn clean:verify".
 
-## 4. Database Setup
+## 4. Database in Development Environment
 
 When running in Eclipse, the persistence service is configured to use an in-memory HyperSQL database. No database configuration is required.
