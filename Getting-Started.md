@@ -48,6 +48,17 @@ Usually, we use the Tomcat's root _context.xml_ for specifying the environment v
 
 Note that the Pet Supply Store's registry is simple on purpose and does not require any special configuration. However, it is always recommended to start the container with the registry first before any other services are started. Other containers may be started and stopped (using an orderly shutdown) at any time during run-time, as long as at least one instance of each service remains active. The registry will also detect services failures when they miss sending their heartbeat.
 
+### Database configuration
+
+The Pet Supply Store's persistence services use a MySQL/MariaDB database. The database host and port must be configured in the Java environemnt of all containers running persistence services (unless it's localhost:3306). The Pet Supply Store then expects the MySQL/MariaDB database to have a database named "_petsupplydb_" that can be accessed with the user "_petsupplyuser_" using the password "_petsupplypassword_". The store automatically creates the required tables and resets them using the web UI.
+
+To summarize, Database settings:
+* Default Host: *localhost*; can be changed in Java environment (_context.xml_)
+* Default Port: *3306*; can be changed in Java environment (_context.xml_)
+* Database name: *petsupplydb*
+* Database user: *petsupplyuser*
+* Database password: *petsupplypassword*
+
 # Setup and Run the Pet Supply Store Development Environment
 
 The Pet Supply Store is developed using the Eclipse IDE and built using Maven. Following, we describe how to setup an Eclipse development environment and Tomcat 8.5 Container for developing, running, and testing the Pet Supply Store.
