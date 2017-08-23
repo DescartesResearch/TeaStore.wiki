@@ -20,9 +20,11 @@ To run the Pet Supply Store in a single container, simply deploy all the WARs on
 
 ## 2. Running on Multiple Containers
 
-When running the Pet Supply Store on multiple containers, each container must be configured so that services can register with the registry.  This is done by setting Java environment variables. In a tomcat environment, this can be achieved using the _context.xml_. We allow specification of the following environment variables:
-* _servicePort_ : The port under which the services in the container are reachable.
+When running the Pet Supply Store on multiple containers, each container must be configured so that services can register with the registry. This is done by setting Java environment variables. In a Tomcat environment, this can be achieved using the _context.xml_. We also use the Java environment for configuring additional properties, such as database location. Specifically, we allow specification of the following environment variables:
+* _servicePort_ : The port under which the services in this container are reachable.
 * _registryURL_ : Url of the registry service's REST endpoint. Services in this container will use this URL to register.
+* *OPTIONAL* _databaseHost_ : Hostname for the server running the MySQL/MariaDB database. Specify this if database is not running on localhost.
+* *OPTIONAL* _databasePort_ : Port for the MySQL/MariaDB database. Specify this if database is not running on 3306.
 
 Usually, we use the Tomcat's root _context.xml_ for specifying the environment variables, as they are the same for all services on this Tomcat. Below is an example _context.xml_ that configures a Tomcat that runs on port 8081 and registers its services on another container running on localhost at port 8080:
 
@@ -31,9 +33,16 @@ Usually, we use the Tomcat's root _context.xml_ for specifying the environment v
     
         <!-- Default configuration and other configuration values here.    -->
 
+        <!-- Service registration settings, almost always required. -->
         <Environment name="servicePort" value="8081"
             type="java.lang.String" override="false"/>
         <Environment name="registryURL" value="http://localhost:8080/tools.descartes.petstore.registry/rest/services/"
+            type="java.lang.String" override="false"/>
+
+        <!-- Database settings, specify if not localhost:3306 -->
+        <Environment name="databaseHost" value="10.0.1.1"
+            type="java.lang.String" override="false"/>
+        <Environment name="databasePort" value="33003"
             type="java.lang.String" override="false"/>
     </Context>
 
