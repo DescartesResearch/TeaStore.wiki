@@ -25,8 +25,8 @@ The Pet supply store requires a running and configured MySQL/MariaDB database as
 When running the Pet Supply Store on multiple containers, each container must be configured so that services can register with the registry. This is done by setting Java environment variables. In a Tomcat environment, this can be achieved using the _context.xml_. We also use the Java environment for configuring additional properties, such as database location. Specifically, we allow specification of the following environment variables:
 * _servicePort_ : The port under which the services in this container are reachable.
 * _registryURL_ : Url of the registry service's REST endpoint. Services in this container will use this URL to register.
-* *OPTIONAL* _databaseHost_ : Hostname for the server running the MySQL/MariaDB database. Specify this if database is not running on localhost.
-* *OPTIONAL* _databasePort_ : Port for the MySQL/MariaDB database. Specify this if database is not running on 3306.
+* **OPTIONAL** _databaseHost_ : Hostname for the server running the MySQL/MariaDB database. Specify this if database is not running on localhost.
+* **OPTIONAL** _databasePort_ : Port for the MySQL/MariaDB database. Specify this if database is not running on 3306.
 
 Usually, we use the Tomcat's root _context.xml_ for specifying the environment variables, as they are the same for all services on this Tomcat. Below is an example _context.xml_ that configures a Tomcat that runs on port 8081 and registers its services on another container running on localhost at port 8080:
 
@@ -52,13 +52,13 @@ Note that the Pet Supply Store's registry is simple on purpose and does not requ
 
 ## 3. Database configuration
 
-The Pet Supply Store's persistence services use a MySQL/MariaDB database. The database host and port must be configured in the Java environemnt of all containers running persistence services (unless it's localhost:3306). In addition, all containers running persistence services must have a MySQL/MariaDB driver installed. The Pet Supply Store then expects the MySQL/MariaDB database to have a database named "_petsupplydb_" that can be accessed with the user "_petsupplyuser_" using the password "_petsupplypassword_". The store automatically creates the required tables and resets them using the web UI.
+The Pet Supply Store's persistence services use a MySQL/MariaDB database. The database host and port must be configured in the Java environemnt of all containers running persistence services (unless it's localhost:3306, see the example _context.xml_ in [2. Running on Multiple Containers](#2-running-on-multiple-containers)). In addition, all containers running persistence services must have a MySQL/MariaDB driver installed. The Pet Supply Store then expects the MySQL/MariaDB database to have a database named "_petsupplydb_" that can be accessed with the user "_petsupplyuser_" using the password "_petsupplypassword_". The store automatically creates the required tables and resets them using the web UI.
 
 To summarize, Database settings:
 * Default Host: **localhost**; can be changed in Java environment (_context.xml_)
 * Default Port: **3306**; can be changed in Java environment (_context.xml_)
 * Database name: **petsupplydb**
-* Database user: **petsupplyuser**
+* Database user: **petsupplyuser**; Must have all privileges on _petsupplydb_
 * Database password: **petsupplypassword**
 
 # Setup and Run the Pet Supply Store Development Environment
@@ -182,3 +182,7 @@ If you add new libraries to _tools.descartes.petstore.devenvlibraries_ please
 package them in a separate folder. There are a lot of libraries there. A common
 practice is copying the auto-downloaded Maven libraries from the Maven working
 directory after running "mvn clean:verify".
+
+## 4. Database Setup
+
+When running in Eclipse, the persistence service is configured to use an in-memory HyperSQL database. No database configuration is required.
