@@ -54,19 +54,17 @@ Note that the Pet Supply Store's registry is simple on purpose and does not requ
 
 The Pet Supply Store's persistence services use a MySQL/MariaDB database. The database host and port must be configured in the Java environemnt of all containers running persistence services (unless it's localhost:3306, see the example _context.xml_ in [2. Running on Multiple Containers](#2-running-on-multiple-containers)). In addition, all containers running persistence services must have a MySQL/MariaDB driver installed. The Pet Supply Store then expects the MySQL/MariaDB database to have a database named "_petsupplydb_" that can be accessed with the user "_petsupplyuser_" using the password "_petsupplypassword_". The store automatically creates the required tables and resets them using the web UI.
 
-## 4. Viewing the WebUI in a Browser
-
-The Pet Supply Store does not have a front-end load balancer, as front-end load balancer testing is one of its use cases. However, you can access the store in any browser by pointing it to any WebUI service instanc. Assuming that an application server with the webui is running on port 8080 on localhost, you would access the web UI using this address:
-http://localhost:8080/tools.descartes.petsupplystore.webui/
-
-petsupplystore
-
 To summarize, Database settings:
 * Default Host: **localhost**; can be changed in Java environment (_context.xml_)
 * Default Port: **3306**; can be changed in Java environment (_context.xml_)
 * Database name: **petsupplydb**
 * Database user: **petsupplyuser**; Must have all privileges on _petsupplydb_
 * Database password: **petsupplypassword**
+
+## 4. Viewing the WebUI in a Browser
+
+The Pet Supply Store does not have a front-end load balancer, as front-end load balancer testing is one of its use cases. However, you can access the store in any browser by pointing it to any WebUI service instanc. Assuming that an application server with the webui is running on port 8080 on localhost, you would access the web UI using this address:
+http://localhost:8080/tools.descartes.petsupplystore.webui/
 
 # Setup and Run the Pet Supply Store Development Environment
 
