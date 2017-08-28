@@ -65,6 +65,8 @@ To summarize, Database settings:
 
 The Pet Supply Store is developed using the Eclipse IDE and built using Maven. Following, we describe how to setup an Eclipse development environment and Tomcat 8.5 Container for developing, running, and testing the Pet Supply Store.
 
+**Small warning**: When importing the projects into Eclipse and deploying them on the Tomcat, Eclipse tends to modify some of the setting files and break the projects. If that happens, replace all modified files with the HEAD, clean the projects and restart Eclipse (a lot).
+
 ## 1. Directory Structure
 
 We structure all projects in the following categories
@@ -85,10 +87,6 @@ We structure all projects in the following categories
     * _tools.descartes.petstore.registryclient_: Common client logic for
       communicating with the registry, as well as the client side load balancer
     * _tools.descartes.petstore.rest_: Default REST endpoints and clients
-* _devenv_: Code and libraries only needed to run everything inside Eclipse
-    * _tools.descartes.petstore.devenvlibraries_: Libraries used by the services
-      inside the Tomcat in Eclipse. When building using Maven, these are ignored
-      and replaced by the latest auto-downloaded Maven dependencies.
 
 ## 2. Setting up required Software
 
