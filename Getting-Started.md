@@ -38,7 +38,7 @@ Usually, we use the Tomcat's root _context.xml_ for specifying the environment v
         <!-- Service registration settings, almost always required. -->
         <Environment name="servicePort" value="8081"
             type="java.lang.String" override="false"/>
-        <Environment name="registryURL" value="http://localhost:8080/tools.descartes.petstore.registry/rest/services/"
+        <Environment name="registryURL" value="http://localhost:8080/tools.descartes.petsupplystore.registry/rest/services/"
             type="java.lang.String" override="false"/>
 
         <!-- Database settings, specify if not localhost:3306 -->
@@ -74,19 +74,19 @@ We structure all projects in the following categories
 
 * _services_: all services build to WARs, they are deployed on an application
   server (Tomcat 8.5 in the dev environment)
-    * _tools.descartes.petstore.webui_: WebUI Component
-    * _tools.descartes.petstore.store_: Buisiness Logic Component
-    * _tools.descartes.petstore.recommender_: Recommender Component
-    * _tools.descartes.petstore.persistence_: Persistence Provider Component
-    * _tools.descartes.petstore.image_: Image Provider Component
-    * _tools.descartes.petstore.registry_: Registry
+    * _tools.descartes.petsupplystore.webui_: WebUI Component
+    * _tools.descartes.petsupplystore.store_: Buisiness Logic Component
+    * _tools.descartes.petsupplystore.recommender_: Recommender Component
+    * _tools.descartes.petsupplystore.persistence_: Persistence Provider Component
+    * _tools.descartes.petsupplystore.image_: Image Provider Component
+    * _tools.descartes.petsupplystore.registry_: Registry
 * _interfaces_: build to Jars, services depend on them
-    * _tools.descartes.petstore.entities_: Entities that are passed between
+    * _tools.descartes.petsupplystore.entities_: Entities that are passed between
       services
 * _utilities_: build to Jars, services depend on them
-    * _tools.descartes.petstore.registryclient_: Common client logic for
+    * _tools.descartes.petsupplystore.registryclient_: Common client logic for
       communicating with the registry, as well as the client side load balancer
-    * _tools.descartes.petstore.rest_: Default REST endpoints and clients
+    * _tools.descartes.petsupplystore.rest_: Default REST endpoints and clients
 
 ## 2. Setting up required Software
 
@@ -132,7 +132,7 @@ web-projects (_services_) to tomcat.
 * Add the services to the server:
     * In the Servers View right click on the Tomcat server
       -> "Add and Remove..."
-    * Select all avalable _tools.descartes.petstore projects_ and click
+    * Select all avalable _tools.descartes.petsupplystore projects_ and click
       "Add All >>"
     * Click "Finish"; You may have to "clean", "publish"
       and/or restart the server
@@ -157,10 +157,12 @@ Git repository. To add it to your Eclipse:
 ### 2.4 Access the WebUI from Eclipse ###
 
 Start the tomcat, the WebUI should be at:
-http://localhost:8080/tools.descartes.petstore.webui/
+http://localhost:8080/tools.descartes.petsupplystore.webui/
 
 Alternatively: right click on the WebUI Project -> "Run as ..." -> Run on Server
 
 ## 3. Database in Development Environment
 
 When running in Eclipse, the persistence service is configured to use an in-memory HyperSQL database. It does so by deploying the persistence.xml from the testing resource directory in addition do an hsql jar shipped specifically for running in Eclipse. For the user/developer, no database configuration is required.
+
+Eclipse may show errors in the persistence pom.xml. If it does, apply the quick fix to ignore this error in the Eclipse preferences.
