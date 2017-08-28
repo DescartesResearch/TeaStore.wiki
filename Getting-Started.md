@@ -163,26 +163,6 @@ http://localhost:8080/tools.descartes.petstore.webui/
 
 Alternatively: right click on the WebUI Project -> "Run as ..." -> Run on Server
 
-## 3. Using Libraries: Eclipse and Maven ##
+## 3. Database in Development Environment
 
-Eclipse does sometimes not have access to the same dependencies as Maven. This
-means that adding libraries requires adding it as a Maven dependency and adding
-it to Eclipse in a way so that it is deployed to the testing Tomcat.
-
-This is what the tools.descartes.petstore.devenvlibraries Project is for. Almost
-all of the libs you need are already there. To add one to your project, add the
-Maven dependency, then:
-* Right click your Project -> Properties -> Deployment Assembly
-* Add ... -> Archives from Workspace -> Add...
-* Expand the _tools.descartes.petstore.devenvlibraries_ Project
-* Select all relevant libraries -> "Ok"
-* "Finish" -> "Apply" -> "Ok"
-
-If you add new libraries to _tools.descartes.petstore.devenvlibraries_ please
-package them in a separate folder. There are a lot of libraries there. A common
-practice is copying the auto-downloaded Maven libraries from the Maven working
-directory after running "mvn clean:verify".
-
-## 4. Database in Development Environment
-
-When running in Eclipse, the persistence service is configured to use an in-memory HyperSQL database. No database configuration is required.
+When running in Eclipse, the persistence service is configured to use an in-memory HyperSQL database. It does so by deploying the persistence.xml from the testing resource directory in addition do an hsql jar shipped specifically for running in Eclipse. For the user/developer, no database configuration is required.
