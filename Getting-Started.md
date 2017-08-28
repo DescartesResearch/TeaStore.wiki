@@ -63,7 +63,7 @@ To summarize, Database settings:
 
 ## 4. Viewing the WebUI in a Browser
 
-The Pet Supply Store does not have a front-end load balancer, as front-end load balancer testing is one of its use cases. However, you can access the store in any browser by pointing it to any WebUI service instanc. Assuming that an application server with the webui is running on port 8080 on localhost, you would access the web UI using this address:
+The Pet Supply Store does not have a front-end load balancer, as front-end load balancer testing is one of its use cases. However, you can access the store in any browser by pointing it to any WebUI service instance. Assuming that an application server with the webui is running on port 8080 on localhost, you would access the web UI using this address:
 http://localhost:8080/tools.descartes.petsupplystore.webui/
 
 # Setup and Run the Pet Supply Store Development Environment
