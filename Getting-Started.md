@@ -40,7 +40,7 @@ Usually, we use the Tomcat's root _context.xml_ for specifying the environment v
         <Environment name="servicePort" value="8081"
             type="java.lang.String" override="false"/>
         <Environment name="hostName" value="10.0.1.4"
-        type="java.lang.String" override="false"/>
+            type="java.lang.String" override="false"/>
         <Environment name="registryURL" value="http://localhost:8080/tools.descartes.petsupplystore.registry/rest/services/"
             type="java.lang.String" override="false"/>
 
