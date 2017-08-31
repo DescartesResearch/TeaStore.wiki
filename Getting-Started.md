@@ -72,6 +72,16 @@ To summarize, Database settings:
 The Pet Supply Store does not have a front-end load balancer, as front-end load balancer testing is one of its use cases. However, you can access the store in any browser by pointing it to any WebUI service instance. Assuming that an application server with the webui is running on port 8080 on localhost, you would access the web UI using this address:
 http://localhost:8080/tools.descartes.petsupplystore.webui/
 
+## 5. Improving Startup Times
+
+Tomcat may start extremely slowly. To improve startup times, set the security provider to urandom. Specifically, edit the _java.security_ file of your JRE (eg. in _/etc/java-8-oracle/security/java.security_) find the line:
+
+    securerandom.source=file:/dev/random
+
+and change it to
+
+    securerandom.source=file:/dev/urandom
+
 # Setup and Run the Pet Supply Store Development Environment
 
 The Pet Supply Store is developed using the Eclipse IDE and built using Maven. Following, we describe how to setup an Eclipse development environment and Tomcat 8.5 Container for developing, running, and testing the Pet Supply Store.
