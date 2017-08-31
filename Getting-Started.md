@@ -136,7 +136,7 @@ Direct Links (Juli 2017):
 For this step, all applications must have been imported into the Eclipse
 workspace.
 
-All regular "Jar" (_interfaces_ and _utilities_) and _"devenv"_ projects must
+All regular "Jar" (_interfaces_ and _utilities_) projects must
 have been imported into Eclipse. Once that is achieved, we can add the
 web-projects (_services_) to tomcat.
 
@@ -174,6 +174,6 @@ Alternatively: right click on the WebUI Project -> "Run as ..." -> Run on Server
 
 ## 3. Database in Development Environment
 
-When running in Eclipse, the persistence service is configured to use an in-memory HyperSQL database. It does so by deploying the persistence.xml from the testing resource directory in addition do an hsql jar shipped specifically for running in Eclipse. For the user/developer, no database configuration is required.
+When running in Eclipse, the persistence service is configured to use an in-memory HyperSQL database. It does so by deploying the persistence.xml from the testing resource directory in addition to an hsql jar shipped specifically for running in Eclipse. For the user/developer, no database configuration is required.
 
 Eclipse may show errors in the persistence pom.xml. If it does, apply the quick fix to ignore this error in the Eclipse preferences.
