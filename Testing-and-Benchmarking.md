@@ -22,6 +22,8 @@ We recommend using one of our tested load generators:
 
 The [LIMBO HTTP Load Generator](https://github.com/joakimkistowski/HTTP-Load-Generator) (download the binary [here](https://se2.informatik.uni-wuerzburg.de/files/httploadgenerator.jar)) is a load generator designed to generate HTTP loads with varying load intensities. It uses load intensity specifications as specified by [LIMBO](http://descartes.tools/limbo) to generate loads that vary in intensity (number of requests per second) over time. The load generator logs application level data and supports connecting to external power measurement daemons. It specifies the HTTP requests themselves using LUA scripts, which are read at run-time. You can get an overview of the HTTP Load Generator by reading its [online documentation](https://github.com/joakimkistowski/HTTP-Load-Generator/blob/master/README.md).
 
+The HTTP Load Generator must be deployed on two machines to run. It uses a load generator machine from which load is generated, requests are sent, and responses are received. As an additional machine, it must be deployed on a director machine (this is usually your PC) from which the test is controlled, where the config files are read, and where the result files are written.
+
 To run the Pet Supply Store with the LIMBO HTTP Load Generator, you must do the following (assuming the Pet Supply Store is already up and running):
 
 1. Deploy and start the load generator
@@ -38,6 +40,19 @@ First choose a load generator machine. Deploy the HTTP Load Generator Jar (downl
 ### 2.1.2 Create/Download a Load Intensity Profile
 
 Next, download or create a load intensity profile for your test. You can download an [example load intensity profile here](https://github.com/joakimkistowski/HTTP-Load-Generator/tree/master/examplefiles/curveArrivalRates.csv). To create your own, we recommend using the [LIMBO tool](http://descartes.tools/limbo). You can also simply write your own CSV file. The format and use of LIMBO for load profile creation is explained [here](https://github.com/joakimkistowski/HTTP-Load-Generator#31-creating-a-custom-load-intensity-arrival-rate-profile).
+
+Place your load intensity profile on the director machine. For simplicity, the following instructions will assume that you have placed it in the same directory as the _httploadgenerator.jar_.
+
+### 2.1.3 Create/Download a Request Definition Script
+
+The request definition script defines which requests to send. It can create context-sensitive requests based on the responses and is defined in the LUA scripting language. The library functions to be used in the script are documented [here](https://github.com/joakimkistowski/HTTP-Load-Generator#32-scripting-the-requests-themselves).
+
+To start, download one of our Pet Supply Store request profiles and place it on the director machine. For simplicity, place it in the same directory as the _httploadgenerator.jar_.
+
+We provide these two reqeust scripts:
+
+* TODO
+* TODO
 
 ## 2.2 JMeter
 
