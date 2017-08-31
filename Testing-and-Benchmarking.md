@@ -11,7 +11,33 @@ We recommend using the Docker deployment, as it is the easiest. We also provide 
 
 # 2. Generating Load
 
+Generate load by sending HTTP Requests either to the WebUI service instances or to a self-configured front-end load balancer. You can send requests using your browser. For more controlled testing and for testing at higher loads, you may want to use a load generator. Any HTTP load generator, capable of sending POST and GET requests and supporting Cookies should work with the Pet Supply Store.
+
+We recommend using one of our tested load generators:
+
+1. [LIMBO HTTP Load Generator](#21-limbo-http-load-generator): High-performance load generator for dynamically varying loads. Scripts requests using LUA scripts and supports power measurements.
+2. [JMeter](22-jmeter): Established web application testing tool with test definition UI and many available plug-ins.
+
 ## 2.1 LIMBO HTTP Load Generator
+
+The [LIMBO HTTP Load Generator](https://github.com/joakimkistowski/HTTP-Load-Generator) (download the binary [here](https://se2.informatik.uni-wuerzburg.de/files/httploadgenerator.jar)) is a load generator designed to generate HTTP loads with varying load intensities. It uses load intensity specifications as specified by [LIMBO](http://descartes.tools/limbo) to generate loads that vary in intensity (number of requests per second) over time. The load generator logs application level data and supports connecting to external power measurement daemons. It specifies the HTTP requests themselves using LUA scripts, which are read at run-time. You can get an overview of the HTTP Load Generator by reading its [online documentation](https://github.com/joakimkistowski/HTTP-Load-Generator/blob/master/README.md).
+
+To run the Pet Supply Store with the LIMBO HTTP Load Generator, you must do the following (assuming the Pet Supply Store is already up and running):
+
+1. Deploy and start the load generator
+2. Create/download a load intensity profile
+3. Create/download a request definition script
+4. Run the load generator
+
+### 2.1.1 Deploying and starting the Load Generator
+
+First choose a load generator machine. Deploy the HTTP Load Generator Jar (download [here](https://se2.informatik.uni-wuerzburg.de/files/httploadgenerator.jar)) on the load generator machine and start it in load generator mode with the _-l_ switch:
+
+    $ java -jar httploadgenerator.jar -l
+
+### 2.1.2 Create/Download a Load Intensity Profile
+
+Next, download or create a load intensity profile for your test. You can download an [example load intensity profile here](https://github.com/joakimkistowski/HTTP-Load-Generator/tree/master/examplefiles/curveArrivalRates.csv). To create your own, we recommend using the [LIMBO tool](http://descartes.tools/limbo). You can also simply write your own CSV file. The format and use of LIMBO for load profile creation is explained [here](https://github.com/joakimkistowski/HTTP-Load-Generator#31-creating-a-custom-load-intensity-arrival-rate-profile).
 
 ## 2.2 JMeter
 
