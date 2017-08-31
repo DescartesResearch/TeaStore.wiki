@@ -49,9 +49,12 @@ Usually, we use the Tomcat's root _context.xml_ for specifying the environment v
             type="java.lang.String" override="false"/>
         <Environment name="databasePort" value="33003"
             type="java.lang.String" override="false"/>
+
+        <!-- General Tomcat setting: disable session persistence; improves startup times. -->
+        <Manager pathname="" />
     </Context>
 
-Note that the Pet Supply Store's registry is simple on purpose and does not require any special configuration. However, it is always recommended to start the container with the registry first before any other services are started. Other containers may be started and stopped (using an orderly shutdown) at any time during run-time, as long as at least one instance of each service remains active. The registry will also detect services failures when they miss sending their heartbeat.
+Note that the Pet Supply Store's registry is simple on purpose and does not require any special configuration. However, it is always recommended to start the container with the registry first before any other services are started. Other containers may be started and stopped (using an orderly shutdown) at any time during run-time, as long as at least one instance of each service remains active. The registry will also detect services failures when they miss sending their heartbeat. To check the service status, use the status page of any WebUI instance (http://IP:PORT/tools.descartes.petsupplystore.webui/status).
 
 ## 3. Database configuration
 
