@@ -6,7 +6,58 @@ To get started, we recommend running the Pet Supply Store in an environment of y
 
 # Run Pet Supply Store Containers using Docker
 
-TODO
+The recommended way of running the Pet Supply Store is by using docker containers. All services are available as docker images on [hub.docker.com](https://hub.docker.com) for download. The Pet Supply Store consists of six images. Five for each service and one for the registry. An alternative option if you just want to take a look a the Pet Supply Store is the [`descartesresearch/petsupplystore-all`](https://hub.docker.com/descartesresearch/petsupplystore-all) image. For most other use-cases, the single use images should be deployed.
+
+## 1. Run as a Single Container
+
+## 2. Run as Multiple Single Service Containers
+
+Running the Pet Supply Store as single use containers is the recommended way for benchmarking, testing and modelling. The store consists of the registry image, five service images and a pre-configured database image running MariaDB. All images to run the containers are shown below. All containers except `petsupplystore-db` support six different environment variables that can be set on container start. 
+
+* _REGISTRY\_HOST_ : The host name or IP of the machine running the registry container.
+* _REGISTRY\_PORT_ : The port of the machine running the registry container.
+* _HOST\_NAME_ : The host name or IP of the machine that will be running the container.
+* _SERVICE\_PORT_ : The port of the machine that will be running the container and that is published via `-p`.
+* _DB\_HOST_ : The host name or IP of the machine running the database (only needed for persistence service).
+* _DB\_PORT_ : The port the database is bound to (only needed for persistence servcie).
+
+All Pet Supply Store docker images with mandatory environment variables that must be set:
+
+* [`descartesresearch/petsupplystore-registry`](https://hub.docker.com/descartesresearch/petsupplystore-registry)
+	* HOST\_NAME, SERVICE\_PORT
+* [`descartesresearch/petsupplystore-webui`](https://hub.docker.com/descartesresearch/petsupplystore-webui)
+	* REGISTRY\_HOST, REGISTRY\_PORT, HOST\_NAME, SERVICE\_PORT
+* [`descartesresearch/petsupplystore-store`](https://hub.docker.com/descartesresearch/petsupplystore-store)
+	* REGISTRY\_HOST, REGISTRY\_PORT, HOST\_NAME, SERVICE\_PORT
+* [`descartesresearch/petsupplystore-persistence`](https://hub.docker.com/descartesresearch/petsupplystore-persistence)
+	* REGISTRY\_HOST, REGISTRY\_PORT, HOST\_NAME, SERVICE\_PORT, DB\_HOST, DB\_PORT
+* [`descartesresearch/petsupplystore-recommender`](https://hub.docker.com/descartesresearch/petsupplystore-recommender)
+	* REGISTRY\_HOST, REGISTRY\_PORT, HOST\_NAME, SERVICE\_PORT
+* [`descartesresearch/petsupplystore-image`](https://hub.docker.com/descartesresearch/petsupplystore-image)
+	* REGISTRY\_HOST, REGISTRY\_PORT, HOST\_NAME, SERVICE\_PORT
+* [`descartesresearch/petsupplystore-db`](https://hub.docker.com/descartesresearch/petsupplystore-db)
+	* _none_
+
+In case of a new installation, a working registry is the first container that must be active and the host name (or IP) as well as the used port must be known. The registry can be started with the following command. Remember to replace the example values with the correct values for your setup. The host name and port refer to the system running the docker service. Make sure that _SERVICE\_PORT_ and the port mapping to the docker container (`-p 10000:8080`) are identical.
+
+`docker run -e "HOST_NAME=10.1.2.3" -e "SERVICE_PORT=10000" -p 10000:8080 -d descartesresearch/petsupplystore-registry`
+
+After the registry is up, start the database container needed for the persistence service. The image comes preconfigured and no configuration is necessary. This step can be skipped if you use your own MySQL or MariaDB. The host name or IP of your database server/container must be known to start the persistence service correctly.
+
+`docker run -p 3306:3306 -d descartesresearch/petsupplystore-db`
+
+As the last step, all other registries can be started with their respective `docker run` command. We recommend the following startup order and assume the registry is running on server 10.1.2.3 on port 10000, the docker service running on 10.1.2.30 and the database at 10.1.2.20:3306. The values must be changed accordingly.
+
+1. Persistence
+	`docker run -e "REGISTRY_HOST=10.1.2.3" -e "REGISTRY_PORT=10000" -e "HOST_NAME=10.1.2.30" -e "SERVICE_PORT=1111" -e "DB_HOST=10.1.2.20" -e "DB_PORT=3306" -p 1111:8080 -d descartesresearch/petsupplystore-persistence`
+2. Store
+	`docker run -e "REGISTRY_HOST=10.1.2.3" -e "REGISTRY_PORT=10000" -e "HOST_NAME=10.1.2.30" -e "SERVICE_PORT=2222" -p 2222:8080 -d descartesresearch/petsupplystore-store`
+3. Recommender
+ 	`docker run -e "REGISTRY_HOST=10.1.2.3" -e "REGISTRY_PORT=10000" -e "HOST_NAME=10.1.2.30" -e "SERVICE_PORT=3333" -p 3333:8080 -d descartesresearch/petsupplystore-recommender`
+4. Image Provider
+ 	`docker run -e "REGISTRY_HOST=10.1.2.3" -e "REGISTRY_PORT=10000" -e "HOST_NAME=10.1.2.30" -e "SERVICE_PORT=4444" -p 4444:8080 -d descartesresearch/petsupplystore-image`
+5. WebUI
+ 	`docker run -e "REGISTRY_HOST=10.1.2.3" -e "REGISTRY_PORT=10000" -e "HOST_NAME=10.1.2.30" -e "SERVICE_PORT=8080" -p 8080:8080 -d descartesresearch/petsupplystore-webui`
 
 # Deploy the Pet Supply Store in Java Application Container(s)
 
@@ -187,3 +238,4 @@ Alternatively: right click on the WebUI Project -> "Run as ..." -> Run on Server
 When running in Eclipse, the persistence service is configured to use an in-memory HyperSQL database. It does so by deploying the persistence.xml from the testing resource directory in addition to an hsql jar shipped specifically for running in Eclipse. For the user/developer, no database configuration is required.
 
 Eclipse may show errors in the persistence pom.xml. If it does, apply the quick fix to ignore this error in the Eclipse preferences.
+
