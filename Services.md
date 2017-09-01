@@ -1,7 +1,10 @@
 The **Petsupplystore** consists of 5 replicate services and a single **Registry** instance. The **WebUI** component retrieves images from the **ImageProvider** component and delegates calls to the **Store** component. The **Store** component acts as a back end which retrieves data from the **PersistenceProvider** component and product recommendations from the **Recommender** component.
 
 # WebUi
-TODO
+The WebUi provides the Petsupplystore frontend using servlets in combination with JSP files. It contains logic to save and retireve values from cookies. All images are not provides by the WebUi, instead they are retrieved from the imageprovider.
+
+At `http://$host$:$port$/tools.descartes.petsupplystore.webui/status` provides a status page indicating the current state of the petsupplystore. For every service the number and location of all available instance is shown.
+
 # ImageProvider
 TODO
 # Store
