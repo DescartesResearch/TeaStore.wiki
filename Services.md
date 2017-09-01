@@ -13,7 +13,10 @@ The store component represents a traditional back end, which contains business l
 # PersistenceProvider
 TODO
 # Recommender
-TODO
+The recommender is used to generate individual product recommendations for each user. It is trained using all existing orders. Recommendations are generated based on the users current cart, his previous orders and the item he is currently looking at. 
+
+The current version of the recommender uses a simple popularity based algorithm. For the future more complex recommendation approaches are planned.
+
 # Registry
 The registry provides information about how many service instances are online for each service and where they are located. Every service should call the register function of the registry in a regular interval, since it double as a heartbeat. Services for which the last call is more than 10s ago is assumed to be offline until the register function is called again.
 
