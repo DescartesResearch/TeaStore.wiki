@@ -5,7 +5,8 @@ TODO
 # ImageProvider
 TODO
 # Store
-TODO
+The store component represents a traditional back end, which contains business logic and call to the recommender and persistence. Passwords are hashed using [BCrypt](https://en.wikipedia.org/wiki/Bcrypt). To validate session the SessionBlob is encrypted using [SHA512](https://en.wikipedia.org/wiki/SHA-2) and stored in a cookie. When a SessionBlob is transmitted, the cookie content is encrypted and if they are the same the SessionBlob is assumed to be valid.
+
 # PersistenceProvider
 TODO
 # Recommender
