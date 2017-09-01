@@ -1,0 +1,1 @@
+The Petsupplystore uses 5 services and a database.
