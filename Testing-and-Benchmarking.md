@@ -71,6 +71,7 @@ We provide docker containers for all services which are already instrumented usi
 * [`descartesresearch/petsupplystore-persistence-kieker`](https://hub.docker.com/descartesresearch/petsupplystore-persistence-kieker)
 * [`descartesresearch/petsupplystore-recommender-kieker`](https://hub.docker.com/descartesresearch/petsupplystore-recommender-kieker)
 * [`descartesresearch/petsupplystore-image-kieker`](https://hub.docker.com/descartesresearch/petsupplystore-image-kieker)
-    dokument containr
-    dokument startup
-    dokument interpretation
+
+In addition to the parameterization described [here](https://github.com/DescartesResearch/Pet-Supply-Store/wiki/Getting-Started#2-run-as-multiple-single-service-containers) a volume needs to be mounted to which the log files are written. This can be done by adding the following to the docker run command:
+`-v AbsolutePathToLogFolderOnYourSystem:/opt/kieker/logs`
+Replace `AbsolutePathToLogFolderOnYourSystem` with the absolute path to the directory on the machine running docker in which the logs should be saved. 
