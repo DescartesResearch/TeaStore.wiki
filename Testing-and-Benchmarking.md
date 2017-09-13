@@ -20,7 +20,7 @@ We recommend using one of our tested load generators:
 
 ## 2.1 LIMBO HTTP Load Generator
 
-The [LIMBO HTTP Load Generator](https://github.com/joakimkistowski/HTTP-Load-Generator) (download the binary [here](https://se2.informatik.uni-wuerzburg.de/files/httploadgenerator.jar)) is a load generator designed to generate HTTP loads with varying load intensities. It uses load intensity specifications as specified by [LIMBO](http://descartes.tools/limbo) to generate loads that vary in intensity (number of requests per second) over time. The load generator logs application level data and supports connecting to external power measurement daemons. It specifies the HTTP requests themselves using LUA scripts, which are read at run-time. You can get an overview of the HTTP Load Generator by reading its [online documentation](https://github.com/joakimkistowski/HTTP-Load-Generator/blob/master/README.md).
+The [LIMBO HTTP Load Generator](https://github.com/joakimkistowski/HTTP-Load-Generator) (download the binary [here](https://se3.informatik.uni-wuerzburg.de/httploadgenerator/tools.descartes.dlim.httploadgenerator/target/httploadgenerator.jar)) is a load generator designed to generate HTTP loads with varying load intensities. It uses load intensity specifications as specified by [LIMBO](http://descartes.tools/limbo) to generate loads that vary in intensity (number of requests per second) over time. The load generator logs application level data and supports connecting to external power measurement daemons. It specifies the HTTP requests themselves using LUA scripts, which are read at run-time. You can get an overview of the HTTP Load Generator by reading its [online documentation](https://github.com/joakimkistowski/HTTP-Load-Generator/blob/master/README.md).
 
 The HTTP Load Generator must be deployed on two machines to run. It uses a load generator machine from which load is generated, requests are sent, and responses are received. As an additional machine, it must be deployed on a director machine (this is usually your PC) from which the test is controlled, where the config files are read, and where the result files are written.
 
@@ -33,13 +33,18 @@ To run the Pet Supply Store with the LIMBO HTTP Load Generator, you must do the 
 
 ### 2.1.1 Deploying and starting the Load Generator
 
-First choose a load generator machine. Deploy the HTTP Load Generator Jar (download [here](https://se2.informatik.uni-wuerzburg.de/files/httploadgenerator.jar)) on the load generator machine and start it in load generator mode with the _-l_ switch:
+First choose a load generator machine. Deploy the HTTP Load Generator Jar (download [here](https://se3.informatik.uni-wuerzburg.de/httploadgenerator/tools.descartes.dlim.httploadgenerator/target/httploadgenerator.jar)) on the load generator machine and start it in load generator mode with the _-l_ switch:
 
     $ java -jar httploadgenerator.jar -l
 
 ### 2.1.2 Create/Download a Load Intensity Profile
 
-Next, download or create a load intensity profile for your test. You can download an [example load intensity profile here](https://github.com/joakimkistowski/HTTP-Load-Generator/tree/master/examplefiles/curveArrivalRates.csv). To create your own, we recommend using the [LIMBO tool](http://descartes.tools/limbo). You can also simply write your own CSV file. The format and use of LIMBO for load profile creation is explained [here](https://github.com/joakimkistowski/HTTP-Load-Generator#31-creating-a-custom-load-intensity-arrival-rate-profile).
+Next, download or create a load intensity profile for your test. To create your own, we recommend using the [LIMBO tool](http://descartes.tools/limbo). You can also simply write your own CSV file. The format and use of LIMBO for load profile creation is explained [here](https://github.com/joakimkistowski/HTTP-Load-Generator#31-creating-a-custom-load-intensity-arrival-rate-profile).
+
+We provide these example load intensity profiles:
+
+* [Low intensity stress test profile](https://github.com/DescartesResearch/Pet-Supply-Store/blob/master/examples/httploadgenerator/increasingLowIntensity.csv): A profile with a linearly increasing load intensity for 2 minutes. Intensity increases to up to 100 requests per second.
+*  [Mediumintensity stress test profile](https://github.com/DescartesResearch/Pet-Supply-Store/blob/master/examples/httploadgenerator/increasingMedIntensity.csv): A profile with a linearly increasing load intensity for 2 minutes. Intensity increases to up to 1000 requests per second.
 
 Place your load intensity profile on the director machine. For simplicity, the following instructions will assume that you have placed it in the same directory as the _httploadgenerator.jar_.
 
@@ -49,10 +54,28 @@ The request definition script defines which requests to send. It can create cont
 
 To start, download one of our Pet Supply Store request profiles and place it on the director machine. For simplicity, place it in the same directory as the _httploadgenerator.jar_.
 
-We provide these two reqeust scripts:
+We provide these two request scripts:
 
-* TODO
-* TODO
+* [Browse Profile](https://github.com/DescartesResearch/Pet-Supply-Store/blob/master/examples/httploadgenerator/petsupply_browse.lua): A profile that emulates users browsing the store, adding items to their shopping carts and then discarding the carts. Users place no orders and the database remains unchanged. We also provide a [load balancing version of this profile](https://github.com/DescartesResearch/Pet-Supply-Store/blob/master/examples/httploadgenerator/petsupply_browse_lb.lua). The load balancing version is capable of sending requests to multiple UI services in case you want to address multiple web UI instances, but do not plan on using a dedicated front-end load balancer.
+* TODO: The purchase profile is still WIP.
+
+### 2.1.3 Run the load generator
+
+To run the load generator, place the request definition script, load intensity profile, and _httploadgenerator.jar_ on your controller machine and start the _httploadgenerator.jar_ in load generation mode (using the _-l_ switch) on the load generator machine.
+
+You can run the test from your controller by starting the _httploadgenerator.jar_ in director mode (using the _-d_ switch). A typical start command looks like this:
+
+$ java -jar httploadgenerator.jar -d -s 10.1.1.1 -a ./MYLOADINTENSITYPROFILE.csv -l ./MYREQUESTPROFILE.lua -r 5 -o MYOUTPUTFILENAME.csv -t 256
+
+The example uses the following command-line switches (feel free to use the _-h_ switch for help):
+
+* _-d_ : starts the **d**irector model (required).
+* _-s_ : specifies the addres**s** of the load generator machine.
+* _-a_ : specifies the **a**rrival rate file (load intensity profile).
+* _-l_ : specifies the **l**ua user profile script.
+* _-r_ : specifies the **r**andom seed for the exponential distribution that scedules the requests (strongly recommended).
+* _-o_ : specifies the name of the **o**utput result csv file.
+* _-t_ : specifies the number of load generation **t**hreads.
 
 ## 2.2 JMeter
 
