@@ -63,6 +63,15 @@ We provide two ways to monitor the PetSupplyStore. The store can be manually ins
 To manualy instrument the PetSupplyStore with an APM tool follow the instructions to setup the PetSupplyStore in an [application container](https://github.com/DescartesResearch/Pet-Supply-Store/wiki/Getting-Started#deploy-the-pet-supply-store-in-java-application-containers) or use the docker containers from [here](https://github.com/DescartesResearch/Pet-Supply-Store/wiki/Getting-Started#run-pet-supply-store-containers-using-docker). From here on out the PetSupplyStore can be instrumented like any other application, for further instruction see the documentation for the APM tool.
 
 # 3.2 Docker containers with Kieker
+We provide docker containers for all services which are already instrumented using [Kieker](http://kieker-monitoring.net/). 
+
+* [`descartesresearch/petsupplystore-registry`](https://hub.docker.com/descartesresearch/petsupplystore-registry)
+* [`descartesresearch/petsupplystore-webui`](https://hub.docker.com/descartesresearch/petsupplystore-webui)
+* [`descartesresearch/petsupplystore-store`](https://hub.docker.com/descartesresearch/petsupplystore-store)
+* [`descartesresearch/petsupplystore-persistence`](https://hub.docker.com/descartesresearch/petsupplystore-persistence)
+* [`descartesresearch/petsupplystore-recommender`](https://hub.docker.com/descartesresearch/petsupplystore-recommender)
+* [`descartesresearch/petsupplystore-image`](https://hub.docker.com/descartesresearch/petsupplystore-image)
+* [`descartesresearch/petsupplystore-db`](https://hub.docker.com/descartesresearch/petsupplystore-db)
     dokument containr
     dokument startup
     dokument interpretation
