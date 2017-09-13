@@ -57,7 +57,7 @@ We provide these two reqeust scripts:
 ## 2.2 JMeter
 
 # 3. Instrumenting the Pet Supply Store
-We provide two ways to monitor the PetSupplyStore. The store can be manually instrumented, alternatively we provide docker containers with [Kieker](http://kieker-monitoring.net/) instrumentation.
+We provide two ways to monitor the PetSupplyStore. The store can be manually instrumented, alternatively we provide docker containers with [Kieker](http://kieker-monitoring.net/) instrumentation. From here on out the PetSupplyStore can be instrumented like any other application, for further instruction see the documentation for the APM tool.
 
 # 3.1 Manual Instrumentation
 To manualy instrument the PetSupplyStore with an APM tool follow the instructions to setup the PetSupplyStore in an [application container](https://github.com/DescartesResearch/Pet-Supply-Store/wiki/Getting-Started#deploy-the-pet-supply-store-in-java-application-containers) or use the docker containers from [here](https://github.com/DescartesResearch/Pet-Supply-Store/wiki/Getting-Started#run-pet-supply-store-containers-using-docker).
