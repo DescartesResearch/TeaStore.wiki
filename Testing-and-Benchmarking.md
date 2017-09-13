@@ -75,3 +75,24 @@ We provide docker containers for all services which are already instrumented usi
 In addition to the parameterization described [here](https://github.com/DescartesResearch/Pet-Supply-Store/wiki/Getting-Started#2-run-as-multiple-single-service-containers) a volume needs to be mounted to which the log files are written. This can be done by adding the following to the docker run command:
 `-v AbsolutePathToLogFolderOnYourSystem:/opt/kieker/logs`
 Replace `AbsolutePathToLogFolderOnYourSystem` with the absolute path to the directory on the machine running docker in which the logs should be saved. 
+
+In case of a new installation, a working registry is the first container that must be active and the host name (or IP) as well as the used port must be known. The registry can be started with the following command. Remember to replace the example values with the correct values for your setup. The host name and port refer to the system running the docker service. Make sure that _SERVICE\_PORT_ and the port mapping to the docker container (`-p 10000:8080`) are identical.
+
+`docker run -v C:\logs\registry:/opt/kieker/logs -e "HOST_NAME=10.1.2.3" -e "SERVICE_PORT=10000" -p 10000:8080 -d descartesresearch/petsupplystore-registry`
+
+After the registry is up, start the database container needed for the persistence service. The image comes preconfigured and no configuration is necessary. This step can be skipped if you use your own MySQL or MariaDB. The host name or IP of your database server/container must be known to start the persistence service correctly.
+
+`docker run -p 3306:3306 -d descartesresearch/petsupplystore-db`
+
+As the last step, all other registries can be started with their respective `docker run` command. We recommend the following startup order and assume the registry is running on server 10.1.2.3 on port 10000, the docker service running on 10.1.2.30 and the database at 10.1.2.20:3306. The values must be changed accordingly. In this scenario the logs are saved to C:\logs\registry, change this path accordingly.
+
+1. Persistence
+	`docker run -v C:\logs\persistence:/opt/kieker/logs -e "REGISTRY_HOST=10.1.2.3" -e "REGISTRY_PORT=10000" -e "HOST_NAME=10.1.2.30" -e "SERVICE_PORT=1111" -e "DB_HOST=10.1.2.20" -e "DB_PORT=3306" -p 1111:8080 -d descartesresearch/petsupplystore-persistence`
+2. Store
+	`docker run -v C:\logs\store:/opt/kieker/logs -e "REGISTRY_HOST=10.1.2.3" -e "REGISTRY_PORT=10000" -e "HOST_NAME=10.1.2.30" -e "SERVICE_PORT=2222" -p 2222:8080 -d descartesresearch/petsupplystore-store`
+3. Recommender
+ 	`docker run -v C:\logs\recommender:/opt/kieker/logs -e "REGISTRY_HOST=10.1.2.3" -e "REGISTRY_PORT=10000" -e "HOST_NAME=10.1.2.30" -e "SERVICE_PORT=3333" -p 3333:8080 -d descartesresearch/petsupplystore-recommender`
+4. Image Provider
+ 	`docker run -v C:\logs\image:/opt/kieker/logs -e "REGISTRY_HOST=10.1.2.3" -e "REGISTRY_PORT=10000" -e "HOST_NAME=10.1.2.30" -e "SERVICE_PORT=4444" -p 4444:8080 -d descartesresearch/petsupplystore-image`
+5. WebUI
+ 	`docker run -v C:\logs\webui:/opt/kieker/logs -e "REGISTRY_HOST=10.1.2.3" -e "REGISTRY_PORT=10000" -e "HOST_NAME=10.1.2.30" -e "SERVICE_PORT=8080" -p 8080:8080 -d descartesresearch/petsupplystore-webui`
