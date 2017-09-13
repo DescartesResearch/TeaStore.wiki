@@ -57,9 +57,12 @@ We provide these two reqeust scripts:
 ## 2.2 JMeter
 
 # 3. Instrumenting the Pet Supply Store
+We provide two ways to monitor the PetSupplyStore. The store can be manually instrumented, alternatively we provide docker containers with [Kieker](http://kieker-monitoring.net/) instrumentation.
+
+# 3.1 Manual Instrumentation
 Wie instrumentiert man per hand? 2-3 sätze, link auf section setup/gettingstarted
 
-Using kieker:
+# 3.2 Docker containers with Kieker
     dokument containr
     dokument startup
     dokument interpretation
