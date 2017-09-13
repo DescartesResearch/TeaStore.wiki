@@ -60,7 +60,7 @@ We provide these two reqeust scripts:
 We provide two ways to monitor the PetSupplyStore. The store can be manually instrumented, alternatively we provide docker containers with [Kieker](http://kieker-monitoring.net/) instrumentation.
 
 # 3.1 Manual Instrumentation
-Wie instrumentiert man per hand? 2-3 sätze, link auf section setup/gettingstarted
+To manualy instrument the PetSupplyStore with an APM tool follow the instructions to setup the PetSupplyStore in an [application container](https://github.com/DescartesResearch/Pet-Supply-Store/wiki/Getting-Started#deploy-the-pet-supply-store-in-java-application-containers) or use the docker containers from [here](https://github.com/DescartesResearch/Pet-Supply-Store/wiki/Getting-Started#run-pet-supply-store-containers-using-docker).
 
 # 3.2 Docker containers with Kieker
     dokument containr
