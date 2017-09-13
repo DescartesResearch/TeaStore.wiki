@@ -57,3 +57,9 @@ We provide these two reqeust scripts:
 ## 2.2 JMeter
 
 # 3. Instrumenting the Pet Supply Store
+Wie instrumentiert man per hand? 2-3 sätze, link auf section setup/gettingstarted
+
+Using kieker:
+    dokument containr
+    dokument startup
+    dokument interpretation
