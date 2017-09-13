@@ -65,7 +65,7 @@ To run the load generator, place the request definition script, load intensity p
 
 You can run the test from your controller by starting the _httploadgenerator.jar_ in director mode (using the _-d_ switch). A typical start command looks like this:
 
-$ java -jar httploadgenerator.jar -d -s 10.1.1.1 -a ./MYLOADINTENSITYPROFILE.csv -l ./MYREQUESTPROFILE.lua -r 5 -o MYOUTPUTFILENAME.csv -t 256
+    $ java -jar httploadgenerator.jar -d -s 10.1.1.1 -a ./MYLOADINTENSITYPROFILE.csv -l ./MYREQUESTPROFILE.lua -r 5 -o MYOUTPUTFILENAME.csv -t 256
 
 The example uses the following command-line switches (feel free to use the _-h_ switch for help):
 
