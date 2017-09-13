@@ -96,3 +96,5 @@ As the last step, all other registries can be started with their respective `doc
  	`docker run -v C:\logs\image:/opt/kieker/logs -e "REGISTRY_HOST=10.1.2.3" -e "REGISTRY_PORT=10000" -e "HOST_NAME=10.1.2.30" -e "SERVICE_PORT=4444" -p 4444:8080 -d descartesresearch/petsupplystore-image`
 5. WebUI
  	`docker run -v C:\logs\webui:/opt/kieker/logs -e "REGISTRY_HOST=10.1.2.3" -e "REGISTRY_PORT=10000" -e "HOST_NAME=10.1.2.30" -e "SERVICE_PORT=8080" -p 8080:8080 -d descartesresearch/petsupplystore-webui`
+
+To run analysis on the generated kieker traces, copy all trace files into one parent folder and run the kieker trace analysis on it as described [here](http://eprints.uni-kiel.de/16537/67/kieker-1.12-userguide.pdf).
