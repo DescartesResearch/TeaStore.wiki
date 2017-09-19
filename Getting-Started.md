@@ -65,6 +65,15 @@ The Pet Supply Store is built to Java WARs, which can be deployed on any Java ap
 
 Generally, different services may be co-located in the same application container or be distributed across multiple application server instances as desired. However, multiple instances of the same service must be distributed and can not run in the same application container. At least one instance of each service must be running at any time for the Pet Supply Store to remain functional.
 
+Download the latest WARs here:
+
+* [Registry WAR](https://se3.informatik.uni-wuerzburg.de/petsupplystore/tools.descartes.petsupplystore.registry/target/tools.descartes.petsupplystore.registry.war)
+* [WebUI Service WAR](https://se3.informatik.uni-wuerzburg.de/petsupplystore/tools.descartes.petsupplystore.webui/target/tools.descartes.petsupplystore.webui.war)
+* [Image Provider Service WAR](https://se3.informatik.uni-wuerzburg.de/petsupplystore/tools.descartes.petsupplystore.image/target/tools.descartes.petsupplystore.image.war)
+* [Store Service WAR](https://se3.informatik.uni-wuerzburg.de/petsupplystore/tools.descartes.petsupplystore.store/target/tools.descartes.petsupplystore.store.war)
+* [Recommender Service WAR](https://se3.informatik.uni-wuerzburg.de/petsupplystore/tools.descartes.petsupplystore.recommender/target/tools.descartes.petsupplystore.recommender.war)
+* [Persistence Provider Service WAR](https://se3.informatik.uni-wuerzburg.de/petsupplystore/tools.descartes.petsupplystore.persistence/target/tools.descartes.petsupplystore.persistence.war)
+
 ## 1. Running in a Single Container
 
 To run the Pet Supply Store in a single container, simply deploy all the WARs on that container and start it. The services will always assume that the registry runs locally on port 8080, unless otherwise configured. If the port is not 8080, specify the Java environment variable as documented below for the multiple container setup.
