@@ -134,15 +134,9 @@ To summarize, Database settings:
 The Pet Supply Store does not have a front-end load balancer, as front-end load balancer testing is one of its use cases. However, you can access the store in any browser by pointing it to any WebUI service instance. Assuming that an application server with the webui is running on port 8080 on localhost, you would access the web UI using this address:
 http://localhost:8080/tools.descartes.petsupplystore.webui/
 
-## 5. Improving Startup Times
+## 5. Common Issues with a Fresh Setup
 
-Tomcat may start extremely slowly. To improve startup times, set the security provider to urandom. Specifically, edit the _java.security_ file of your JRE (eg. in _/etc/java-8-oracle/security/java.security_) find the line:
-
-    securerandom.source=file:/dev/random
-
-and change it to
-
-    securerandom.source=file:/dev/urandom
+A new setup may have some common issues, due to JVM and OS configuration. Known issues are documented in inr [Troubleshooting](Troubleshooting) page. These issues include [Tomcat starting slowly](Troubleshooting#tomcat-re-starts-extremely-slowly) and the Pet Supply Store [failing after a certain time]() before recovering again (usually after 1 minute).
 
 # Setup and Run the Pet Supply Store Development Environment
 
