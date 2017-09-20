@@ -2,6 +2,14 @@ The Pet Supply Store may not run as expected or some issues may pop up. This pag
 
 ## Tomcat (re-)starts extremely slowly
 
+Tomcat may start extremely slowly. To improve startup times, set the security provider to urandom. Specifically, edit the _java.security_ file of your JRE (eg. in _/etc/java-8-oracle/security/java.security_) find the line:
+
+    securerandom.source=file:/dev/random
+
+and change it to
+
+    securerandom.source=file:/dev/urandom
+
 ## Pet Supply Store starts failing after a certain time (usually 1 minute)
 
 This is due to HTTP connections running out and the pet supply store not being able to send/receive data to/from services. A quick fix to this problem is to set the following options on all hosts:
