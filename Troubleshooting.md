@@ -20,4 +20,4 @@ This is due to HTTP connections running out and the Pet Supply Store not being a
     $ echo 1 > /proc/sys/net/ipv4/tcp_tw_recycle
     $ echo 1 > /proc/sys/net/ipv4/tcp_tw_reuse
 
-Note that this quick fix is not permanent and gets lost after reboot. It must be configured in the corresponding files for permanency. In addition, some newer kernels (4.12 and above?) may not support this.
+Note that this quick fix is not permanent and gets lost after reboot. It must be configured in the corresponding files for permanency. In addition, some newer kernels (4.12 and above?) may not support this fix.
