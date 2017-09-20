@@ -61,6 +61,8 @@ As the last step, all other registries can be started with their respective `doc
 5. WebUI
  	`docker run -e "REGISTRY_HOST=10.1.2.3" -e "REGISTRY_PORT=10000" -e "HOST_NAME=10.1.2.30" -e "SERVICE_PORT=8080" -p 8080:8080 -d descartesresearch/petsupplystore-webui`
 
+A new setup may have some common issues, due to JVM and OS configuration. Known issues are documented in the [Troubleshooting](Troubleshooting) page. Specifically, the Pet Supply Store may [fail after a certain time](Troubleshooting#pet-supply-store-starts-failing-after-a-certain-time) before recovering again (usually after 1 minute).
+
 # Deploy the Pet Supply Store in Java Application Container(s)
 
 The Pet Supply Store is built to Java WARs, which can be deployed on any Java application container with support for Java Servlet 3.1. It has been primarily tested on Tomcat 8.5, which is the recommended container to use. The Pet Supply Store has six WARs, one for each of the five services and one for the registry.
@@ -136,7 +138,7 @@ http://localhost:8080/tools.descartes.petsupplystore.webui/
 
 ## 5. Common Issues with a Fresh Setup
 
-A new setup may have some common issues, due to JVM and OS configuration. Known issues are documented in inr [Troubleshooting](Troubleshooting) page. These issues include [Tomcat starting slowly](Troubleshooting#tomcat-re-starts-extremely-slowly) and the Pet Supply Store [failing after a certain time]() before recovering again (usually after 1 minute).
+A new setup may have some common issues, due to JVM and OS configuration. Known issues are documented in inr [Troubleshooting](Troubleshooting) page. These issues include [Tomcat starting slowly](Troubleshooting#tomcat-re-starts-extremely-slowly) and the Pet Supply Store [failing after a certain time](Troubleshooting#pet-supply-store-starts-failing-after-a-certain-time) before recovering again (usually after 1 minute).
 
 # Setup and Run the Pet Supply Store Development Environment
 
