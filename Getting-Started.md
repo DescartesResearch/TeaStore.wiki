@@ -136,9 +136,9 @@ To summarize, Database settings:
 The Pet Supply Store does not have a front-end load balancer, as front-end load balancer testing is one of its use cases. However, you can access the store in any browser by pointing it to any WebUI service instance. Assuming that an application server with the webui is running on port 8080 on localhost, you would access the web UI using this address:
 http://localhost:8080/tools.descartes.petsupplystore.webui/
 
-## 5. Common Issues with a Fresh Setup
+## 5. Common Issues with a New Setup
 
-A new setup may have some common issues, due to JVM and OS configuration. Known issues are documented in inr [Troubleshooting](Troubleshooting) page. These issues include [Tomcat starting slowly](Troubleshooting#tomcat-re-starts-extremely-slowly) and the Pet Supply Store [failing after a certain time](Troubleshooting#pet-supply-store-starts-failing-after-a-certain-time) before recovering again (usually after 1 minute).
+A new setup may have some common issues, due to JVM and OS configuration. Known issues are documented in the [Troubleshooting](Troubleshooting) page. These issues include [Tomcat starting slowly](Troubleshooting#tomcat-re-starts-extremely-slowly) and the Pet Supply Store [failing after a certain time](Troubleshooting#pet-supply-store-starts-failing-after-a-certain-time) before recovering again (usually after 1 minute).
 
 # Setup and Run the Pet Supply Store Development Environment
 
