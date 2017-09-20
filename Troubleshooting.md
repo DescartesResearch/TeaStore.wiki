@@ -12,7 +12,7 @@ and change it to
 
 ## Pet Supply Store starts failing after a certain time
 
-High loads may cause the Pet Supply Store to fail after a certain time (usually 1 minute) and then recover later.
+High loads may cause the Pet Supply Store to fail after a certain time and then recover later (usually 1 minute after the load started).
 
 This is due to HTTP connections running out and the Pet Supply Store not being able to send/receive data to/from services. A quick fix to this problem is to set the following options on all hosts:
 
