@@ -4,6 +4,8 @@ To get started, we recommend running the Pet Supply Store in an environment of y
 * Deploy the Pet Supply Store in one or several Java Application Container(s)
 * Setup and run the Pet Supply Store Development Environment
 
+Please note that some common issues that might occur after deployment and their solutions are listed on our [Troubleshooting](Troubleshooting) page.
+
 # Run Pet Supply Store Containers using Docker
 
 The recommended way of running the Pet Supply Store is by using docker containers. All services are available as docker images on [hub.docker.com](https://hub.docker.com) for download. The Pet Supply Store consists of six images. Five for each service and one for the registry. An alternative option if you just want to take a look a the Pet Supply Store is the [`descartesresearch/petsupplystore-all`](https://hub.docker.com/descartesresearch/petsupplystore-all) image. For most other use-cases, the single use images should be deployed.
