@@ -14,7 +14,7 @@ The recommended way of running the Pet Supply Store is by using docker container
 
 ## 2. Run as Multiple Single Service Containers
 
-Running the Pet Supply Store as single use containers is the recommended way for benchmarking, testing and modelling. The store consists of the registry image, five service images and a pre-configured database image running MariaDB. All images to run the containers are shown below. All containers except `petsupplystore-db` support six different environment variables that can be set on container start. 
+Running the Pet Supply Store as single use containers is the recommended way for benchmarking, testing and modelling. The store consists of the registry image, five service images and a pre-configured database image running MariaDB. All images to run the containers are shown below. All containers except `petsupplystore-db` support up to eight different environment variables that can be set on container start. 
 
 * _REGISTRY\_HOST_ : The host name or IP of the machine running the registry container.
 * _REGISTRY\_PORT_ : The port of the machine running the registry container.
@@ -22,6 +22,8 @@ Running the Pet Supply Store as single use containers is the recommended way for
 * _SERVICE\_PORT_ : The port of the machine that will be running the container and that is published via `-p`.
 * _DB\_HOST_ : The host name or IP of the machine running the database (only needed for persistence service).
 * _DB\_PORT_ : The port the database is bound to (only needed for persistence servcie).
+* _PROXY\_NAME_ : Name of the front-end load balancer proxy (should only be needed for WebUI and only if it uses a front-end load balancer).
+* _PROXY\_PORT_ : Port of the front-end load balancer proxy (should only be needed for WebUI and only if it uses a front-end load balancer).
 
 All Pet Supply Store docker images with mandatory environment variables that must be set:
 
@@ -60,6 +62,8 @@ As the last step, all other registries can be started with their respective `doc
  	`docker run -e "REGISTRY_HOST=10.1.2.3" -e "REGISTRY_PORT=10000" -e "HOST_NAME=10.1.2.30" -e "SERVICE_PORT=4444" -p 4444:8080 -d descartesresearch/petsupplystore-image`
 5. WebUI
  	`docker run -e "REGISTRY_HOST=10.1.2.3" -e "REGISTRY_PORT=10000" -e "HOST_NAME=10.1.2.30" -e "SERVICE_PORT=8080" -p 8080:8080 -d descartesresearch/petsupplystore-webui`
+
+Note that this example does not configure the _PROXY\_NAME_ and _PROXY\_PORT_ variables for the WebUI, as it assumes that no fron-end load balancer is used. If one is used, both of these variables must be configured for the WebUI.
 
 A new setup may have some common issues, due to JVM and OS configuration. Known issues are documented in the [Troubleshooting](Troubleshooting) page. Specifically, the Pet Supply Store may [fail after a certain time](Troubleshooting#pet-supply-store-starts-failing-after-a-certain-time) before recovering again (usually after 1 minute).
 
