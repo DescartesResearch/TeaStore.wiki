@@ -26,6 +26,8 @@ Service register at a separate simple registry, which is provided with the Pet S
 
 Note that the Pet Supply Store does not feature a front-end load balancer for the WebUI. If you want to use multiple WebUI instances, you must configure a front-end load balancer yourself or configure your load driver to use all available WebUI instances.
 
+Also take care to check the common known issues when deploying the Pet Supply Store on our [Troubleshooting page](Troubleshooting).
+
 ## Using the Pet Supply Store for Testing and Benchmarking
 
 To use the Pet Supply Store for benchmarking and/or testing, one usually needs at least a load generator. More commonly, a testing harness with integrated load generation is employed. In addition, some instrumentation may be required or useful.
@@ -36,11 +38,11 @@ Also note our general comments on [testing and benchmarking using the Pet Supply
 
 The following testing harnesses have been tested for use with the Pet Supply Store. You can find documentation on how to use these load generators in this wiki:
 
-* LIMBO load generator (TODO)
-* JMeter (TODO)
+* [LIMBO HTTP load generator](Testing-and-Benchmarking#21-limbo-http-load-generator)
+* [JMeter](Testing-and-Benchmarking#22-jmeter)
 
 ### Instrumenting the Pet Supply Store
 
 In theory, the Pet Supply Store can be instrumented with any application monitoring solution. You can, of course, also clone the repository and instrument the code yourself (see [Setting up the Development Environment](Getting-Started#setup-and-run-the-pet-supply-store-development-environment)).
 
-For using an application monitoring solution, we recommend using [Kieker](http://kieker-monitoring.net). We provide pre-packaged Docker containers already running Kieker alongside the Pet Supply Store. You can find a description of how to run and use them in our Getting Started Section (TODO).
+For using an application monitoring solution, we recommend using [Kieker](http://kieker-monitoring.net). We provide pre-packaged Docker containers already running Kieker alongside the Pet Supply Store. You can find a description of how to run and use them in our [section on instrumentation](Testing-and-Benchmarking#32-docker-containers-with-kieker).
