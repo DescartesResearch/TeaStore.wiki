@@ -113,15 +113,15 @@ Next, start a database, just as you would if you were running the uninstrumented
 Finally, all other services can be started with their respective `docker run` command. We recommend the following startup order and assume the registry is running on server 10.1.2.3 on port 10000, the Pet Supply Store services are running on 10.1.2.30 and the database at 10.1.2.20:3306. The values must be changed accordingly for your setup. 
 
 1. Persistence
-	`docker run -v /var/logs/registry:/opt/kieker/logs -e "REGISTRY_HOST=10.1.2.3" -e "REGISTRY_PORT=10000" -e "HOST_NAME=10.1.2.30" -e "SERVICE_PORT=1111" -e "DB_HOST=10.1.2.20" -e "DB_PORT=3306" -p 1111:8080 -d descartesresearch/petsupplystore-persistence-kieker`
+	`docker run -v /var/logs/persistence:/opt/kieker/logs -e "REGISTRY_HOST=10.1.2.3" -e "REGISTRY_PORT=10000" -e "HOST_NAME=10.1.2.30" -e "SERVICE_PORT=1111" -e "DB_HOST=10.1.2.20" -e "DB_PORT=3306" -p 1111:8080 -d descartesresearch/petsupplystore-persistence-kieker`
 2. Store
-	`docker run -v /var/logs/registry:/opt/kieker/logs -e "REGISTRY_HOST=10.1.2.3" -e "REGISTRY_PORT=10000" -e "HOST_NAME=10.1.2.30" -e "SERVICE_PORT=2222" -p 2222:8080 -d descartesresearch/petsupplystore-store-kieker`
+	`docker run -v /var/logs/store:/opt/kieker/logs -e "REGISTRY_HOST=10.1.2.3" -e "REGISTRY_PORT=10000" -e "HOST_NAME=10.1.2.30" -e "SERVICE_PORT=2222" -p 2222:8080 -d descartesresearch/petsupplystore-store-kieker`
 3. Recommender
- 	`docker run -v /var/logs/registry:/opt/kieker/logs -e "REGISTRY_HOST=10.1.2.3" -e "REGISTRY_PORT=10000" -e "HOST_NAME=10.1.2.30" -e "SERVICE_PORT=3333" -p 3333:8080 -d descartesresearch/petsupplystore-recommender-kieker`
+ 	`docker run -v /var/logs/recommender:/opt/kieker/logs -e "REGISTRY_HOST=10.1.2.3" -e "REGISTRY_PORT=10000" -e "HOST_NAME=10.1.2.30" -e "SERVICE_PORT=3333" -p 3333:8080 -d descartesresearch/petsupplystore-recommender-kieker`
 4. Image Provider
- 	`docker run -v /var/logs/registry:/opt/kieker/logs -e "REGISTRY_HOST=10.1.2.3" -e "REGISTRY_PORT=10000" -e "HOST_NAME=10.1.2.30" -e "SERVICE_PORT=4444" -p 4444:8080 -d descartesresearch/petsupplystore-image-kieker`
+ 	`docker run -v /var/logs/image:/opt/kieker/logs -e "REGISTRY_HOST=10.1.2.3" -e "REGISTRY_PORT=10000" -e "HOST_NAME=10.1.2.30" -e "SERVICE_PORT=4444" -p 4444:8080 -d descartesresearch/petsupplystore-image-kieker`
 5. WebUI
- 	`docker run -v /var/logs/registry:/opt/kieker/logs -e "REGISTRY_HOST=10.1.2.3" -e "REGISTRY_PORT=10000" -e "HOST_NAME=10.1.2.30" -e "SERVICE_PORT=8080" -p 8080:8080 -d descartesresearch/petsupplystore-webui-kieker`
+ 	`docker run -v /var/logs/webui:/opt/kieker/logs -e "REGISTRY_HOST=10.1.2.3" -e "REGISTRY_PORT=10000" -e "HOST_NAME=10.1.2.30" -e "SERVICE_PORT=8080" -p 8080:8080 -d descartesresearch/petsupplystore-webui-kieker`
 
 To run analysis on the generated Kieker traces, copy all trace files into one parent folder and run the kieker trace analysis on the logs as described [here](http://eprints.uni-kiel.de/16537/67/kieker-1.12-userguide.pdf).
 
