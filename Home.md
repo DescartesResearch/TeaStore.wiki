@@ -11,7 +11,7 @@ The Pet Supply Store is designed to be a reference / test application to be used
 
 To get started, we recommend running the Pet Supply Store in an environment of your choice. We offer three ways of deploying and running the Pet Supply Store:
 * The easiest way: [Run Pet Supply Store Container(s) using Docker](Getting-Started#run-pet-supply-store-containers-using-docker) (Recommended)
-* [Deploy the Pet Supply Store in one or several Java Application Container(s)](Getting-Started#deploy-the-pet-supply-store-in-java-application-containers)
+* [Deploy the Pet Supply Store in one or several Java Application Server(s)](Getting-Started#deploy-the-pet-supply-store-in-java-application-servers)
 * [Setup and run the Pet Supply Store Development Environment](Getting-Started#setup-and-run-the-pet-supply-store-development-environment)
 
 ## Pet Supply Store Architecture and Services
