@@ -67,7 +67,7 @@ Note that this example does not configure the _PROXY\_NAME_ and _PROXY\_PORT_ va
 
 A new setup may have some common issues, due to JVM and OS configuration. Known issues are documented in the [Troubleshooting](Troubleshooting) page. Specifically, the Pet Supply Store may [fail after a certain time](Troubleshooting#pet-supply-store-starts-failing-after-a-certain-time) before recovering again (usually after 1 minute).
 
-# Deploy the Pet Supply Store in Java Application Container(s)
+# Deploy the Pet Supply Store in Java Application Server(s)
 
 The Pet Supply Store is built to Java WARs, which can be deployed on any Java application container with support for Java Servlet 3.1. It has been primarily tested on Tomcat 8.5, which is the recommended container to use. The Pet Supply Store has six WARs, one for each of the five services and one for the registry.
 
@@ -82,15 +82,15 @@ Download the latest WARs here:
 * [Recommender Service WAR](https://se3.informatik.uni-wuerzburg.de/petsupplystore/tools.descartes.petsupplystore.recommender/target/tools.descartes.petsupplystore.recommender.war)
 * [Persistence Provider Service WAR](https://se3.informatik.uni-wuerzburg.de/petsupplystore/tools.descartes.petsupplystore.persistence/target/tools.descartes.petsupplystore.persistence.war)
 
-## 1. Running in a Single Container
+## 1. Running in a Single Application Server
 
-To run the Pet Supply Store in a single container, simply deploy all the WARs on that container and start it. The services will always assume that the registry runs locally on port 8080, unless otherwise configured. If the port is not 8080, specify the Java environment variable as documented below for the multiple container setup.
+To run the Pet Supply Store in a single application server, simply deploy all the WARs on that server and start it. The services will always assume that the registry runs locally on port 8080, unless otherwise configured. If the port is not 8080, specify the Java environment variable as documented below for the multiple container setup.
 
 The Pet supply store requires a running and configured MySQL/MariaDB database ase detailed below in [3. Database configuration](#3-database-configuration). Note that the container must have a working MySQL/MariaDB driver installed, the driver is not provided with the services.
 
-## 2. Running on Multiple Containers
+## 2. Running on Multiple Application Servers
 
-When running the Pet Supply Store on multiple containers, each container must be configured so that services can register with the registry. This is done by setting Java environment variables. In a Tomcat environment, this can be achieved using the _context.xml_. We also use the Java environment for configuring additional properties, such as database location. Specifically, we allow specification of the following environment variables:
+When running the Pet Supply Store on multiple servers, each server must be configured so that services can register with the registry. This is done by setting Java environment variables. In a Tomcat environment, this can be achieved using the _context.xml_. We also use the Java environment for configuring additional properties, such as database location. Specifically, we allow specification of the following environment variables:
 * _servicePort_ : The port under which the services in this container are reachable.
 * _hostName_ : The host name (or IP) under which the services in this container are reachable. Uses the OS-provided host name by default.
 * _registryURL_ : Url of the registry service's REST endpoint. Services in this container will use this URL to register.
@@ -122,7 +122,7 @@ Usually, we use the Tomcat's root _context.xml_ for specifying the environment v
         <Manager pathname="" />
     </Context>
 
-Note that the Pet Supply Store's registry is simple on purpose and does not require any special configuration. However, it is always recommended to start the container with the registry first before any other services are started. Other containers may be started and stopped (using an orderly shutdown) at any time during run-time, as long as at least one instance of each service remains active. The registry will also detect services failures when they miss sending their heartbeat. To check the service status, use the status page of any WebUI instance (http://IP:PORT/tools.descartes.petsupplystore.webui/status).
+Note that the Pet Supply Store's registry is simple on purpose and does not require any special configuration. However, it is always recommended to start the application server with the registry first before any other services are started. Other application servers may be started and stopped (using an orderly shutdown) at any time during run-time, as long as at least one instance of each service remains active. The registry will also detect services failures when they miss sending their heartbeat. To check the service status, use the status page of any WebUI instance (http://IP:PORT/tools.descartes.petsupplystore.webui/status).
 
 ## 3. Database configuration
 
