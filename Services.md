@@ -1,4 +1,4 @@
-The **Petsupplystore** consists of 5 replicate services and a single **Registry** instance. The **WebUI** component retrieves images from the **ImageProvider** component and delegates calls to the **Store** component. The **Store** component acts as a back end which retrieves data from the **PersistenceProvider** component and product recommendations from the **Recommender** component.
+The **Pet Supply Store** consists of 5 replicatable services and a single **Registry** instance. The **WebUI** service retrieves images from the **ImageProvider** and delegates calls to the **Store** store. The **Store** service acts as a middle layer. It retrieves data from the **PersistenceProvider** and product recommendations from the **Recommender** service.
 
 # WebUi
 The WebUi provides the Petsupplystore frontend using servlets in combination with JSP files. It contains logic to save and retireve values from cookies. All images are not provides by the WebUi, instead they are retrieved from the imageprovider.
