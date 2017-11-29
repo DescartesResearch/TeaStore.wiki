@@ -8,7 +8,7 @@ Please note that some common issues that might occur after deployment and their 
 
 # Run Pet Supply Store Containers using Docker
 
-The recommended way of running the Pet Supply Store is by using docker containers. All services are available as docker images on [hub.docker.com](https://hub.docker.com) for download. The Pet Supply Store consists of seven images. Five for each service, one for the registry, and one optional image with a pre-configured database. An alternative option to deploying the separate images is the use of the [`descartesresearch/petsupplystore-all`](https://hub.docker.com/descartesresearch/petsupplystore-all) image. It is designed for users who just want to take a look a the Pet Supply Store using one single deployment. For most other use-cases, the single use images should be deployed.
+The recommended way of running the Pet Supply Store is by using docker containers. All services are available as docker images on [hub.docker.com](https://hub.docker.com) for download. The Pet Supply Store consists of seven images. Five for each service, one for the registry, and one optional image with a pre-configured database. An alternative option to deploying the separate images is the use of the [`descartesresearch/petsupplystore-all`](https://hub.docker.com/descartesresearch/petsupplystore-all) image. It is designed for users who just want to take a look a the Pet Supply Store using one single deployment. For most other use-cases, we recommend using the separate images.
 
 ## 1. Run as a Single Container
 
