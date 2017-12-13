@@ -16,6 +16,7 @@ The Persistence service provides access to the data persisted in the relational 
 
 # Recommender
 The Recommender is used to generate individual product recommendations for each user. It is trained using all existing orders. Recommendations are generated based on the users current shopping cart, the user's previous orders and/or the item the user is currently looking at.
+The item rating of each user is based on his purchases.
 
 If the current user is unknown (e.g., if the user is not logged in or did not purchase anything yet), a fallback algorithm based on the item popularity is chosen.
 If the user is known, [Slope One](https://en.wikipedia.org/wiki/Slope_One) as [item-based collaborative filtering](https://en.wikipedia.org/wiki/Item-item_collaborative_filtering) is applied to calculate the recommendations.
