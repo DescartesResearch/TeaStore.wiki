@@ -15,7 +15,8 @@ The Store service represents a traditional middle tier, which contains business 
 The Persistence service provides access to the data persisted in the relational database back-end. It maps the relational entities to the JSON entity objects passed between services using the EclipseLink JPA ORM mapper. It features endpoints for general CRUD-Operations (Create, Read, Update, Delete) for the persistent entities. The persistence provider uses a second level entity cache provided by the JPA implementation. As such, it also acts as a caching layer.
 
 # Recommender
-The Recommender is used to generate individual product recommendations for each user. It is trained using all existing orders. Recommendations are generated based on the users current shopping cart, the user's previous orders and the item the user is currently looking at. 
+The Recommender is used to generate individual product recommendations for each user. It is trained using all existing orders. Recommendations are generated based on the users current shopping cart, the user's previous orders and/or the item the user is currently looking at.
+If the current user is unknown (e.g., if the user is not logged in or did not purchase anything yet), a fallback algorithm based on the item popularity is chosen.
 
 The current version of the Recommender uses a simple popularity based algorithm. For future versions, more complex recommendation approaches are planned.
 
