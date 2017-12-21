@@ -6,7 +6,13 @@ The WebUi provides the Pet Supply Store front-end using Servlets in combination 
 The UI provides a status page at `http://$host$:$port$/tools.descartes.petsupplystore.webui/status` indicating the current state of the Pet Supply Store. The status view lists the instance count and hosts for all registered service instances.
 
 # ImageProvider
-TODO
+The Image Provider delivers images to the WebUI as base64 encoded strings to embed them in the final HTML. It matches the provided product ID or UI name (the filename for images not representing a product and therefore without product ID) and the image size to a unique image identifier.
+
+* If the product ID or UI name is not available to the Image Provider, a standard "_not found_" image will be delivered in the correct size.
+* If the product ID or UI name is found but not in the requested size, the largest image will be loaded and scaled. The scaled image is stored for later use.
+* If the product ID or UI name and size is found, the image will be loaded and delivered.
+
+To speed up image delivery, an in-memory cache with Least Frequently Used (LFU) replacemenent strategy is in place. Before loading an image from the physical drive, a cache lookup will be performed and if the image is present, delivered directly from cache or from the physical drive otherwise.
 
 # Store
 The Store service represents a traditional middle tier, which contains business logic. It also delegates calls to the Recommender and Persistence services. In additon, it handles user and session authentication. Passwords are hashed using [BCrypt](https://en.wikipedia.org/wiki/Bcrypt). To validate sessions the SessionBlob is salted and hashed using [SHA512](https://en.wikipedia.org/wiki/SHA-2) and stored in a cookie. When a SessionBlob is received, the cookie content is re-salted and checked against the hash to check for session tampering.
