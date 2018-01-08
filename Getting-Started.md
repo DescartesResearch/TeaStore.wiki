@@ -8,7 +8,7 @@ Please note that some common issues that might occur after deployment and their 
 
 # Run Pet Supply Store Containers using Docker
 
-The recommended way of running the Pet Supply Store is by using docker containers. All services are available as docker images on [hub.docker.com](https://hub.docker.com) for download. The Pet Supply Store consists of seven images. Five for each service, one for the registry, and one optional image with a pre-configured database. An alternative option to deploying the separate images is the use of the [`descartesresearch/petsupplystore-all`](https://hub.docker.com/descartesresearch/petsupplystore-all) image. It is designed for users who just want to take a look a the Pet Supply Store using one single deployment. For most other use-cases, we recommend using the separate images.
+The recommended way of running the Pet Supply Store is by using docker containers. All services are available as docker images on [hub.docker.com](https://hub.docker.com) for download. The Pet Supply Store consists of seven images. Five for each service, one for the registry, and one optional image with a pre-configured database. An alternative option to deploying the separate images is the use of the [`descartesresearch/r/petsupplystore-all`](https://hub.docker.com/r/descartesresearch/petsupplystore-all) image. It is designed for users who just want to take a look a the Pet Supply Store using one single deployment. For most other use-cases, we recommend using the separate images.
 
 ## 1. Run as a Single Container
 
@@ -27,19 +27,19 @@ Running the Pet Supply Store as single use containers is the recommended way for
 
 All Pet Supply Store docker images with mandatory environment variables that must be set:
 
-* [`descartesresearch/petsupplystore-registry`](https://hub.docker.com/descartesresearch/petsupplystore-registry)
+* [`descartesresearch/petsupplystore-registry`](https://hub.docker.com/r/descartesresearch/petsupplystore-registry)
 	* HOST\_NAME, SERVICE\_PORT
-* [`descartesresearch/petsupplystore-webui`](https://hub.docker.com/descartesresearch/petsupplystore-webui)
+* [`descartesresearch/petsupplystore-webui`](https://hub.docker.com/r/descartesresearch/petsupplystore-webui)
 	* REGISTRY\_HOST, REGISTRY\_PORT, HOST\_NAME, SERVICE\_PORT
-* [`descartesresearch/petsupplystore-store`](https://hub.docker.com/descartesresearch/petsupplystore-store)
+* [`descartesresearch/petsupplystore-store`](https://hub.docker.com/r/descartesresearch/petsupplystore-store)
 	* REGISTRY\_HOST, REGISTRY\_PORT, HOST\_NAME, SERVICE\_PORT
-* [`descartesresearch/petsupplystore-persistence`](https://hub.docker.com/descartesresearch/petsupplystore-persistence)
+* [`descartesresearch/petsupplystore-persistence`](https://hub.docker.com/r/descartesresearch/petsupplystore-persistence)
 	* REGISTRY\_HOST, REGISTRY\_PORT, HOST\_NAME, SERVICE\_PORT, DB\_HOST, DB\_PORT
-* [`descartesresearch/petsupplystore-recommender`](https://hub.docker.com/descartesresearch/petsupplystore-recommender)
+* [`descartesresearch/petsupplystore-recommender`](https://hub.docker.com/r/descartesresearch/petsupplystore-recommender)
 	* REGISTRY\_HOST, REGISTRY\_PORT, HOST\_NAME, SERVICE\_PORT
-* [`descartesresearch/petsupplystore-image`](https://hub.docker.com/descartesresearch/petsupplystore-image)
+* [`descartesresearch/petsupplystore-image`](https://hub.docker.com/r/descartesresearch/petsupplystore-image)
 	* REGISTRY\_HOST, REGISTRY\_PORT, HOST\_NAME, SERVICE\_PORT
-* [`descartesresearch/petsupplystore-db`](https://hub.docker.com/descartesresearch/petsupplystore-db)
+* [`descartesresearch/petsupplystore-db`](https://hub.docker.com/r/descartesresearch/petsupplystore-db)
 	* _none_
 
 In case of a new installation, a working registry is the first container that must be active and the host name (or IP) as well as the used port must be known. The registry can be started with the following command. Remember to replace the example values with the correct values for your setup. The host name and port refer to the system running the docker service. Make sure that _SERVICE\_PORT_ and the port mapping to the docker container (`-p 10000:8080`) are identical.
