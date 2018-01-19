@@ -28,22 +28,22 @@ Running the Pet Supply Store as single use containers is the recommended way for
 * _RECOMMENDER\_ALGORITHM_ : Recommendation algorithm, valid values: "Popularity", "SlopeOne", "PreprocessedSlopeOne". (Optional parameter for Recommender, set as "SlopeOne" by default).
 
 
-All Pet Supply Store docker images with mandatory environment variables that must be set:
+All Pet Supply Store docker images with their respective environment variables:
 
 * [`descartesresearch/petsupplystore-registry`](https://hub.docker.com/r/descartesresearch/petsupplystore-registry)
-	* HOST\_NAME, SERVICE\_PORT
+	* Mandatory: HOST\_NAME, SERVICE\_PORT
 * [`descartesresearch/petsupplystore-webui`](https://hub.docker.com/r/descartesresearch/petsupplystore-webui)
-	* REGISTRY\_HOST, REGISTRY\_PORT, HOST\_NAME, SERVICE\_PORT
-	* Optional environment variables: PROXY\_NAME, PROXY\_PORT
+	* Mandatory: REGISTRY\_HOST, REGISTRY\_PORT, HOST\_NAME, SERVICE\_PORT
+	* Optional: PROXY\_NAME, PROXY\_PORT
 * [`descartesresearch/petsupplystore-store`](https://hub.docker.com/r/descartesresearch/petsupplystore-store)
-	* REGISTRY\_HOST, REGISTRY\_PORT, HOST\_NAME, SERVICE\_PORT
+	* Mandatory: REGISTRY\_HOST, REGISTRY\_PORT, HOST\_NAME, SERVICE\_PORT
 * [`descartesresearch/petsupplystore-persistence`](https://hub.docker.com/r/descartesresearch/petsupplystore-persistence)
-	* REGISTRY\_HOST, REGISTRY\_PORT, HOST\_NAME, SERVICE\_PORT, DB\_HOST, DB\_PORT
+	* Mandatory: REGISTRY\_HOST, REGISTRY\_PORT, HOST\_NAME, SERVICE\_PORT, DB\_HOST, DB\_PORT
 * [`descartesresearch/petsupplystore-recommender`](https://hub.docker.com/r/descartesresearch/petsupplystore-recommender)
-	* REGISTRY\_HOST, REGISTRY\_PORT, HOST\_NAME, SERVICE\_PORT
-	* Optional environment variables: RECOMMENDER\_RETRAIN\_LOOP\_TIME, RECOMMENDER\_ALGORITHM
+	* Mandatory: REGISTRY\_HOST, REGISTRY\_PORT, HOST\_NAME, SERVICE\_PORT
+	* Optional: RECOMMENDER\_RETRAIN\_LOOP\_TIME, RECOMMENDER\_ALGORITHM
 * [`descartesresearch/petsupplystore-image`](https://hub.docker.com/r/descartesresearch/petsupplystore-image)
-	* REGISTRY\_HOST, REGISTRY\_PORT, HOST\_NAME, SERVICE\_PORT
+	* Mandatory: REGISTRY\_HOST, REGISTRY\_PORT, HOST\_NAME, SERVICE\_PORT
 * [`descartesresearch/petsupplystore-db`](https://hub.docker.com/r/descartesresearch/petsupplystore-db)
 	* _none_
 
