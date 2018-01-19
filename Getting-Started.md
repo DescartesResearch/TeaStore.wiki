@@ -18,12 +18,15 @@ Running the Pet Supply Store as single use containers is the recommended way for
 
 * _REGISTRY\_HOST_ : The host name or IP of the machine running the registry container.
 * _REGISTRY\_PORT_ : The port of the machine running the registry container.
-* _HOST\_NAME_ : The host name or IP of the machine that will be running the container.
+* _HOST\_NAME_ : The host name or IP of the machine that will be running the container. Uses the OS-provided hostname if unset.
 * _SERVICE\_PORT_ : The port of the machine that will be running the container and that is published via `-p`.
 * _DB\_HOST_ : The host name or IP of the machine running the database (only needed for persistence service).
 * _DB\_PORT_ : The port the database is bound to (only needed for persistence servcie).
 * _PROXY\_NAME_ : Name of the front-end load balancer proxy (should only be needed for WebUI and only if it uses a front-end load balancer).
 * _PROXY\_PORT_ : Port of the front-end load balancer proxy (should only be needed for WebUI and only if it uses a front-end load balancer).
+* _RECOMMENDER\_RETRAIN\_LOOP\_TIME_ : Time in ms for the Recommender to wait before retraining itself. (Optional parameter for Recommender, set as 0 (disabled) by default).
+* _RECOMMENDER\_ALGORITHM_ : Recommendation algorithm Valid values: "Popularity", "SlopeOne", "PreprocessedSlopeOne". (Optional parameter for Recommender, set as "SlopeOne" by default).
+
 
 All Pet Supply Store docker images with mandatory environment variables that must be set:
 
@@ -31,12 +34,14 @@ All Pet Supply Store docker images with mandatory environment variables that mus
 	* HOST\_NAME, SERVICE\_PORT
 * [`descartesresearch/petsupplystore-webui`](https://hub.docker.com/r/descartesresearch/petsupplystore-webui)
 	* REGISTRY\_HOST, REGISTRY\_PORT, HOST\_NAME, SERVICE\_PORT
+	* Optional environment variables: PROXY\_NAME, PROXY\_PORT
 * [`descartesresearch/petsupplystore-store`](https://hub.docker.com/r/descartesresearch/petsupplystore-store)
 	* REGISTRY\_HOST, REGISTRY\_PORT, HOST\_NAME, SERVICE\_PORT
 * [`descartesresearch/petsupplystore-persistence`](https://hub.docker.com/r/descartesresearch/petsupplystore-persistence)
 	* REGISTRY\_HOST, REGISTRY\_PORT, HOST\_NAME, SERVICE\_PORT, DB\_HOST, DB\_PORT
 * [`descartesresearch/petsupplystore-recommender`](https://hub.docker.com/r/descartesresearch/petsupplystore-recommender)
 	* REGISTRY\_HOST, REGISTRY\_PORT, HOST\_NAME, SERVICE\_PORT
+	* Optional environment variables: RECOMMENDER\_RETRAIN\_LOOP\_TIME, RECOMMENDER\_ALGORITHM
 * [`descartesresearch/petsupplystore-image`](https://hub.docker.com/r/descartesresearch/petsupplystore-image)
 	* REGISTRY\_HOST, REGISTRY\_PORT, HOST\_NAME, SERVICE\_PORT
 * [`descartesresearch/petsupplystore-db`](https://hub.docker.com/r/descartesresearch/petsupplystore-db)
