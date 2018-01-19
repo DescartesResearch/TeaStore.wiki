@@ -19,7 +19,7 @@ Running the Pet Supply Store as single use containers is the recommended way for
 * _REGISTRY\_HOST_ : The host name or IP of the machine running the registry container.
 * _REGISTRY\_PORT_ : The port of the machine running the registry container.
 * _HOST\_NAME_ : The host name or IP of the machine that will be running the container. Uses the OS-provided hostname if unset.
-* _SERVICE\_PORT_ : The port of the machine that will be running the container and that is published via `-p`.
+* _SERVICE\_PORT_ : The port of the machine that will be running the container and that is published via `-p`. The service will register at the registry using this port.
 * _DB\_HOST_ : The host name or IP of the machine running the database (only needed for persistence service).
 * _DB\_PORT_ : The port the database is bound to (only needed for persistence servcie).
 * _PROXY\_NAME_ : Name of the front-end load balancer proxy (should only be needed for WebUI and only if it uses a front-end load balancer).
