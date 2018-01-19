@@ -14,7 +14,7 @@ The recommended way of running the Pet Supply Store is by using docker container
 
 ## 2. Run as Multiple Single Service Containers
 
-Running the Pet Supply Store as single use containers is the recommended way for benchmarking, testing and modelling. The store consists of the registry image, five service images and a pre-configured database image running MariaDB. All images to run the containers are shown below. All containers except `petsupplystore-db` support up to eight different environment variables that can be set on container start. 
+Running the Pet Supply Store as single use containers is the recommended way for benchmarking, testing and modelling. The store consists of the registry image, five service images and a pre-configured database image running MariaDB. All images to run the containers are shown below. All containers except `petsupplystore-db` support different environment variables that can be set on container start. 
 
 * _REGISTRY\_HOST_ : The host name or IP of the machine running the registry container.
 * _REGISTRY\_PORT_ : The port of the machine running the registry container.
