@@ -31,19 +31,25 @@ Running the Pet Supply Store as single use containers is the recommended way for
 All Pet Supply Store docker images with their respective environment variables:
 
 * [`descartesresearch/petsupplystore-registry`](https://hub.docker.com/r/descartesresearch/petsupplystore-registry)
-	* Mandatory: HOST\_NAME, SERVICE\_PORT
+	* Mandatory: SERVICE\_PORT
+	* Recommended: HOST\_NAME
 * [`descartesresearch/petsupplystore-webui`](https://hub.docker.com/r/descartesresearch/petsupplystore-webui)
-	* Mandatory: REGISTRY\_HOST, REGISTRY\_PORT, HOST\_NAME, SERVICE\_PORT
+	* Mandatory: REGISTRY\_HOST, REGISTRY\_PORT, SERVICE\_PORT
+	* Recommended: HOST\_NAME
 	* Optional: PROXY\_NAME, PROXY\_PORT
 * [`descartesresearch/petsupplystore-store`](https://hub.docker.com/r/descartesresearch/petsupplystore-store)
-	* Mandatory: REGISTRY\_HOST, REGISTRY\_PORT, HOST\_NAME, SERVICE\_PORT
+	* Mandatory: REGISTRY\_HOST, REGISTRY\_PORT, SERVICE\_PORT
+	* Recommended: HOST\_NAME
 * [`descartesresearch/petsupplystore-persistence`](https://hub.docker.com/r/descartesresearch/petsupplystore-persistence)
-	* Mandatory: REGISTRY\_HOST, REGISTRY\_PORT, HOST\_NAME, SERVICE\_PORT, DB\_HOST, DB\_PORT
+	* Mandatory: REGISTRY\_HOST, REGISTRY\_PORT, SERVICE\_PORT, DB\_HOST, DB\_PORT
+	* Recommended: HOST\_NAME
 * [`descartesresearch/petsupplystore-recommender`](https://hub.docker.com/r/descartesresearch/petsupplystore-recommender)
-	* Mandatory: REGISTRY\_HOST, REGISTRY\_PORT, HOST\_NAME, SERVICE\_PORT
+	* Mandatory: REGISTRY\_HOST, REGISTRY\_PORT, SERVICE\_PORT
+	* Recommended: HOST\_NAME
 	* Optional: RECOMMENDER\_RETRAIN\_LOOP\_TIME, RECOMMENDER\_ALGORITHM
 * [`descartesresearch/petsupplystore-image`](https://hub.docker.com/r/descartesresearch/petsupplystore-image)
-	* Mandatory: REGISTRY\_HOST, REGISTRY\_PORT, HOST\_NAME, SERVICE\_PORT
+	* Mandatory: REGISTRY\_HOST, REGISTRY\_PORT, SERVICE\_PORT
+	* Recommended: HOST\_NAME
 * [`descartesresearch/petsupplystore-db`](https://hub.docker.com/r/descartesresearch/petsupplystore-db)
 	* _none_
 
