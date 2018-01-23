@@ -11,7 +11,7 @@ We recommend using the Docker deployment, as it is the easiest. We also provide 
 
 # 2. Generating Load
 
-Generate load by sending HTTP Requests either to the WebUI service instances or to a self-configured front-end load balancer. You can send requests using your browser. For more controlled testing and for testing at higher loads, you may want to use a load generator. Any HTTP load generator capable of sending POST and GET requests and supporting Cookies should work with the Pet Supply Store.
+Generate load by sending HTTP requests either to the WebUI service instances or to a self-configured front-end load balancer. You can send requests using your browser. For more controlled testing and for testing at higher loads, you may want to use a load generator. Any HTTP load generator capable of sending POST and GET requests and supporting Cookies should work with the Pet Supply Store.
 
 We recommend using one of our tested load generators:
 
