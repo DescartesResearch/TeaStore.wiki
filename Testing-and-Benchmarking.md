@@ -70,7 +70,7 @@ You can run the test from your director by starting the _httploadgenerator.jar_ 
 
 The example uses the following command-line switches (feel free to use the _-h_ switch for help):
 
-* _-d_ : starts the **d**irector model (required).
+* _-d_ : starts the **d**irector mode (required).
 * _-s_ : specifies the addres**s** of the load generator machine. Use comma separated addresses if you use multiple load generator machines (no whitespaces!).
 * _-a_ : specifies the **a**rrival rate file (load intensity profile).
 * _-l_ : specifies the **l**ua user profile script.
