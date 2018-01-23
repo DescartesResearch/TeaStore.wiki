@@ -7,7 +7,7 @@ In general, the three deployment options described on the [Getting Started](Gett
 * [Deploy the Pet Supply Store in one or several Java Application Container(s)](Getting-Started#deploy-the-pet-supply-store-in-java-application-containers)
 * [Setup and run the Pet Supply Store Development Environment](Getting-Started#setup-and-run-the-pet-supply-store-development-environment)
 
-We recommend using the Docker deployment, as it is the easiest. We also provide instrumented Containers (using [Kieker](http://kieker-monitoring.net)) that may be useful when requiring additional instrumentation. Manual deployment in application containers is primarily necessary if you are using specialized or modified application containers for your tests. Setting up the development environment is only necessary if you intend to modify the code.
+We recommend using the Docker deployment, as it is the easiest. We also provide instrumented Containers (using [Kieker](http://kieker-monitoring.net)) that may be useful when requiring additional instrumentation. Manual deployment in application servers is primarily necessary if you are using specialized or modified application servers for your tests. Setting up the development environment is only necessary if you intend to modify the code.
 
 # 2. Generating Load
 
