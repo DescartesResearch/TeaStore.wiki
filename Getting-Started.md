@@ -61,7 +61,7 @@ After the registry is up, start the database container needed for the persistenc
 
 `docker run -p 3306:3306 -d descartesresearch/petsupplystore-db`
 
-As the last step, all other services can be started with their respective `docker run` command. We recommend the following startup order and assume the registry is running on server 10.1.2.3 on port 10000, the docker service running on 10.1.2.30 and the database at 10.1.2.20:3306. The values must be changed accordingly.
+As the last step, all other services can be started with their respective `docker run` command. We recommend the following startup order and assume the registry is running on server 10.1.2.3 on port 10000, the other services running on 10.1.2.30 and the database at 10.1.2.20:3306. The values must be changed accordingly.
 
 1. Persistence
 	`docker run -e "REGISTRY_HOST=10.1.2.3" -e "REGISTRY_PORT=10000" -e "HOST_NAME=10.1.2.30" -e "SERVICE_PORT=1111" -e "DB_HOST=10.1.2.20" -e "DB_PORT=3306" -p 1111:8080 -d descartesresearch/petsupplystore-persistence`
