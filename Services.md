@@ -31,4 +31,4 @@ We implemented two versions of the algorithm: One CPU-intensive, calculating the
 # Registry
 The Registry provides information about how many service instances are online for each service and where they are located. Service instance register themselves at the registry on startup. Services are also required to send a heartbeat signal by re-registering periodically.  Services missing their heartbeat for more than 10 s are assumed to be offline until the register function is called again.
 
-Every running instance of the Pet Supply Store uses a single one registry. The Pet Supply Store is a test application. By limiting it to a single registry instance, it enables easy configuration of multiple parallel Pet Supply Stores with minimal configuration overhead.
+Every running instance of the Pet Supply Store uses one single registry. The Pet Supply Store is a test application. By limiting it to a single registry instance, it enables easy configuration of multiple parallel Pet Supply Stores with minimal configuration overhead.
