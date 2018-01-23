@@ -97,7 +97,7 @@ Download the latest WARs here:
 
 To run the Pet Supply Store in a single application server, simply deploy all the WARs on that server and start it. The services will always assume that the registry runs locally on port 8080, unless otherwise configured. If the port is not 8080, specify the Java environment variable as documented below for the multiple container setup.
 
-The Pet supply store requires a running and configured MySQL/MariaDB database ase detailed below in [3. Database configuration](#3-database-configuration). Note that the container must have a working MySQL/MariaDB driver installed, the driver is not provided with the services.
+The Pet supply store requires a running and configured MySQL/MariaDB database ase detailed below in [3. Database configuration](#3-database-configuration). Note that the application server must have a working MySQL/MariaDB driver installed, the driver is not provided with the services.
 
 ## 2. Running on Multiple Application Servers
 
