@@ -9,40 +9,40 @@ The Tea Store is designed to be a reference / test application to be used in ben
 
 ## Getting Started
 
-To get started, we recommend running the Pet Supply Store in an environment of your choice. We offer three ways of deploying and running the Pet Supply Store:
-* The easiest way: [Run Pet Supply Store Container(s) using Docker](Getting-Started#run-pet-supply-store-containers-using-docker) (Recommended)
-* [Deploy the Pet Supply Store in one or several Java Application Server(s)](Getting-Started#deploy-the-pet-supply-store-in-java-application-servers)
-* [Setup and run the Pet Supply Store Development Environment](Getting-Started#setup-and-run-the-pet-supply-store-development-environment)
+To get started, we recommend running the Tea Store in an environment of your choice. We offer three ways of deploying and running the Tea Store:
+* The easiest way: [Run Tea Store Container(s) using Docker](Getting-Started#run-tea-store-containers-using-docker) (Recommended)
+* [Deploy the Tea Store in one or several Java Application Server(s)](Getting-Started#deploy-the-tea-store-in-java-application-servers)
+* [Setup and run the Tea Store Development Environment](Getting-Started#setup-and-run-the-tea-store-development-environment)
 
-## Pet Supply Store Architecture and Services
-The Pet Supply Store is a micro-service based web application. It features five distinct services and is specifically desined to allow each service to be replicated as desired without functional constraints. Services communicate with each other using Netfix's client side load balancer [Ribbon](https://github.com/Netflix/ribbon). The five servies are as follows:
-* _tools.descartes.petstore.webui_: WebUI Service
-* _tools.descartes.petstore.store_: Buisiness Logic Service
-* _tools.descartes.petstore.recommender_: Recommender Service
-* _tools.descartes.petstore.persistence_: Persistence Provider Service
-* _tools.descartes.petstore.image_: Image Provider Service
+## Tea Store Architecture and Services
+The Tea Store is a micro-service based web application. It features five distinct services and is specifically desined to allow each service to be replicated as desired without functional constraints. Services communicate with each other using Netfix's client side load balancer [Ribbon](https://github.com/Netflix/ribbon). The five servies are as follows:
+* _tools.descartes.teastore.webui_: WebUI Service
+* _tools.descartes.teastore.auth_: Authentication Service
+* _tools.descartes.teastore.recommender_: Recommender Service
+* _tools.descartes.teastore.persistence_: Persistence Provider Service
+* _tools.descartes.teastore.image_: Image Provider Service
 
-Service register at a separate simple registry, which is provided with the Pet Supply Store. Any service registering with the registry is automatically called by all other services which require it.
+Service register at a separate simple registry, which is provided with the Tea Store. Any service registering with the registry is automatically called by all other services which require it.
 
-Note that the Pet Supply Store does not feature a front-end load balancer for the WebUI. If you want to use multiple WebUI instances, you must configure a front-end load balancer yourself or configure your load driver to use all available WebUI instances.
+Note that the Tea Store does not feature a front-end load balancer for the WebUI. If you want to use multiple WebUI instances, you must configure a front-end load balancer yourself or configure your load driver to use all available WebUI instances.
 
-Also take care to check the common known issues when deploying the Pet Supply Store on our [Troubleshooting page](Troubleshooting).
+Also take care to check the common known issues when deploying the Tea Store on our [Troubleshooting page](Troubleshooting).
 
-## Using the Pet Supply Store for Testing and Benchmarking
+## Using the Tea Store for Testing and Benchmarking
 
-To use the Pet Supply Store for benchmarking and/or testing, one usually needs at least a load generator. More commonly, a testing harness with integrated load generation is employed. In addition, some instrumentation may be required or useful.
+To use the Tea Store for benchmarking and/or testing, one usually needs at least a load generator. More commonly, a testing harness with integrated load generation is employed. In addition, some instrumentation may be required or useful.
 
-Also note our general comments on [testing and benchmarking using the Pet Supply Store](Testing-and-Benchmarking).
+Also note our general comments on [testing and benchmarking using the Tea Store](Testing-and-Benchmarking).
 
 ### Testing Harness / Load Generator
 
-The following testing harnesses have been tested for use with the Pet Supply Store. You can find documentation on how to use these load generators in this wiki:
+The following testing harnesses have been tested for use with the Tea Store. You can find documentation on how to use these load generators in this wiki:
 
 * [LIMBO HTTP load generator](Testing-and-Benchmarking#21-limbo-http-load-generator)
 * [JMeter](Testing-and-Benchmarking#22-jmeter)
 
-### Instrumenting the Pet Supply Store
+### Instrumenting the Tea Store
 
-In theory, the Pet Supply Store can be instrumented with any application monitoring solution. You can, of course, also clone the repository and instrument the code yourself (see [Setting up the Development Environment](Getting-Started#setup-and-run-the-pet-supply-store-development-environment)).
+In theory, the Tea Store can be instrumented with any application monitoring solution. You can, of course, also clone the repository and instrument the code yourself (see [Setting up the Development Environment](Getting-Started#setup-and-run-the-tea-store-development-environment)).
 
-For using an application monitoring solution, we recommend using [Kieker](http://kieker-monitoring.net). We provide pre-packaged Docker containers already running Kieker alongside the Pet Supply Store. You can find a description of how to run and use them in our [section on instrumentation](Testing-and-Benchmarking#32-docker-containers-with-kieker).
+For using an application monitoring solution, we recommend using [Kieker](http://kieker-monitoring.net). We provide pre-packaged Docker containers already running Kieker alongside the Tea Store. You can find a description of how to run and use them in our [section on instrumentation](Testing-and-Benchmarking#32-docker-containers-with-kieker).
