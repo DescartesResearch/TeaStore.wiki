@@ -1,9 +1,9 @@
-The **Pet Supply Store** consists of 5 replicatable services and a single **Registry** instance. The **WebUI** service retrieves images from the **ImageProvider** and delegates calls to the **Store** service. The **Store** service acts as a middle layer. It retrieves data from the **PersistenceProvider** and product recommendations from the **Recommender** service.
+The **Tea Store** consists of 5 replicatable services and a single **Registry** instance. The **WebUI** service retrieves images from the **ImageProvider**. Users are authenticated by the **Auth** service. Data is retrieved from the **PersistenceProvider** and product recommendations from the **Recommender** service.
 
 # WebUi
-The WebUi provides the Pet Supply Store front-end using Servlets in combination with JSP files. It contains logic to save and retireve values from cookies. Images (with few exceptions) are not provides by the WebUi, but are retrieved from the Image Provider Service instead.
+The WebUi provides the Tea Store front-end using Servlets in combination with JSP files. It contains logic to save and retireve values from cookies. Images (with few exceptions) are not provides by the WebUi, but are retrieved from the Image Provider Service instead.
 
-The UI provides a status page at `http://$host$:$port$/tools.descartes.petsupplystore.webui/status` indicating the current state of the Pet Supply Store. The status view lists the instance count and hosts for all registered service instances.
+The UI provides a status page at `http://$host$:$port$/tools.descartes.petsupplystore.webui/status` indicating the current state of the Tea Store. The status view lists the instance count and hosts for all registered service instances.
 
 # ImageProvider
 The Image Provider delivers images to the WebUI as base64 encoded strings to embed them in the final HTML. It matches the provided product ID or UI name (the filename for images not representing a product and therefore without product ID) and the image size to a unique image identifier.
@@ -31,4 +31,4 @@ We implemented two versions of the algorithm: One CPU-intensive, calculating the
 # Registry
 The Registry provides information about how many service instances are online for each service and where they are located. Service instance register themselves at the registry on startup. Services are also required to send a heartbeat signal by re-registering periodically.  Services missing their heartbeat for more than 10 s are assumed to be offline until the register function is called again.
 
-Every running instance of the Pet Supply Store uses one single registry. The Pet Supply Store is a test application. By limiting it to a single registry instance, it enables easy configuration of multiple parallel Pet Supply Stores with minimal configuration overhead.
+Every running instance of the Tea Store uses one single registry. The Tea Store is a test application. By limiting it to a single registry instance, it enables easy configuration of multiple parallel Tea Stores with minimal configuration overhead.
