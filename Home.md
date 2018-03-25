@@ -1,8 +1,8 @@
-The Pet Supply Store is a micro-service reference and test application developed by the Descartes Research Group at the University of Würzburg. The Pet Supply Store emulates a basic web store for automatically generated, fictitious pet supplies. As it is primarily a test application, it features UI elements for database generation and service resetting in addition to the store itself. 
+The Tea Store is a micro-service reference and test application developed by the Descartes Research Group at the University of Würzburg. The Tea Store emulates a basic web store for automatically generated, fictitious teas and tea accessories and supplies. As it is primarily a test application, it features UI elements for database generation and service resetting in addition to the store itself. 
 
-The Pet Supply Store is a distributed micro-service application featuring five distinct services plus a registry. Each service may be replicated without limit and deployed on separate devices as desired. Services communicate using REST and using the Netflix "[Ribbon](https://github.com/Netflix/ribbon)" client side load balancer.
+The Tea Store is a distributed micro-service application featuring five distinct services plus a registry. Each service may be replicated without limit and deployed on separate devices as desired. Services communicate using REST and using the Netflix "[Ribbon](https://github.com/Netflix/ribbon)" client side load balancer.
 
-The Pet Supply Store is designed to be a reference / test application to be used in benchmarks and tests. Some of its envisioned use-cases are:
+The Tea Store is designed to be a reference / test application to be used in benchmarks and tests. Some of its envisioned use-cases are:
 * Testing performance model extractors and predictors for distributed applications
 * Testing micro-service and cloud management mechanisms, such as multi-tier auto-scalers
 * Testing energy efficiency and power prediction and management mechanisms
