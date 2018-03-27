@@ -226,7 +226,7 @@ web-projects (_services_) to tomcat.
 * Add the services to the server:
     * In the Servers View right click on the Tomcat server
       -> "Add and Remove..."
-    * Select all avalable _tools.descartes.petsupplystore projects_ and click
+    * Select all avalable _tools.descartes.teastore projects_ and click
       "Add All >>"
     * Click "Finish"; You may have to "clean", "publish"
       and/or restart the server
