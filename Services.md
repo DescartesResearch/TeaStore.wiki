@@ -27,6 +27,7 @@ The item rating of the users are based on their purchases.
 If the current user is unknown (e.g., if the user is not logged in or did not purchase anything yet), a fallback algorithm based on the general item popularity is chosen.
 If the user is known, [Slope One](https://en.wikipedia.org/wiki/Slope_One) as [item-based collaborative filtering](https://en.wikipedia.org/wiki/Item-item_collaborative_filtering) is applied to calculate the recommendations.
 We implemented two versions of the algorithm: One CPU-intensive, calculating the item-rankings per user on-the-go and one memory-intensive, calculating the total user rating prediction matrix during the training phase.
+Furthermore, one order-based nearest-neighbor approach is available. Its recommendation time is dependent on the number of items in the current cart as well as the total number of stored orders.
 
 # Registry
 The Registry provides information about how many service instances are online for each service and where they are located. Service instance register themselves at the registry on startup. Services are also required to send a heartbeat signal by re-registering periodically.  Services missing their heartbeat for more than 10 s are assumed to be offline until the register function is called again.
