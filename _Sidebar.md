@@ -1,4 +1,4 @@
-### [Tea Store Home](Home)
+### [TeaStore Home](Home)
 
 1. **[Getting Started](Getting-Started)**
     1. [Run using Docker](Getting-Started#run-pet-supply-store-containers-using-docker)
