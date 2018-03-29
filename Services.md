@@ -5,7 +5,7 @@ The WebUi provides the TeaStore front-end using Servlets in combination with JSP
 
 The UI provides a status page at `http://$host$:$port$/tools.descartes.teastore.webui/status` indicating the current state of the TeaStore. The status view lists the instance count and hosts for all registered service instances.
 
-# ImageProvider
+# Image Provider
 The Image Provider delivers images to the WebUI as base64 encoded strings to embed them in the final HTML. It matches the provided product ID or UI name (the filename for images not representing a product and therefore without product ID) and the image size to a unique image identifier.
 
 * If the product ID or UI name is not available to the Image Provider, a standard "_not found_" image will be delivered in the correct size.
