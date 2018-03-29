@@ -1,20 +1,20 @@
-To get started, we recommend running the Tea Store in an environment of your choice. We offer three ways of deploying and running the Tea Store:
+To get started, we recommend running the TeaStore in an environment of your choice. We offer three ways of deploying and running the TeaStore:
 
-* Run Tea Store Container(s) using Docker (Recommended)
-* Deploy the Tea Store in one or several Java Application Server(s)
-* Setup and run the Tea Store Development Environment
+* Run TeaStore Container(s) using Docker (Recommended)
+* Deploy the TeaStore in one or several Java Application Server(s)
+* Setup and run the TeaStore Development Environment
 
 Please note that some common issues that might occur after deployment and their solutions are listed on our [Troubleshooting](Troubleshooting) page.
 
-# Run Tea Store Containers using Docker
+# Run TeaStore Containers using Docker
 
-The recommended way of running the Tea Store is by using docker containers. All services are available as docker images on [hub.docker.com](https://hub.docker.com) for download. The Tea Store consists of seven images. Five for each service, one for the registry, and one optional image with a pre-configured database. An alternative option to deploying the separate images is the use of the [`descartesresearch/teastore-all`](https://hub.docker.com/r/descartesresearch/teastore-all) image. It is designed for users who just want to take a look a the Tea Store using one single deployment. For most other use-cases, we recommend using the separate images.
+The recommended way of running the TeaStore is by using docker containers. All services are available as docker images on [hub.docker.com](https://hub.docker.com) for download. The TeaStore consists of seven images. Five for each service, one for the registry, and one optional image with a pre-configured database. An alternative option to deploying the separate images is the use of the [`descartesresearch/teastore-all`](https://hub.docker.com/r/descartesresearch/teastore-all) image. It is designed for users who just want to take a look a the TeaStore using one single deployment. For most other use-cases, we recommend using the separate images.
 
 ## 1. Run as a Single Container
 
 ## 2. Run as Multiple Single Service Containers
 
-Running the Tea Store as single use containers is the recommended way for benchmarking, testing and modelling. The store consists of the registry image, five service images and a pre-configured database image running MariaDB. All images to run the containers are shown below. All containers except `teastore-db` support different environment variables that can be set on container start. 
+Running the TeaStore as single use containers is the recommended way for benchmarking, testing and modelling. The store consists of the registry image, five service images and a pre-configured database image running MariaDB. All images to run the containers are shown below. All containers except `teastore-db` support different environment variables that can be set on container start. 
 
 * _REGISTRY\_HOST_ : The host name or IP of the machine running the registry container.
 * _REGISTRY\_PORT_ : The port of the machine running the registry container.
@@ -28,7 +28,7 @@ Running the Tea Store as single use containers is the recommended way for benchm
 * _RECOMMENDER\_ALGORITHM_ : Recommendation algorithm, valid values: "Popularity", "SlopeOne", "PreprocessedSlopeOne", "OrderBased". (Optional parameter for Recommender, set as "SlopeOne" by default).
 
 
-All Tea Store docker images with their respective environment variables:
+All TeaStore docker images with their respective environment variables:
 
 * [`descartesresearch/teastore-registry`](https://hub.docker.com/r/descartesresearch/teastore-registry)
 	* Mandatory: SERVICE\_PORT
@@ -76,13 +76,13 @@ As the last step, all other services can be started with their respective `docke
 
 Note that this example does not configure the _PROXY\_NAME_ and _PROXY\_PORT_ variables for the WebUI, as it assumes that no front-end load balancer is used. If one is used, both of these variables must be configured for the WebUI.
 
-A new setup may have some common issues, due to JVM and OS configuration. Known issues are documented in the [Troubleshooting](Troubleshooting) page. Specifically, the Tea Store may [fail after a certain time](Troubleshooting#tea-store-starts-failing-after-a-certain-time) before recovering again (usually after 1 minute).
+A new setup may have some common issues, due to JVM and OS configuration. Known issues are documented in the [Troubleshooting](Troubleshooting) page. Specifically, the TeaStore may [fail after a certain time](Troubleshooting#tea-store-starts-failing-after-a-certain-time) before recovering again (usually after 1 minute).
 
-# Deploy the Tea Store in Java Application Server(s)
+# Deploy the TeaStore in Java Application Server(s)
 
-The Tea Store is built to Java WARs, which can be deployed on any Java application container with support for Java Servlet 3.1. It has been primarily tested on Tomcat 8.5, which is the recommended container to use. The Tea Store has six WARs, one for each of the five services and one for the registry.
+The TeaStore is built to Java WARs, which can be deployed on any Java application container with support for Java Servlet 3.1. It has been primarily tested on Tomcat 8.5, which is the recommended container to use. The TeaStore has six WARs, one for each of the five services and one for the registry.
 
-Generally, different services may be co-located in the same application container or be distributed across multiple application server instances as desired. However, multiple instances of the same service must be distributed and can not run in the same application container. At least one instance of each service must be running at any time for the Tea Store to remain functional.
+Generally, different services may be co-located in the same application container or be distributed across multiple application server instances as desired. However, multiple instances of the same service must be distributed and can not run in the same application container. At least one instance of each service must be running at any time for the TeaStore to remain functional.
 
 Download the latest release WARs [here](https://se3.informatik.uni-wuerzburg.de/teastore/release/):
 
@@ -95,13 +95,13 @@ Download the latest release WARs [here](https://se3.informatik.uni-wuerzburg.de/
 
 ## 1. Running in a Single Application Server
 
-To run the Tea Store in a single application server, simply deploy all the WARs on that server and start it. The services will always assume that the registry runs locally on port 8080, unless otherwise configured. If the port is not 8080, specify the Java environment variable as documented below for the multiple container setup.
+To run the TeaStore in a single application server, simply deploy all the WARs on that server and start it. The services will always assume that the registry runs locally on port 8080, unless otherwise configured. If the port is not 8080, specify the Java environment variable as documented below for the multiple container setup.
 
-The Tea Store requires a running and configured MySQL/MariaDB database ase detailed below in [3. Database configuration](#3-database-configuration). Note that the application server must have a working MySQL/MariaDB driver installed, the driver is not provided with the services.
+The TeaStore requires a running and configured MySQL/MariaDB database ase detailed below in [3. Database configuration](#3-database-configuration). Note that the application server must have a working MySQL/MariaDB driver installed, the driver is not provided with the services.
 
 ## 2. Running on Multiple Application Servers
 
-When running the Tea Store on multiple servers, each server must be configured so that services can register with the registry. This is done by setting Java environment variables. In a Tomcat environment, this can be achieved using the _context.xml_. We also use the Java environment for configuring additional properties, such as database location. Specifically, we allow specification of the following environment variables:
+When running the TeaStore on multiple servers, each server must be configured so that services can register with the registry. This is done by setting Java environment variables. In a Tomcat environment, this can be achieved using the _context.xml_. We also use the Java environment for configuring additional properties, such as database location. Specifically, we allow specification of the following environment variables:
 * _servicePort_ : The port under which the services in this container are reachable.
 * _hostName_ : The host name (or IP) under which the services in this container are reachable. Uses the OS-provided host name by default.
 * _registryURL_ : Url of the registry service's REST endpoint. Services in this container will use this URL to register.
@@ -133,11 +133,11 @@ Usually, we use the Tomcat's root _context.xml_ for specifying the environment v
         <Manager pathname="" />
     </Context>
 
-Note that the Tea Store's registry is simple on purpose and does not require any special configuration. However, it is always recommended to start the application server with the registry first before any other services are started. Other application servers may be started and stopped (using an orderly shutdown) at any time during run-time, as long as at least one instance of each service remains active. The registry will also detect services failures when they miss sending their heartbeat. To check the service status, use the status page of any WebUI instance (http://IP:PORT/tools.descartes.petsupplystore.webui/status).
+Note that the TeaStore's registry is simple on purpose and does not require any special configuration. However, it is always recommended to start the application server with the registry first before any other services are started. Other application servers may be started and stopped (using an orderly shutdown) at any time during run-time, as long as at least one instance of each service remains active. The registry will also detect services failures when they miss sending their heartbeat. To check the service status, use the status page of any WebUI instance (http://IP:PORT/tools.descartes.petsupplystore.webui/status).
 
 ## 3. Database configuration
 
-The Tea Store's persistence services use a MySQL/MariaDB database. The database host and port must be configured in the Java environemnt of all containers running persistence services (unless it's localhost:3306, see the example _context.xml_ in [2. Running on Multiple Containers](#2-running-on-multiple-containers)). In addition, all containers running persistence services must have a MySQL/MariaDB driver installed. The Tea Store then expects the MySQL/MariaDB database to have a database named "_teadb_" that can be accessed with the user "_teauser_" using the password "_teapassword_". The store automatically creates the required tables and resets them using the web UI.
+The TeaStore's persistence services use a MySQL/MariaDB database. The database host and port must be configured in the Java environemnt of all containers running persistence services (unless it's localhost:3306, see the example _context.xml_ in [2. Running on Multiple Containers](#2-running-on-multiple-containers)). In addition, all containers running persistence services must have a MySQL/MariaDB driver installed. The TeaStore then expects the MySQL/MariaDB database to have a database named "_teadb_" that can be accessed with the user "_teauser_" using the password "_teapassword_". The store automatically creates the required tables and resets them using the web UI.
 
 To summarize, Database settings:
 * Default Host: **localhost**; can be changed in Java environment (_context.xml_)
@@ -148,16 +148,16 @@ To summarize, Database settings:
 
 ## 4. Viewing the WebUI in a Browser
 
-The Tea Store does not have a front-end load balancer, as front-end load balancer testing is one of its use cases. However, you can access the store in any browser by pointing it to any WebUI service instance. Assuming that an application server with the webui is running on port 8080 on localhost, you would access the web UI using this address:
+The TeaStore does not have a front-end load balancer, as front-end load balancer testing is one of its use cases. However, you can access the store in any browser by pointing it to any WebUI service instance. Assuming that an application server with the webui is running on port 8080 on localhost, you would access the web UI using this address:
 http://localhost:8080/tools.descartes.teastore.webui/
 
 ## 5. Common Issues with a New Setup
 
-A new setup may have some common issues, due to JVM and OS configuration. Known issues are documented in the [Troubleshooting](Troubleshooting) page. These issues include [Tomcat starting slowly](Troubleshooting#tomcat-re-starts-extremely-slowly) and the Tea Store [failing after a certain time](Troubleshooting#tea-store-starts-failing-after-a-certain-time) before recovering again (usually after 1 minute).
+A new setup may have some common issues, due to JVM and OS configuration. Known issues are documented in the [Troubleshooting](Troubleshooting) page. These issues include [Tomcat starting slowly](Troubleshooting#tomcat-re-starts-extremely-slowly) and the TeaStore [failing after a certain time](Troubleshooting#tea-store-starts-failing-after-a-certain-time) before recovering again (usually after 1 minute).
 
-# Setup and Run the Tea Store Development Environment
+# Setup and Run the TeaStore Development Environment
 
-The Tea Store is developed using the Eclipse IDE and built using Maven. Following, we describe how to setup an Eclipse development environment and Tomcat 8.5 Container for developing, running, and testing the Tea Store.
+The TeaStore is developed using the Eclipse IDE and built using Maven. Following, we describe how to setup an Eclipse development environment and Tomcat 8.5 Container for developing, running, and testing the TeaStore.
 
 **Small warning**: When importing the projects into Eclipse and deploying them on the Tomcat, Eclipse tends to modify some of the setting files and break the projects. If that happens, replace all modified files with the HEAD, clean the projects and restart Eclipse (a lot).
 
@@ -236,8 +236,8 @@ web-projects (_services_) to tomcat.
 Install Checkstyle into your Eclipse. You can find it here (Browser Link):
 http://eclipse-cs.sourceforge.net/
 
-The Tea Store uses the well-established and SPEC RG approved
-LIMBO-Checkstyle. It is located in the root directory of the Tea Store
+The TeaStore uses the well-established and SPEC RG approved
+LIMBO-Checkstyle. It is located in the root directory of the TeaStore
 Git repository. To add it to your Eclipse:
 
 * Window -> Preferences -> Checkstyle
