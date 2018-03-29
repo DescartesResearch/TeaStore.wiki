@@ -1,9 +1,9 @@
-The **Tea Store** consists of 5 replicatable services and a single **Registry** instance. The **WebUI** service retrieves images from the **ImageProvider**. Users are authenticated by the **Auth** service. Data is retrieved from the **PersistenceProvider** and product recommendations from the **Recommender** service.
+The **TeaStore** consists of 5 replicatable services and a single **Registry** instance. The **WebUI** service retrieves images from the **ImageProvider**. Users are authenticated by the **Auth** service. Data is retrieved from the **PersistenceProvider** and product recommendations from the **Recommender** service.
 
 # WebUi
-The WebUi provides the Tea Store front-end using Servlets in combination with JSP files. It contains logic to save and retireve values from cookies. Images (with few exceptions) are not provides by the WebUi, but are retrieved from the Image Provider Service instead.
+The WebUi provides the TeaStore front-end using Servlets in combination with JSP files. It contains logic to save and retireve values from cookies. Images (with few exceptions) are not provides by the WebUi, but are retrieved from the Image Provider Service instead.
 
-The UI provides a status page at `http://$host$:$port$/tools.descartes.teastore.webui/status` indicating the current state of the Tea Store. The status view lists the instance count and hosts for all registered service instances.
+The UI provides a status page at `http://$host$:$port$/tools.descartes.teastore.webui/status` indicating the current state of the TeaStore. The status view lists the instance count and hosts for all registered service instances.
 
 # ImageProvider
 The Image Provider delivers images to the WebUI as base64 encoded strings to embed them in the final HTML. It matches the provided product ID or UI name (the filename for images not representing a product and therefore without product ID) and the image size to a unique image identifier.
@@ -14,8 +14,8 @@ The Image Provider delivers images to the WebUI as base64 encoded strings to emb
 
 To speed up image delivery, an in-memory cache with Least Frequently Used (LFU) replacemenent strategy is in place. Before loading an image from the physical drive, a cache lookup will be performed and if the image is present, delivered directly from cache or from the physical drive otherwise.
 
-# Store
-The Store service represents a traditional middle tier, which contains business logic. It also delegates calls to the Recommender and Persistence services. In additon, it handles user and session authentication. Passwords are hashed using [BCrypt](https://en.wikipedia.org/wiki/Bcrypt). To validate sessions the SessionBlob is salted and hashed using [SHA512](https://en.wikipedia.org/wiki/SHA-2) and stored in a cookie. When a SessionBlob is received, the cookie content is re-salted and checked against the hash to check for session tampering.
+# Auth
+The Auth service handles user and session authentication. Passwords are hashed using [BCrypt](https://en.wikipedia.org/wiki/Bcrypt). To validate sessions, the SessionBlob is salted and hashed using [SHA512](https://en.wikipedia.org/wiki/SHA-2) and stored in a cookie. When a SessionBlob is received, the cookie content is re-salted and checked against the hash to check for session tampering.
 
 # Persistence Provider
 The Persistence service provides access to the data persisted in the relational database back-end. It maps the relational entities to the JSON entity objects passed between services using the EclipseLink JPA ORM mapper. It features endpoints for general CRUD-Operations (Create, Read, Update, Delete) for the persistent entities. The persistence provider uses a second level entity cache provided by the JPA implementation. As such, it also acts as a caching layer.
@@ -32,4 +32,4 @@ Furthermore, one order-based nearest-neighbor approach is available. Its recomme
 # Registry
 The Registry provides information about how many service instances are online for each service and where they are located. Service instance register themselves at the registry on startup. Services are also required to send a heartbeat signal by re-registering periodically.  Services missing their heartbeat for more than 10 s are assumed to be offline until the register function is called again.
 
-Every running instance of the Tea Store uses one single registry. The Tea Store is a test application. By limiting it to a single registry instance, it enables easy configuration of multiple parallel Tea Stores with minimal configuration overhead.
+Every running instance of the TeaStore uses one single registry. The TeaStore is a test application. By limiting it to a single registry instance, it enables easy configuration of multiple parallel TeaStores with minimal configuration overhead.
