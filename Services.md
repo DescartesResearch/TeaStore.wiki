@@ -1,7 +1,7 @@
 The **TeaStore** consists of 5 replicatable services and a single **Registry** instance. The **WebUI** service retrieves images from the **ImageProvider**. Users are authenticated by the **Auth** service. Data is retrieved from the **PersistenceProvider** and product recommendations from the **Recommender** service.
 
-# WebUi
-The WebUi provides the TeaStore front-end using Servlets in combination with JSP files. It contains logic to save and retireve values from cookies. Images (with few exceptions) are not provides by the WebUi, but are retrieved from the Image Provider Service instead.
+# WebUI
+The WebUI provides the TeaStore front-end using Servlets in combination with JSP files. It contains logic to save and retireve values from cookies. Images (with few exceptions) are not provides by the WebUi, but are retrieved from the Image Provider Service instead.
 
 The UI provides a status page at `http://$host$:$port$/tools.descartes.teastore.webui/status` indicating the current state of the TeaStore. The status view lists the instance count and hosts for all registered service instances.
 
