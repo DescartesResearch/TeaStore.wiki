@@ -126,6 +126,6 @@ Finally, all other services can be started with their respective `docker run` co
 To run analysis on the generated Kieker traces, copy all trace files into one parent folder and run the kieker trace analysis on the logs as described [here](http://eprints.uni-kiel.de/16537/67/kieker-1.12-userguide.pdf).
 
 Also note that you can, of course, freely combine instrumented and un-instrumented services.several Java Application Container(s)](Getting-Started#deploy-the-teastore-in-java-application-containers)
-* [Setup and run the TeaStore Development Environment](Getting-Started#setup-and-run-the-tea-store-development-environment)
+* [Setup and run the TeaStore Development Environment](Getting-Started#setup-and-run-the-teastore-development-environment)
 
 We recommend using the Docker deployment, as it is the easiest. We also provide instrumented Containers (using [Kieker](http://kieker-monitoring.net)) that may be useful when requiring additional instrumentation. Manual deployment in application servers is primarily necessary if you are using specialized or modified application servers for your tests. Setting up the development environment is only necessary if you intend to modify the code.
