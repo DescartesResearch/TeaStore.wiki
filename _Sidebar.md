@@ -2,7 +2,7 @@
 
 1. **[Getting Started](Getting-Started)**
     1. [Run using Docker](Getting-Started#run-teastore-containers-using-docker)
-    2. [Deploy on Java Application Server](Getting-Started#deploy-the-tea-store-in-java-application-servers)
+    2. [Deploy on Java Application Server](Getting-Started#deploy-the-teastore-in-java-application-servers)
     3. [Setup the Development Environment](Getting-Started#setup-and-run-the-teastore-development-environment)
 2. **[Testing and Benchmarking](Testing-and-Benchmarking)**
     1. [Generating Load](Testing-and-Benchmarking#2-generating-load)
