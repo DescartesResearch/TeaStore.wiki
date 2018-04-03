@@ -83,7 +83,7 @@ The example uses the following command-line switches (feel free to use the _-h_ 
 Using JMeter should be fairly straight forward. Some documentation will appear here shortly.
 
 # 3. Instrumenting the TeaStore
-We provide two ways to monitor the teastore. The store can be instrumented manually in code or using an APM tool of your choice. Alternatively, we provide docker containers with [Kieker](http://kieker-monitoring.net/) instrumentation. 
+We provide two ways to monitor the TeaStore. The store can be instrumented manually in code or using an APM tool of your choice. Alternatively, we provide docker containers with [Kieker](http://kieker-monitoring.net/) instrumentation. 
 
 ## 3.1 Manual Instrumentation
 To manually instrument the teastore with an APM tool follow the instructions to setup the TeaStore in an [application container](https://github.com/DescartesResearch/teastore/wiki/Getting-Started#deploy-the-teastore-in-java-application-containers) or use the docker containers from [here](https://github.com/DescartesResearch/teastore/wiki/Getting-Started#run-teastore-containers-using-docker). Using such a deployment, the TeaStore can be instrumented just like any other application. For further instruction see the documentation of your APM tool.
