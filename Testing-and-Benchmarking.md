@@ -1,11 +1,11 @@
-You may want to test and benchmark using the Tea Store for all kinds of purposes. This section provides a guide about some of the existing and recommended deployment, load generation, and instrumentation options that you may want to use when testing.
+You may want to test and benchmark using the TeaStore for all kinds of purposes. This section provides a guide about some of the existing and recommended deployment, load generation, and instrumentation options that you may want to use when testing.
 
-# 1. Deploying the Tea Store for Testing
+# 1. Deploying the TeaStore for Testing
 
-In general, the three deployment options described on the [Getting Started](Getting-Started) page apply. We offer three ways of deploying and running the Tea Store:
-* The easiest way: [Run Tea Store Container(s) using Docker](Getting-Started#run-tea-store-containers-using-docker) (Recommended)
-* [Deploy the Tea Store in one or several Java Application Container(s)](Getting-Started#deploy-the-tea-store-in-java-application-containers)
-* [Setup and run the Tea Store Development Environment](Getting-Started#setup-and-run-the-tea-store-development-environment)
+In general, the three deployment options described on the [Getting Started](Getting-Started) page apply. We offer three ways of deploying and running the TeaStore:
+* The easiest way: [Run TeaStore Container(s) using Docker](Getting-Started#run-teastore-containers-using-docker) (Recommended)
+* [Deploy the TeaStore in one or several Java Application Container(s)](Getting-Started#deploy-the-teastore-in-java-application-containers)
+* [Setup and run the TeaStore Development Environment](Getting-Started#setup-and-run-the-teastore-development-environment)
 
 We recommend using the Docker deployment, as it is the easiest. We also provide instrumented Containers (using [Kieker](http://kieker-monitoring.net)) that may be useful when requiring additional instrumentation. Manual deployment in application servers is primarily necessary if you are using specialized or modified application servers for your tests. Setting up the development environment is only necessary if you intend to modify the code.
 
@@ -24,7 +24,7 @@ The [LIMBO HTTP Load Generator](https://github.com/joakimkistowski/HTTP-Load-Gen
 
 The HTTP Load Generator must be deployed on at least two machines to run. It uses at least one load generator machine from which load is generated, requests are sent, and responses are received. As an additional machine, it must be deployed on a director machine (this is usually your PC) from which the test is controlled. Config files are read from the director machine and result files are written to this machine as well.
 
-To run the Tea Store with the LIMBO HTTP Load Generator, you must do the following (assuming the Tea Store is already up and running):
+To run the TeaStore with the LIMBO HTTP Load Generator, you must do the following (assuming the TeaStore is already up and running):
 
 1. Deploy and start the load generator
 2. Create/download a load intensity profile
@@ -53,7 +53,7 @@ Place your load intensity profile on the director machine. For simplicity, the f
 
 The request definition script defines which requests to send. It can create context-sensitive requests based on the responses and is defined in the LUA scripting language. The library functions to be used in the script are documented [here](https://github.com/joakimkistowski/HTTP-Load-Generator#32-scripting-the-requests-themselves).
 
-To start, download one of our Tea Store request profiles and place it on the director machine. For simplicity, place it in the same directory as the _httploadgenerator.jar_.
+To start, download one of our TeaStore request profiles and place it on the director machine. For simplicity, place it in the same directory as the _httploadgenerator.jar_.
 
 We provide these two request scripts:
 
@@ -82,11 +82,11 @@ The example uses the following command-line switches (feel free to use the _-h_ 
 
 Using JMeter should be fairly straight forward. Some documentation will appear here shortly.
 
-# 3. Instrumenting the Tea Store
+# 3. Instrumenting the TeaStore
 We provide two ways to monitor the teastore. The store can be instrumented manually in code or using an APM tool of your choice. Alternatively, we provide docker containers with [Kieker](http://kieker-monitoring.net/) instrumentation. 
 
 ## 3.1 Manual Instrumentation
-To manually instrument the teastore with an APM tool follow the instructions to setup the Tea Store in an [application container](https://github.com/DescartesResearch/teastore/wiki/Getting-Started#deploy-the-tea-store-in-java-application-containers) or use the docker containers from [here](https://github.com/DescartesResearch/teastore/wiki/Getting-Started#run-tea-store-containers-using-docker). Using such a deployment, the Tea Store can be instrumented just like any other application. For further instruction see the documentation of your APM tool.
+To manually instrument the teastore with an APM tool follow the instructions to setup the TeaStore in an [application container](https://github.com/DescartesResearch/teastore/wiki/Getting-Started#deploy-the-teastore-in-java-application-containers) or use the docker containers from [here](https://github.com/DescartesResearch/teastore/wiki/Getting-Started#run-teastore-containers-using-docker). Using such a deployment, the TeaStore can be instrumented just like any other application. For further instruction see the documentation of your APM tool.
 
 ## 3.2 Docker containers with Kieker
 We provide docker containers for all services which are already instrumented using [Kieker](http://kieker-monitoring.net/). These containers can be found at:
@@ -106,11 +106,11 @@ As with the regular setup, the registry must be started first using the followin
 
 `docker run -v /var/logs/registry:/opt/kieker/logs -e "HOST_NAME=10.1.2.3" -e "SERVICE_PORT=10000" -p 10000:8080 -d descartesresearch/teastore-registry-kieker`
 
-Next, start a database, just as you would if you were running the uninstrumented Tea Store:
+Next, start a database, just as you would if you were running the uninstrumented TeaStore:
 
 `docker run -p 3306:3306 -d descartesresearch/teastore-db`
 
-Finally, all other services can be started with their respective `docker run` command. We recommend the following startup order and assume the registry is running on server 10.1.2.3 on port 10000, the Tea Store services are running on 10.1.2.30 and the database at 10.1.2.20:3306. The values must be changed accordingly for your setup. 
+Finally, all other services can be started with their respective `docker run` command. We recommend the following startup order and assume the registry is running on server 10.1.2.3 on port 10000, the TeaStore services are running on 10.1.2.30 and the database at 10.1.2.20:3306. The values must be changed accordingly for your setup. 
 
 1. Persistence
 	`docker run -v /var/logs/persistence:/opt/kieker/logs -e "REGISTRY_HOST=10.1.2.3" -e "REGISTRY_PORT=10000" -e "HOST_NAME=10.1.2.30" -e "SERVICE_PORT=1111" -e "DB_HOST=10.1.2.20" -e "DB_PORT=3306" -p 1111:8080 -d descartesresearch/teastore-persistence-kieker`
@@ -125,7 +125,7 @@ Finally, all other services can be started with their respective `docker run` co
 
 To run analysis on the generated Kieker traces, copy all trace files into one parent folder and run the kieker trace analysis on the logs as described [here](http://eprints.uni-kiel.de/16537/67/kieker-1.12-userguide.pdf).
 
-Also note that you can, of course, freely combine instrumented and un-instrumented services.several Java Application Container(s)](Getting-Started#deploy-the-tea-store-in-java-application-containers)
-* [Setup and run the Tea Store Development Environment](Getting-Started#setup-and-run-the-tea-store-development-environment)
+Also note that you can, of course, freely combine instrumented and un-instrumented services.several Java Application Container(s)](Getting-Started#deploy-the-teastore-in-java-application-containers)
+* [Setup and run the TeaStore Development Environment](Getting-Started#setup-and-run-the-tea-store-development-environment)
 
 We recommend using the Docker deployment, as it is the easiest. We also provide instrumented Containers (using [Kieker](http://kieker-monitoring.net)) that may be useful when requiring additional instrumentation. Manual deployment in application servers is primarily necessary if you are using specialized or modified application servers for your tests. Setting up the development environment is only necessary if you intend to modify the code.
