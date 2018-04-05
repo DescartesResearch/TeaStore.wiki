@@ -1,4 +1,4 @@
-The Tea Store may not run as expected or some issues may pop up. This page collects common issues, especially regarding issues caused by JVM or OS configurations.
+The TeaStore may not run as expected or some issues may pop up. This page collects common issues, especially regarding issues caused by JVM or OS configurations.
 
 ## Tomcat (re-)starts extremely slowly
 
@@ -10,11 +10,11 @@ and change it to
 
     securerandom.source=file:/dev/urandom
 
-## Tea Store starts failing after a certain time
+## TeaStore starts failing after a certain time
 
-High loads may cause the Tea Store to fail after a certain time and then recover later (usually 1 minute after the load started).
+High loads may cause the TeaStore to fail after a certain time and then recover later (usually 1 minute after the load started).
 
-This is due to HTTP connections running out and the Tea Store not being able to send/receive data to/from services. A quick fix to this problem is to set the following options on all hosts:
+This is due to HTTP connections running out and the TeaStore not being able to send/receive data to/from services. A quick fix to this problem is to set the following options on all hosts:
 
     $ echo 30 > /proc/sys/net/ipv4/tcp_fin_timeout
     $ echo 1 > /proc/sys/net/ipv4/tcp_tw_recycle
