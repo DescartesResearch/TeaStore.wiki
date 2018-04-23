@@ -12,7 +12,7 @@ and change it to
 
 ## TeaStore starts failing after a certain time
 
-High loads may cause the TeaStore to fail after a certain time and then recover later (usually 1 minute after the load started).
+High loads may cause the TeaStore to fail after a certain time and then recover later (usually 1 minute after the load started). This issue should have been fixed in newer versions of the TeaStore. Please submit a bug report if it reappears in any version starting with 1.0.1 or later.
 
 This is due to HTTP connections running out and the TeaStore not being able to send/receive data to/from services. A quick fix to this problem is to set the following options on all hosts:
 
