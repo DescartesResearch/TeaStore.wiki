@@ -12,7 +12,7 @@ The recommended way of running the TeaStore is by using docker containers. All s
 
 ## 1. Run as a Single Container
 
-You can run the TeaStore in a single container, requiring only an external database. Use this if you want to try and install the TeaStore as quickly as possible. For any advanced usage or research scenarios, run it [using a single container for each service](#2-run-as-multiple-single-service-containers). We also recommend against running the _teastore-all_ container together with other TeaStore containers, as configuration of this variant is relatively tricky.
+You can run the TeaStore in a single container, requiring only an external database. Use this if you want to try and install the TeaStore as quickly as possible. For any advanced usage or research scenarios, run it [using a single container for each service](#2-run-as-multiple-single-service-containers). We also recommend against running the _teastore-all_ container together with other TeaStore containers, as configuring this is relatively tricky.
 
 To set up the database, install it manually or run our TeaStore database container (recommended and easiest way):
 
