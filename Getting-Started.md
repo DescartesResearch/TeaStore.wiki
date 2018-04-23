@@ -12,6 +12,22 @@ The recommended way of running the TeaStore is by using docker containers. All s
 
 ## 1. Run as a Single Container
 
+You can run the TeaStore in a single container, requiring only an external database. Use this if you want to try and install the TeaStore as quickly as possible. For any advanced usage or research scenarios, run it [using a single container for each service](#2-run-as-multiple-single-service-containers).
+
+To set up the database, install it manually or run our TeaStore database container (recommended and easiest way):
+
+`docker run -p 3306:3306 -d descartesresearch/teastore-db`
+
+Next, start the *teastore-all* container and pass the address of the database as an environment variable. E.g., if the database runs on a host with the IP 10.1.1.1, start it as follows:
+
+`docker run -e "DB_HOST=10.1.1.1" -p 8080:8080 -d descartesresearch/teastore-all`
+
+Note: The _DB\_HOST_ environment variable **must not be "localhost" or "127.0.0.1"**. We recommend using the host machine's host name or externally accessible IP when running the database on the same machine as the TeaStore container.
+
+You can access the TeaStore's UI on the published port. E.g., when running on a host with the IP 10.1.1.2, access using:
+
+http://10.1.1.2:8080/tools.descartes.teastore.webui/
+
 ## 2. Run as Multiple Single Service Containers
 
 Running the TeaStore as single use containers is the recommended way for benchmarking, testing and modelling. The store consists of the registry image, five service images and a pre-configured database image running MariaDB. All images to run the containers are shown below. All containers except `teastore-db` support different environment variables that can be set on container start. 
