@@ -91,12 +91,12 @@ To manually instrument the teastore with an APM tool follow the instructions to 
 ## 3.2 Docker containers with Kieker
 We provide docker containers for all services which are already instrumented using [Kieker](http://kieker-monitoring.net/). These containers can be found at:
 
-* [`descartesresearch/teastore-registry-kieker`](https://hub.docker.com/descartesresearch/teastore-registry-kieker)
-* [`descartesresearch/teastore-webui-kieker`](https://hub.docker.com/descartesresearch/teastore-webui-kieker)
-* [`descartesresearch/teastore-auth-kieker`](https://hub.docker.com/descartesresearch/teastore-auth-kieker)
-* [`descartesresearch/teastore-persistence-kieker`](https://hub.docker.com/descartesresearch/teastore-persistence-kieker)
-* [`descartesresearch/teastore-recommender-kieker`](https://hub.docker.com/descartesresearch/teastore-recommender-kieker)
-* [`descartesresearch/teastore-image-kieker`](https://hub.docker.com/descartesresearch/teastore-image-kieker)
+* [`descartesresearch/teastore-registry-kieker`](https://hub.docker.com/r/descartesresearch/teastore-registry-kieker)
+* [`descartesresearch/teastore-webui-kieker`](https://hub.docker.com/r/descartesresearch/teastore-webui-kieker)
+* [`descartesresearch/teastore-auth-kieker`](https://hub.docker.com/r/descartesresearch/teastore-auth-kieker)
+* [`descartesresearch/teastore-persistence-kieker`](https://hub.docker.com/r/descartesresearch/teastore-persistence-kieker)
+* [`descartesresearch/teastore-recommender-kieker`](https://hub.docker.com/r/descartesresearch/teastore-recommender-kieker)
+* [`descartesresearch/teastore-image-kieker`](https://hub.docker.com/r/descartesresearch/teastore-image-kieker)
 
 In addition to the parameters required to launch non-instrumented containers, as described [here](https://github.com/DescartesResearch/teastore/wiki/Getting-Started#2-run-as-multiple-single-service-containers), the Kieker-instrumented versions of the services require mounting of a volume for log files. You can mount the volume using the following docker command-line switch:
 `-v AbsolutePathToLogFolderOnYourSystem:/opt/kieker/logs`
