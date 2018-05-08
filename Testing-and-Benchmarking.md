@@ -100,7 +100,7 @@ We provide docker containers for all services which are already instrumented usi
 
 The Kieker-instrumented services require an AMQP Server where the monitoring data can be stored. We provide a preconfigured AMQP server:
 
-* [`descartesresearch/teastore-kieker-amqp`](https://hub.docker.com/r/descartesresearch/teastore-kieker-rabbitmq/)
+* [`descartesresearch/teastore-kieker-rabbitmq`](https://hub.docker.com/r/descartesresearch/teastore-kieker-rabbitmq/)
 
 To start the AMQP container run the following command, which exposes the required ports:
 
