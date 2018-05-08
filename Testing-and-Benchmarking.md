@@ -98,7 +98,7 @@ We provide docker containers for all services which are already instrumented usi
 * [`descartesresearch/teastore-recommender-kieker`](https://hub.docker.com/r/descartesresearch/teastore-recommender-kieker)
 * [`descartesresearch/teastore-image-kieker`](https://hub.docker.com/r/descartesresearch/teastore-image-kieker)
 
-In addition to the parameters required to launch non-instrumented containers, as described [here](https://github.com/DescartesResearch/teastore/wiki/Getting-Started#2-run-as-multiple-single-service-containers), the Kieker-instrumented versions of the services require an AMQP Server where the monitoring data can be stored. We provide a preconfigured AMQP server:
+The Kieker-instrumented services require an AMQP Server where the monitoring data can be stored. We provide a preconfigured AMQP server:
 
 * [`descartesresearch/teastore-kieker-amqp`](https://hub.docker.com/r/descartesresearch/teastore-kieker-rabbitmq/)
 
@@ -108,31 +108,22 @@ To start the AMQP container run the following command, which exposes the require
 
 On port 8080 the RabbitMQ Dashboard can be accessed with the username `admin` and the password `nimda`. Here all connections to the server can be monitored. The monitoring traces of all connected services are saved into a single file and can be accessed at `/logs/` using port 8081. 
 
-Additionally to the regular setup described here 
-As with the regular setup, the registry must be started first using the following command (remember to replace example values). The host name and port refer to the system running the docker service. Make sure that _SERVICE\_PORT_ and the port mapping to the docker container (`-p 10000:8080`) are identical. In this scenario the logs are saved to _/var/logs/registry_, change this path accordingly.
+To set up the kieker instrumented services the regular setup described here [here](https://github.com/DescartesResearch/teastore/wiki/Getting-Started#2-run-as-multiple-single-service-containers) is extended by a parameter `RABBITMQ_HOST`, which specifies the IP address of the server running the AMPQ container. This parameter is only required for the monitored services, i.e. WebUI, ImageProvide, Auth, Recommender and persistence. Therefore, to setup an instrumented TeaStore version, first you start a standard registry and database:   
 
 `docker run -v /var/logs/registry:/opt/kieker/logs -e "HOST_NAME=10.1.2.3" -e "SERVICE_PORT=10000" -p 10000:8080 -d descartesresearch/teastore-registry-kieker`
-
-Next, start a database, just as you would if you were running the uninstrumented TeaStore:
-
 `docker run -p 3306:3306 -d descartesresearch/teastore-db`
 
-Finally, all other services can be started with their respective `docker run` command. We recommend the following startup order and assume the registry is running on server 10.1.2.3 on port 10000, the TeaStore services are running on 10.1.2.30 and the database at 10.1.2.20:3306. The values must be changed accordingly for your setup. 
+Next, start all other services with their respective `docker run` command. We assume, that the registry is running on server 10.1.2.3 on port 10000, the TeaStore services are running on 10.1.2.30, the database at 10.1.2.20:3306 and the AMQP container at 10.1.2.21 (ports are fixed for the AMQP container). The values must be changed accordingly for your setup. 
 
 1. Persistence
-	`docker run -v /var/logs/persistence:/opt/kieker/logs -e "REGISTRY_HOST=10.1.2.3" -e "REGISTRY_PORT=10000" -e "HOST_NAME=10.1.2.30" -e "SERVICE_PORT=1111" -e "DB_HOST=10.1.2.20" -e "DB_PORT=3306" -p 1111:8080 -d descartesresearch/teastore-persistence-kieker`
+	`docker run -v /var/logs/persistence:/opt/kieker/logs -e "REGISTRY_HOST=10.1.2.3" -e "REGISTRY_PORT=10000" -e "HOST_NAME=10.1.2.30" -e "SERVICE_PORT=1111" -e "DB_HOST=10.1.2.20" -e "DB_PORT=3306" -e "RABBITMQ_HOST=10.1.2.21" -p 1111:8080 -d descartesresearch/teastore-persistence-kieker`
 2. Authentication
-	`docker run -v /var/logs/store:/opt/kieker/logs -e "REGISTRY_HOST=10.1.2.3" -e "REGISTRY_PORT=10000" -e "HOST_NAME=10.1.2.30" -e "SERVICE_PORT=2222" -p 2222:8080 -d descartesresearch/teastore-auth-kieker`
+	`docker run -v /var/logs/store:/opt/kieker/logs -e "REGISTRY_HOST=10.1.2.3" -e "REGISTRY_PORT=10000" -e "HOST_NAME=10.1.2.30" -e "SERVICE_PORT=2222" -e "RABBITMQ_HOST=10.1.2.21" -p 2222:8080 -d descartesresearch/teastore-auth-kieker`
 3. Recommender
- 	`docker run -v /var/logs/recommender:/opt/kieker/logs -e "REGISTRY_HOST=10.1.2.3" -e "REGISTRY_PORT=10000" -e "HOST_NAME=10.1.2.30" -e "SERVICE_PORT=3333" -p 3333:8080 -d descartesresearch/teastore-recommender-kieker`
+ 	`docker run -v /var/logs/recommender:/opt/kieker/logs -e "REGISTRY_HOST=10.1.2.3" -e "REGISTRY_PORT=10000" -e "HOST_NAME=10.1.2.30" -e "SERVICE_PORT=3333" -e "RABBITMQ_HOST=10.1.2.21" -p 3333:8080 -d descartesresearch/teastore-recommender-kieker`
 4. Image Provider
- 	`docker run -v /var/logs/image:/opt/kieker/logs -e "REGISTRY_HOST=10.1.2.3" -e "REGISTRY_PORT=10000" -e "HOST_NAME=10.1.2.30" -e "SERVICE_PORT=4444" -p 4444:8080 -d descartesresearch/teastore-image-kieker`
+ 	`docker run -v /var/logs/image:/opt/kieker/logs -e "REGISTRY_HOST=10.1.2.3" -e "REGISTRY_PORT=10000" -e "HOST_NAME=10.1.2.30" -e "SERVICE_PORT=4444" -e "RABBITMQ_HOST=10.1.2.21" -p 4444:8080 -d descartesresearch/teastore-image-kieker`
 5. WebUI
- 	`docker run -v /var/logs/webui:/opt/kieker/logs -e "REGISTRY_HOST=10.1.2.3" -e "REGISTRY_PORT=10000" -e "HOST_NAME=10.1.2.30" -e "SERVICE_PORT=8080" -p 8080:8080 -d descartesresearch/teastore-webui-kieker`
+ 	`docker run -v /var/logs/webui:/opt/kieker/logs -e "REGISTRY_HOST=10.1.2.3" -e "REGISTRY_PORT=10000" -e "HOST_NAME=10.1.2.30" -e "SERVICE_PORT=8080" -e "RABBITMQ_HOST=10.1.2.21" -p 8080:8080 -d descartesresearch/teastore-webui-kieker`
 
-To run analysis on the generated Kieker traces, copy all trace files into one parent folder and run the kieker trace analysis on the logs as described [here](http://eprints.uni-kiel.de/16537/67/kieker-1.12-userguide.pdf).
-
-Also note that you can, of course, freely combine instrumented and un-instrumented services.several Java Application Container(s)](Getting-Started#deploy-the-teastore-in-java-application-containers)
-* [Setup and run the TeaStore Development Environment](Getting-Started#setup-and-run-the-teastore-development-environment)
-
-We recommend using the Docker deployment, as it is the easiest. We also provide instrumented Containers (using [Kieker](http://kieker-monitoring.net)) that may be useful when requiring additional instrumentation. Manual deployment in application servers is primarily necessary if you are using specialized or modified application servers for your tests. Setting up the development environment is only necessary if you intend to modify the code.
+The kieker traces can now be downloaded at (http://10.1.2.21:8081/logs/)[http://10.1.2.21:8081/logs/] as a single file containing the monitoring traces for all service instances. To run analysis on the generated Kieker traces, follow the documentation [here](http://eprints.uni-kiel.de/16537/67/kieker-1.12-userguide.pdf).
