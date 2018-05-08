@@ -86,7 +86,7 @@ Using JMeter should be fairly straight forward. Some documentation will appear h
 We provide two ways to monitor the TeaStore. The store can be instrumented manually in code or using an APM tool of your choice. Alternatively, we provide docker containers with [Kieker](http://kieker-monitoring.net/) instrumentation. 
 
 ## 3.1 Manual Instrumentation
-To manually instrument the teastore with an APM tool follow the instructions to setup the TeaStore in an [application container](https://github.com/DescartesResearch/teastore/wiki/Getting-Started#deploy-the-teastore-in-java-application-servers) or use the docker containers from [here](https://github.com/DescartesResearch/teastore/wiki/Getting-Started#run-teastore-containers-using-docker). Using such a deployment, the TeaStore can be instrumented just like any other application. For further instruction see the documentation of your APM tool.
+To manually instrument the TeaStore with an APM tool follow the instructions to setup the TeaStore in an [application container](https://github.com/DescartesResearch/teastore/wiki/Getting-Started#deploy-the-teastore-in-java-application-servers) or use the docker containers from [here](https://github.com/DescartesResearch/teastore/wiki/Getting-Started#run-teastore-containers-using-docker). Using such a deployment, the TeaStore can be instrumented just like any other application. For further instruction see the documentation of your APM tool.
 
 ## 3.2 Docker containers with Kieker
 We provide docker containers for all services which are already instrumented using [Kieker](http://kieker-monitoring.net/). These containers can be found at:
@@ -108,7 +108,7 @@ To start the AMQP container run the following command, which exposes the require
 
 On port 8080 the RabbitMQ Dashboard can be accessed with the username `admin` and the password `nimda`. Here all connections to the server can be monitored. The monitoring traces of all connected services are saved into a single file and can be accessed at `/logs/` using port 8081. 
 
-To set up the kieker instrumented services the regular setup described here [here](https://github.com/DescartesResearch/teastore/wiki/Getting-Started#2-run-as-multiple-single-service-containers) is extended by a parameter `RABBITMQ_HOST`, which specifies the IP address of the server running the AMPQ container. This parameter is only required for the monitored services, i.e. WebUI, ImageProvide, Auth, Recommender and persistence. Therefore, to setup an instrumented TeaStore version, first you start a standard registry and database:   
+To set up the Kieker instrumented services the regular setup described here [here](https://github.com/DescartesResearch/teastore/wiki/Getting-Started#2-run-as-multiple-single-service-containers) is extended by a parameter `RABBITMQ_HOST`, which specifies the IP address of the server running the AMPQ container. This parameter is only required for the monitored services, i.e. WebUI, ImageProvide, Auth, Recommender, and Persistence. Therefore, to set up an instrumented TeaStore version, first you start a standard registry and database:   
 
 `docker run -v /var/logs/registry:/opt/kieker/logs -e "HOST_NAME=10.1.2.3" -e "SERVICE_PORT=10000" -p 10000:8080 -d descartesresearch/teastore-registry-kieker`
 `docker run -p 3306:3306 -d descartesresearch/teastore-db`
@@ -126,4 +126,4 @@ Next, start all other services with their respective `docker run` command. We as
 5. WebUI
  	`docker run -v /var/logs/webui:/opt/kieker/logs -e "REGISTRY_HOST=10.1.2.3" -e "REGISTRY_PORT=10000" -e "HOST_NAME=10.1.2.30" -e "SERVICE_PORT=8080" -e "RABBITMQ_HOST=10.1.2.21" -p 8080:8080 -d descartesresearch/teastore-webui-kieker`
 
-The kieker traces can now be downloaded at (http://10.1.2.21:8081/logs/)[http://10.1.2.21:8081/logs/] as a single file containing the monitoring traces for all service instances. To run analysis on the generated Kieker traces, follow the documentation [here](http://eprints.uni-kiel.de/16537/67/kieker-1.12-userguide.pdf).
+The Kieker traces can now be downloaded at (http://10.1.2.21:8081/logs/)[http://10.1.2.21:8081/logs/] as a single file containing the monitoring traces for all service instances. To run analysis on the generated Kieker traces, follow the documentation [here](http://eprints.uni-kiel.de/16537/67/kieker-1.12-userguide.pdf).
