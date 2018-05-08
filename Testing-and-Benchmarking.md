@@ -98,10 +98,17 @@ We provide docker containers for all services which are already instrumented usi
 * [`descartesresearch/teastore-recommender-kieker`](https://hub.docker.com/r/descartesresearch/teastore-recommender-kieker)
 * [`descartesresearch/teastore-image-kieker`](https://hub.docker.com/r/descartesresearch/teastore-image-kieker)
 
-In addition to the parameters required to launch non-instrumented containers, as described [here](https://github.com/DescartesResearch/teastore/wiki/Getting-Started#2-run-as-multiple-single-service-containers), the Kieker-instrumented versions of the services require mounting of a volume for log files. You can mount the volume using the following docker command-line switch:
-`-v AbsolutePathToLogFolderOnYourSystem:/opt/kieker/logs`
-`AbsolutePathToLogFolderOnYourSystem` must be an absolute path to a directory on the machine running docker. Logs will be written to this directory. 
+In addition to the parameters required to launch non-instrumented containers, as described [here](https://github.com/DescartesResearch/teastore/wiki/Getting-Started#2-run-as-multiple-single-service-containers), the Kieker-instrumented versions of the services require an AMQP Server where the monitoring data can be stored. We provide a preconfigured AMQP server:
 
+* [`descartesresearch/teastore-kieker-amqp`](https://hub.docker.com/r/descartesresearch/teastore-kieker-rabbitmq/)
+
+To start the AMQP container run the following command, which exposes the required ports:
+
+`docker run -p 8080:15672 -d --expose 8080 -p 5672:5672 -p 8081:8080 se-docker-registry.secloud.informatik.uni-wuerzburg.de/petsupplystore-kieker-rabbitmq`
+
+On port 8080 the RabbitMQ Dashboard can be accessed with the username `admin` and the password `nimda`. Here all connections to the server can be monitored. The monitoring traces of all connected services are saved into a single file and can be accessed at `/logs/` using port 8081. 
+
+Additionally to the regular setup described here 
 As with the regular setup, the registry must be started first using the following command (remember to replace example values). The host name and port refer to the system running the docker service. Make sure that _SERVICE\_PORT_ and the port mapping to the docker container (`-p 10000:8080`) are identical. In this scenario the logs are saved to _/var/logs/registry_, change this path accordingly.
 
 `docker run -v /var/logs/registry:/opt/kieker/logs -e "HOST_NAME=10.1.2.3" -e "SERVICE_PORT=10000" -p 10000:8080 -d descartesresearch/teastore-registry-kieker`
