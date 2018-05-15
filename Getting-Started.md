@@ -149,7 +149,7 @@ Usually, we use the Tomcat's root _context.xml_ for specifying the environment v
         <Manager pathname="" />
     </Context>
 
-Note that the TeaStore's registry is simple on purpose and does not require any special configuration. However, it is always recommended to start the application server with the registry first before any other services are started. Other application servers may be started and stopped (using an orderly shutdown) at any time during run-time, as long as at least one instance of each service remains active. The registry will also detect services failures when they miss sending their heartbeat. To check the service status, use the status page of any WebUI instance (http://IP:PORT/tools.descartes.petsupplystore.webui/status).
+Note that the TeaStore's registry is simple on purpose and does not require any special configuration. However, it is always recommended to start the application server with the registry first before any other services are started. Other application servers may be started and stopped (using an orderly shutdown) at any time during run-time, as long as at least one instance of each service remains active. The registry will also detect services failures when they miss sending their heartbeat. To check the service status, use the status page of any WebUI instance (http://IP:PORT/tools.descartes.teastore.webui/status).
 
 ## 3. Database configuration
 
@@ -259,7 +259,7 @@ Git repository. To add it to your Eclipse:
 * Window -> Preferences -> Checkstyle
 * New...
 * As Type, select _External Configuration File_, enter a name of your choice,
-  as the Location select the _limbo_checkstyle.xml_ in the petstore's Git root
+  as the Location select the _limbo_checkstyle.xml_ in the teastore's Git root
 * "Ok"
 * Select the newly added checkstyle in the list and click "Set as Default"
 * "Ok"
@@ -267,7 +267,7 @@ Git repository. To add it to your Eclipse:
 ### 2.4 Access the WebUI from Eclipse ###
 
 Start the tomcat, the WebUI should be at:
-http://localhost:8080/tools.descartes.petsupplystore.webui/
+http://localhost:8080/tools.descartes.teastore.webui/
 
 Alternatively: right click on the WebUI Project -> "Run as ..." -> Run on Server
 
