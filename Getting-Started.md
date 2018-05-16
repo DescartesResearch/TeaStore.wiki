@@ -184,19 +184,20 @@ We structure all projects in the following categories
 
 * _services_: all services build to WARs, they are deployed on an application
   server (Tomcat 8.5 in the dev environment)
-    * _tools.descartes.teastore.webui_: WebUI Component
-    * _tools.descartes.teastore.auth_: Authentication Component
-    * _tools.descartes.teastore.recommender_: Recommender Component
-    * _tools.descartes.teastore.persistence_: Persistence Provider Component
-    * _tools.descartes.teastore.image_: Image Provider Component
+    * _tools.descartes.teastore.webui_: WebUI Service
+    * _tools.descartes.teastore.auth_: Authentication Service
+    * _tools.descartes.teastore.recommender_: Recommender Service
+    * _tools.descartes.teastore.persistence_: Persistence Provider Service
+    * _tools.descartes.teastore.image_: Image Provider Service
     * _tools.descartes.teastore.registry_: Registry
 * _interfaces_: build to Jars, services depend on them
     * _tools.descartes.teastore.entities_: Entities that are passed between
       services
 * _utilities_: build to Jars, services depend on them
     * _tools.descartes.teastore.registryclient_: Common client logic for
-      communicating with the registry, as well as the client side load balancer
-    * _tools.descartes.teastore.rest_: Default REST endpoints and clients
+      communicating with the registry, client side load balancer, and default REST endpoints and clients
+    * Utilities for Docker images and image creation include the database Docker image at _tools.descartes.teastore.database_, the base Docker image at _tools.descartes.teastore.dockerbase_, the combined Docker image at _tools.descartes.teastore.docker.all_, and a memory configurator utility for Docker at _tools.descartes.teastore.dockermemoryconfigurator_. The use of these projects is optional.
+    * Utility projects for the Kieker instrumentation include _tools.descartes.teastore.kieker_, which contains the base image for instrumented services, and _tools.descartes.teastore.kieker.rabbitmq_, which contains the Docker image for our Kieker monitoring data aggregator. The use of these projects is optional.
 
 ## 2. Setting up required Software
 
@@ -212,9 +213,9 @@ recommend Tomcat 8.5. Eclipse must be configured to run with Tomcat (see below).
 
 * Download the latest Tomcat 8.5 from the tomcat website:
 http://tomcat.apache.org/download-80.cgi  
-Direct Links (Juli 2017):
-    * Windows: http://mirror.synyx.de/apache/tomcat/tomcat-8/v8.5.16/bin/apache-tomcat-8.5.16-windows-x64.zip
-    * Linux (don't apt-get!): http://mirror.synyx.de/apache/tomcat/tomcat-8/v8.5.16/bin/apache-tomcat-8.5.16.tar.gz
+Direct Links (May 2018):
+    * Windows: http://apache.mirror.digionline.de/tomcat/tomcat-8/v8.5.31/bin/apache-tomcat-8.5.31-windows-x64.zip
+    * Linux (don't apt-get!): http://apache.mirror.digionline.de/tomcat/tomcat-8/v8.5.31/bin/apache-tomcat-8.5.31.tar.gz
 * Extract to a directory of your choice
 * In Eclipse
     * Window -> Show View -> Servers
@@ -273,7 +274,5 @@ Alternatively: right click on the WebUI Project -> "Run as ..." -> Run on Server
 
 ## 3. Database in Development Environment
 
-When running in Eclipse, the persistence service is configured to use an in-memory HyperSQL database. It does so by deploying the persistence.xml from the testing resource directory in addition to an hsql jar shipped specifically for running in Eclipse. For the user/developer, no database configuration is required.
-
-Eclipse may show errors in the persistence pom.xml. If it does, apply the quick fix to ignore this error in the Eclipse preferences.
+When running in Eclipse, the persistence service is configured to use an in-memory HyperSQL database. It does so by deploying the persistence.xml from the dev resource directory at `src/dev/resources/META-INF` in addition to an hsql jar shipped for testing and for running in Eclipse. In theory, no database configuration is required for the user/developer. In practice, it may be necessary to temporarily replace the persistence.xml in  `src/main/resources/META-INF` when running in Eclipse, as detection of the other persistence.xml may randomly fail.
 
