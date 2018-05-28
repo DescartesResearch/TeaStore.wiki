@@ -111,7 +111,7 @@ On port 8080 the RabbitMQ Dashboard can be accessed with the username `admin` an
 
 To set up the Kieker instrumented services, the regular setup described [here](https://github.com/DescartesResearch/teastore/wiki/Getting-Started#2-run-as-multiple-single-service-containers) is extended by a parameter `RABBITMQ_HOST`, which specifies the IP address of the server running the AMPQ container. This parameter is only required for the monitored services, i.e. WebUI, ImageProvider, Auth, Recommender, and Persistence. Therefore, to set up an instrumented TeaStore version, first you start a standard registry and database:   
 
-`docker run -e "HOST_NAME=10.1.2.3" -e "SERVICE_PORT=10000" -p 10000:8080 -d descartesresearch/teastore-registry-kieker`
+`docker run -e "HOST_NAME=10.1.2.3" -e "SERVICE_PORT=10000" -p 10000:8080 -d descartesresearch/teastore-registry`
 
 `docker run -p 3306:3306 -d descartesresearch/teastore-db`
 
