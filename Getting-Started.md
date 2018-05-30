@@ -35,6 +35,7 @@ Running the TeaStore as single use containers is the recommended way for benchma
 * _REGISTRY\_HOST_ : The host name or IP of the machine running the registry container.
 * _REGISTRY\_PORT_ : The port of the machine running the registry container.
 * _HOST\_NAME_ : The host name or IP of the machine that will be running the container. Uses the OS-provided hostname if unset.
+  * Alternatively: _USE\_POD\_IP_ : Use the Container's (or Pod's) IP as hostname when set to `true` and ignore the _HOST\_NAME_ variable. Use this instead of _HOST\_NAME_ when deploying in KUBERNETES.
 * _SERVICE\_PORT_ : The port of the machine that will be running the container and that is published via `-p`. The service will register at the registry using this port.
 * _DB\_HOST_ : The host name or IP of the machine running the database (only needed for persistence service).
 * _DB\_PORT_ : The port the database is bound to (only needed for persistence servcie).
@@ -120,7 +121,7 @@ The TeaStore requires a running and configured MySQL/MariaDB database ase detail
 When running the TeaStore on multiple servers, each server must be configured so that services can register with the registry. This is done by setting Java environment variables. In a Tomcat environment, this can be achieved using the _context.xml_. We also use the Java environment for configuring additional properties, such as database location. Specifically, we allow specification of the following environment variables:
 * _servicePort_ : The port under which the services in this container are reachable.
 * _hostName_ : The host name (or IP) under which the services in this container are reachable. Uses the OS-provided host name by default.
-  * Note: You can also set the _useHostIP_ (type: String) property to `"true"`. This will cause the Service to ignore the _hostName_ and use whatever the OS reports as its IP instead. Use of this feature only recommended for highly specialized setups (e.g., when using KUBERNETES).
+  * Note: You can also set the _useHostIP_ (type: String) property to `"true"`. This will cause the Service to ignore the _hostName_ and use whatever the OS reports as its IP instead. Use of this feature is only recommended for highly specialized setups (e.g., when using KUBERNETES).
 * _registryURL_ : Url of the registry service's REST endpoint. Services in this container will use this URL to register.
 * **OPTIONAL** _databaseHost_ : Hostname for the server running the MySQL/MariaDB database. Specify this if database is not running on localhost.
 * **OPTIONAL** _databasePort_ : Port for the MySQL/MariaDB database. Specify this if database is not running on 3306.
