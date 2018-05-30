@@ -52,21 +52,21 @@ All TeaStore docker images with their respective environment variables:
 	* Recommended: HOST\_NAME
 * [`descartesresearch/teastore-webui`](https://hub.docker.com/r/descartesresearch/teastore-webui)
 	* Mandatory: REGISTRY\_HOST, REGISTRY\_PORT, SERVICE\_PORT
-	* Recommended: HOST\_NAME
+	* Recommended: HOST\_NAME (or USE_POD_IP=true in KUBERNETES)
 	* Optional: PROXY\_NAME, PROXY\_PORT
 * [`descartesresearch/teastore-auth`](https://hub.docker.com/r/descartesresearch/teastore-auth)
 	* Mandatory: REGISTRY\_HOST, REGISTRY\_PORT, SERVICE\_PORT
-	* Recommended: HOST\_NAME
+	* Recommended: HOST\_NAME (or USE_POD_IP=true in KUBERNETES)
 * [`descartesresearch/teastore-persistence`](https://hub.docker.com/r/descartesresearch/teastore-persistence)
 	* Mandatory: REGISTRY\_HOST, REGISTRY\_PORT, SERVICE\_PORT, DB\_HOST, DB\_PORT
-	* Recommended: HOST\_NAME
+	* Recommended: HOST\_NAME (or USE_POD_IP=true in KUBERNETES)
 * [`descartesresearch/teastore-recommender`](https://hub.docker.com/r/descartesresearch/teastore-recommender)
 	* Mandatory: REGISTRY\_HOST, REGISTRY\_PORT, SERVICE\_PORT
-	* Recommended: HOST\_NAME
+	* Recommended: HOST\_NAME (or USE_POD_IP=true in KUBERNETES)
 	* Optional: RECOMMENDER\_RETRAIN\_LOOP\_TIME, RECOMMENDER\_ALGORITHM
 * [`descartesresearch/teastore-image`](https://hub.docker.com/r/descartesresearch/teastore-image)
 	* Mandatory: REGISTRY\_HOST, REGISTRY\_PORT, SERVICE\_PORT
-	* Recommended: HOST\_NAME
+	* Recommended: HOST\_NAME (or USE_POD_IP=true in KUBERNETES)
 * [`descartesresearch/teastore-db`](https://hub.docker.com/r/descartesresearch/teastore-db)
 	* _none_
 
