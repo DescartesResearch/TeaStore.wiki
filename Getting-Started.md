@@ -120,6 +120,7 @@ The TeaStore requires a running and configured MySQL/MariaDB database ase detail
 When running the TeaStore on multiple servers, each server must be configured so that services can register with the registry. This is done by setting Java environment variables. In a Tomcat environment, this can be achieved using the _context.xml_. We also use the Java environment for configuring additional properties, such as database location. Specifically, we allow specification of the following environment variables:
 * _servicePort_ : The port under which the services in this container are reachable.
 * _hostName_ : The host name (or IP) under which the services in this container are reachable. Uses the OS-provided host name by default.
+  * Note: You can also set the _useHostIP_ (type: String) property to `"true"`. This will cause the Service to ignore the _hostName_ and use whatever the OS reports as its IP instead. Use of this feature only recommended for highly specialized setups (e.g., when using KUBERNETES).
 * _registryURL_ : Url of the registry service's REST endpoint. Services in this container will use this URL to register.
 * **OPTIONAL** _databaseHost_ : Hostname for the server running the MySQL/MariaDB database. Specify this if database is not running on localhost.
 * **OPTIONAL** _databasePort_ : Port for the MySQL/MariaDB database. Specify this if database is not running on 3306.
