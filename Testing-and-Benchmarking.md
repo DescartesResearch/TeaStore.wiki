@@ -134,7 +134,7 @@ The Kieker traces can now be downloaded at [http://10.1.2.21:8081/logs/](http://
 ### 3.2.1 Local Logging
 In scenarios where no AMQP server is available, logging to a local file can be enabled. To set up service with local logging, the regular setup described [here](https://github.com/DescartesResearch/teastore/wiki/Getting-Started#2-run-as-multiple-single-service-containers) is extended by an "LOG_TO_FILE=true" flag. Additionally, we recommend mounting the log directory inside the container as a volume to make the logs accessible outside the container. This parameter is only required for the monitored services, i.e. WebUI, ImageProvider, Auth, Recommender, and Persistence. Therefore, to set up an instrumented TeaStore version, first you start a standard registry and database:   
 
-`docker run -e "HOST_NAME=10.1.2.3" -e "SERVICE_PORT=10000" -p 10000:8080 -d descartesresearch/teastore-registry-kieker`
+`docker run -e "HOST_NAME=10.1.2.3" -e "SERVICE_PORT=10000" -p 10000:8080 -d descartesresearch/teastore-registry`
 
 `docker run -p 3306:3306 -d descartesresearch/teastore-db`
 
