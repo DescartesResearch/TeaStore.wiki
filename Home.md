@@ -46,3 +46,17 @@ The following testing harnesses have been tested for use with the TeaStore. You 
 In theory, the TeaStore can be instrumented with any application monitoring solution. You can, of course, also clone the repository and instrument the code yourself (see [Setting up the Development Environment](Getting-Started#setup-and-run-the-tea-store-development-environment)).
 
 For using an application monitoring solution, we recommend using [Kieker](http://kieker-monitoring.net). We provide pre-packaged Docker containers already running Kieker alongside the TeaStore. You can find a description of how to run and use them in our [section on instrumentation](Testing-and-Benchmarking#32-docker-containers-with-kieker).
+
+## Cite Us
+
+If you use the TeaStore please consider citing us in your work:
+
+    @inproceedings{KiEiScBaGrKo2018-MASCOTS-TeaStore,
+      author = {J{\'o}akim von Kistowski and Simon Eismann and Norbert Schmitt and Andr{\'e} Bauer and Johannes Grohmann and Samuel Kounev},
+      title = {{TeaStore: A Micro-Service Reference Application for Benchmarking, Modeling and Resource Management Research}},
+      booktitle = {Proceedings of the 26th IEEE International Symposium on the Modelling, Analysis, and Simulation of Computer and Telecommunication Systems},
+      series = {MASCOTS '18},
+      year = {2018},
+      month = {September},
+      location = {Milwaukee, WI, USA},
+    }
