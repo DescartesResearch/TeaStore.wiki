@@ -9,3 +9,4 @@
     2. [Instrumentation](Testing-and-Benchmarking#3-instrumenting-the-teastore)
 3. **[Architecture and Services](Services)**
 4. **[Troubleshooting](Troubleshooting)**
+5. **[Cite Us](Home#cite-us)**
