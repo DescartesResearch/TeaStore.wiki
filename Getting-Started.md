@@ -6,7 +6,7 @@ To get started, we recommend running the TeaStore in an environment of your choi
 
 Please note that some common issues that might occur after deployment and their solutions are listed on our [Troubleshooting](Troubleshooting) page.
 
-Also, please consider [citing us}(Home#cite-us) if you use the TeaStore in your work.
+Also, please consider [citing us](Home#cite-us) if you use the TeaStore in your work.
 
 # Run TeaStore Containers using Docker
 
