@@ -6,6 +6,8 @@ To get started, we recommend running the TeaStore in an environment of your choi
 
 Please note that some common issues that might occur after deployment and their solutions are listed on our [Troubleshooting](Troubleshooting) page.
 
+Also, please consider [citing us}(Home#cite-us) if you use the TeaStore in your work.
+
 # Run TeaStore Containers using Docker
 
 The recommended way of running the TeaStore is by using docker containers. All services are available as docker images on [hub.docker.com](https://hub.docker.com) for download. The TeaStore consists of seven images. Five for each service, one for the registry, and one optional image with a pre-configured database. An alternative option to deploying the separate images is the use of the [`descartesresearch/teastore-all`](https://hub.docker.com/r/descartesresearch/teastore-all) image. It is designed for users who just want to take a look a the TeaStore using one single deployment. For most other use-cases, we recommend using the separate images.
