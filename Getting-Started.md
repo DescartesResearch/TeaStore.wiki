@@ -1,11 +1,11 @@
 To get started, we recommend running the TeaStore in an environment of your choice. We offer three ways of deploying and running the TeaStore:
 
-* Run TeaStore Container(s) using Docker (Recommended)
+* [Run TeaStore Container(s) using Docker](#run-teastore-containers-using-docker) (Recommended)
   * Run as a Single Container
   * Run as Multiple Single Service Containers
   * Run the TeaStore on a Kubernetes Cluster
-* Deploy the TeaStore in one or several Java Application Server(s)
-* Setup and run the TeaStore Development Environment
+* [Deploy the TeaStore in one or several Java Application Server(s)](#deploy-the-teastore-in-java-application-servers)
+* [Setup and run the TeaStore Development Environment](#setup-and-run-the-teastore-development-environment)
 
 Please note that some common issues that might occur after deployment and their solutions are listed on our [Troubleshooting](Troubleshooting) page.
 
