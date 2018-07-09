@@ -104,15 +104,15 @@ A new setup may have some common issues, due to JVM and OS configuration. Known 
 The TeaStore Docker containers can be used in a Kubernetes Setup. In general, we see two ways of configuring TeaStore on Kubernetes:
 
   1. Configure Kubernetes to deploy the TeaStore pods, but have pods resolve each other and communicate directly using Ribbon (the client side load balancer provided inside each TeaStore service instance).
-  2. Configure TeaStore to use Kubernetes __ClusterIP__ for addressing services. This way, all communication is routed through Kubernetes.
+  2. Configure TeaStore to use Kubernetes _ClusterIP_ for addressing services. This way, all communication is routed through Kubernetes.
 
-We see the following benefits and drawbacks of both methods: (1) Using Ribbon in Kubernetes emulates the communication and performance of a non-Kubernetes setup, enhancing comparability. Therefore, we recommend this option. (2) Using __ClusterIP__ enables use and instrumentation of internal Kubernetes load balancing, which is useful for tests and research focussing on these aspects.
+We see the following benefits and drawbacks of both methods: (1) Using Ribbon in Kubernetes emulates the communication and performance of a non-Kubernetes setup, enhancing comparability. Therefore, we recommend this option. (2) Using _ClusterIP_ enables use and instrumentation of internal Kubernetes load balancing, which is useful for tests and research focussing on these aspects. It is noteworthy that the second option "tricks" the TeaStore registry into thinking that only a single instance of each service is present. The TeaStore's service status report page will not provide correct results in this case.
 
 We provide yamls to quickly deploy setups for both variants:
 
   1. To deploy TeaStore using the client side load Balancer Ribbon use:  
      `kubectl create -f https://raw.githubusercontent.com/DescartesResearch/TeaStore/development/examples/kubernetes/teastore-ribbon.yaml`
-  2. To deploy TeaStore using the Kubernetes __ClusterIP__ feature use:  
+  2. To deploy TeaStore using the Kubernetes _ClusterIP_ feature use:  
      `kubectl create -f https://raw.githubusercontent.com/DescartesResearch/TeaStore/development/examples/kubernetes/teastore-clusterip.yaml`
 
 Note that both variants label all deployments, pods and services with the `app=teastore` label, making it easy to shutdown the entire teastore using `kubectl delete pods,deployments,services -l app=teastore`.
