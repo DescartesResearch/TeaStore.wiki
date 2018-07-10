@@ -111,9 +111,9 @@ We see the following benefits and drawbacks of both methods: (1) Using Ribbon in
 We provide yamls to quickly deploy setups for both variants:
 
   1. To deploy TeaStore using the client side load Balancer Ribbon use:  
-     `kubectl create -f https://raw.githubusercontent.com/DescartesResearch/TeaStore/development/examples/kubernetes/teastore-ribbon.yaml`
+     `kubectl create -f https://raw.githubusercontent.com/DescartesResearch/TeaStore/master/examples/kubernetes/teastore-ribbon.yaml`
   2. To deploy TeaStore using the Kubernetes _ClusterIP_ feature use:  
-     `kubectl create -f https://raw.githubusercontent.com/DescartesResearch/TeaStore/development/examples/kubernetes/teastore-clusterip.yaml`
+     `kubectl create -f https://github.com/DescartesResearch/TeaStore/blob/master/examples/kubernetes/teastore-clusterip.yaml`
 
 Note that both variants label all deployments, pods and services with the `app=teastore` label, making it easy to shutdown the entire teastore using `kubectl delete pods,deployments,services -l app=teastore`.
 
