@@ -194,7 +194,7 @@ http://localhost:8080/tools.descartes.teastore.webui/
 
 ## 5. Common Issues with a New Setup
 
-A new setup may have some common issues, due to JVM and OS configuration. Known issues are documented in the [Troubleshooting](Troubleshooting) page. These issues include [Tomcat starting slowly](Troubleshooting#tomcat-re-starts-extremely-slowly) and the TeaStore [failing after a certain time](Troubleshooting#tea-store-starts-failing-after-a-certain-time) before recovering again (usually after 1 minute).
+A new setup may have some common issues, due to JVM and OS configuration. Known issues are documented in the [Troubleshooting](Troubleshooting) page. These issues include [Tomcat starting slowly](Troubleshooting#tomcat-re-starts-extremely-slowly).
 
 # Setup and Run the TeaStore Development Environment
 
@@ -237,10 +237,7 @@ recommend Tomcat 8.5. Eclipse must be configured to run with Tomcat (see below).
 ### 2.1 Setup Tomcat
 
 * Download the latest Tomcat 8.5 from the tomcat website:
-http://tomcat.apache.org/download-80.cgi  
-Direct Links (May 2018):
-    * Windows: http://apache.mirror.digionline.de/tomcat/tomcat-8/v8.5.31/bin/apache-tomcat-8.5.31-windows-x64.zip
-    * Linux (don't apt-get!): http://apache.mirror.digionline.de/tomcat/tomcat-8/v8.5.31/bin/apache-tomcat-8.5.31.tar.gz
+http://tomcat.apache.org/download-80.cgi
 * Extract to a directory of your choice
 * In Eclipse
     * Window -> Show View -> Servers
@@ -299,5 +296,5 @@ Alternatively: right click on the WebUI Project -> "Run as ..." -> Run on Server
 
 ## 3. Database in Development Environment
 
-When running in Eclipse, the persistence service is configured to use an in-memory HyperSQL database. It does so by deploying the persistence.xml from the dev resource directory at `src/dev/resources/META-INF` in addition to an hsql jar shipped for testing and for running in Eclipse. In theory, no database configuration is required for the user/developer. In practice, it may be necessary to temporarily replace the persistence.xml in  `src/main/resources/META-INF` when running in Eclipse, as detection of the other persistence.xml may randomly fail.
+Per default, the TeaStore looks for a MySQL/MariaDB database on localhost at port 3306. When running in Eclipse, you may choose to configure the Persistence Service to use an in-memory HyperSQL database instead. Do so by deploying the  persistence.xml from the dev resource directory at `src/dev/resources/META-INF` instead of the one in `src/main/resources/META-INF`. The hsql jar shipped in `src/dev/webapp/WEB-INF/lib` should automatically be deployed when running in Eclipse.
 
