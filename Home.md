@@ -10,7 +10,7 @@ The TeaStore is designed to be a reference / test application to be used in benc
 ## Getting Started
 
 To get started, we recommend running the TeaStore in an environment of your choice. We offer three ways of deploying and running the TeaStore:
-* The easiest way: [Run TeaStore Container(s) using Docker](Getting-Started#run-tea-store-containers-using-docker) (Recommended)
+* The easiest way: [Run TeaStore Container(s) using Docker](Getting-Started#run-tea-store-containers-using-docker) (Recommended, we also provide [configs for Kubernetes](Getting-Started#3-run-the-teastore-on-a-kubernetes-cluster))
 * [Deploy the TeaStore in one or several Java Application Server(s)](Getting-Started#deploy-the-tea-store-in-java-application-servers)
 * [Setup and run the TeaStore Development Environment](Getting-Started#setup-and-run-the-tea-store-development-environment)
 
