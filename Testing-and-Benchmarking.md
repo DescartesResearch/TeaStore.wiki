@@ -87,10 +87,14 @@ For stressing the TeaStore we uploaded two scipts: (i) [Browse Profile](https://
 ### 2.2.1 Run JMeter™ with GUI
 First, download the [script](https://github.com/DescartesResearch/TeaStore/blob/development/examples/jmeter/teastore_browse.jmx). Then, open JMeter™ and open teastore_browse.jmx. Afterwards, click on the testplan called TeaStore. Here, 4 variables need to be set:
 
-* _hostname_ : specifies the address of the WebUI or the front load balancer, which handle multiple WebUIs (required). 
+* _hostname_ : specifies the address of the WebUI or the front load balancer, which handles multiple WebUIs (required). 
 * _port_ : specifies the port of the TeaStore (required).
 * _num\_user_ : specifies the number of users (required)
 * _ramp\_up_ : specifies the time until all users are active (required).
+
+After the setting of the variables, click the _Start_-button. To stop the run, click the _Stop_-button. The default option is that the thread group loops forever. However, a number of loops can be set by _Loop Count_. If a finit number of loops is set, the scipt terminates automatically after the last loop.
+
+The testplan offers a summary report, in which statistics of each request is reported, and a result tree, in which each request is reported.
 
 ### 2.2.2 Run JMeter™ with Command Line
 
@@ -99,7 +103,7 @@ First, download the [script](https://github.com/DescartesResearch/TeaStore/blob/
 The example uses the following command-line switches (feel free to use the _-h_ switch for help):
 
 * _-t_ : specifies the jmx user profile scipt (required).
-* _-Jhostname_ : specifies the address of the WebUI or the front load balancer, which handle multiple WebUI (required).
+* _-Jhostname_ : specifies the address of the WebUI or the front load balancer, which handles multiple WebUI (required).
 * _-Jport_ : specifies the port (required).
 * _-JnumUser_ : specifies the number of concurrent users (required).
 * _-JrampUp_ : specifies the time until all users are active (required).
