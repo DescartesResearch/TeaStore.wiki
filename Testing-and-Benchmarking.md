@@ -16,7 +16,7 @@ Generate load by sending HTTP requests either to the WebUI service instances or 
 We recommend using one of our tested load generators:
 
 1. [LIMBO HTTP Load Generator](#21-limbo-http-load-generator): High-performance load generator for dynamically varying loads. Scripts requests using LUA scripts and supports power measurements.
-2. [JMeter](#22-jmeter): Established web application testing tool with test definition UI and many available plug-ins.
+2. [JMeter™](#22-jmeter): Established web application testing tool with test definition UI and many available plug-ins.
 
 ## 2.1 LIMBO HTTP Load Generator
 
@@ -78,7 +78,7 @@ The example uses the following command-line switches (feel free to use the _-h_ 
 * _-o_ : specifies the name of the **o**utput result csv file.
 * _-t_ : specifies the number of load generation **t**hreads.
 
-## 2.2 JMeter
+## 2.2 JMeter™
 
 The Apache JMeter™ (download the binary [here](https://jmeter.apache.org/download_jmeter.cgi)) application is open source software, a 100% pure Java application designed to load test functional behavior and measure performance.
 
