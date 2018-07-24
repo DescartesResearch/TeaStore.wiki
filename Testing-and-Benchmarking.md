@@ -111,7 +111,7 @@ For the command-line, the following switches are used:
 * _-l_ : specifies the name of outputfile.
 * _-n_ : starts the scipt without the gui (required).
 
-If the switch _-l_ is set, the results of the run are stored in the specified file.
+If the switch _-l_ is set, the results of the run are stored in the specified file. The default option is the script loops forever. However, a number of loops can be set. Thus, open the script with the JMeter™ GUI, set _Loop Count_, and save. If a finit number of loops is set, the scipt terminates automatically after the last loop.
 
 # 3. Instrumenting the TeaStore
 We provide two ways to monitor the TeaStore. The store can be instrumented manually in code or using an APM tool of your choice. Alternatively, we provide docker containers with [Kieker](http://kieker-monitoring.net/) instrumentation. 
