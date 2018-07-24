@@ -80,9 +80,15 @@ The example uses the following command-line switches (feel free to use the _-h_ 
 
 ## 2.2 JMeter
 
-Using JMeter should be fairly straight forward. Some documentation will appear here shortly.
+The Apache JMeter™ (download the binary [here](https://jmeter.apache.org/download_jmeter.cgi)) application is open source software, a 100% pure Java application designed to load test functional behavior and measure performance.
 
-    $ java -jar ./ApacheJMeter.jar -t teastore_browse_nogui.jmx -Jhostname 10.1.1.1 -Jport 8080 -JnumUser 10 -JrampUp 1 -l mylogfile.log -n
+For stressing the TeaStore we uploaded two scipts: (i) [Browse Profile]() for the usage of the GUI and (ii) [Browse Profile]() for the usage of a command line. 
+
+### 2.2.1 Run JMeter™ with GUI
+
+### 2.2.2 Run JMeter™ with Command Line
+
+    $ java -jar ApacheJMeter.jar -t teastore_browse_nogui.jmx -Jhostname 10.1.1.1 -Jport 8080 -JnumUser 10 -JrampUp 1 -l mylogfile.log -n
 
 The example uses the following command-line switches (feel free to use the _-h_ switch for help):
 
