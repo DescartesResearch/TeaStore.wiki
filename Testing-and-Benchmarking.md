@@ -82,7 +82,7 @@ The example uses the following command-line switches (feel free to use the _-h_ 
 
 The Apache JMeter™ (download the binary [here](https://jmeter.apache.org/download_jmeter.cgi)) application is open source software, a 100% pure Java application designed to load test functional behavior and measure performance.
 
-For stressing the TeaStore we uploaded two scipts: (i) [Browse Profile](https://github.com/DescartesResearch/TeaStore/blob/development/examples/jmeter/teastore_browse.jmx) for the usage of the GUI and (ii) [Browse Profile](https://github.com/DescartesResearch/TeaStore/blob/development/examples/jmeter/teastore_browse_nogui.jmx) for the usage of a command line. 
+For stressing the TeaStore we uploaded two scipts: (i) [Browse Profile](https://github.com/DescartesResearch/TeaStore/blob/development/examples/jmeter/teastore_browse.jmx) for the usage of the GUI and (ii) [Browse Profile](https://github.com/DescartesResearch/TeaStore/blob/development/examples/jmeter/teastore_browse_nogui.jmx) for the usage of a command-line. 
 
 ### 2.2.1 Run JMeter™ with GUI
 First, download the [script](https://github.com/DescartesResearch/TeaStore/blob/development/examples/jmeter/teastore_browse.jmx). Then, open JMeter™ and open teastore_browse.jmx. Afterwards, click on the testplan called TeaStore. Here, 4 variables need to be set:
@@ -96,11 +96,12 @@ After the setting of the variables, click the _Start_-button. To stop the run, c
 
 The testplan offers a summary report, in which statistics of each request is reported, and a result tree, in which each request is reported.
 
-### 2.2.2 Run JMeter™ with Command Line
+### 2.2.2 Run JMeter™ with Command-Line
+We support also using JMeter™ with a command line. First, download the [script](https://github.com/DescartesResearch/TeaStore/blob/development/examples/jmeter/teastore_browse_nogui.jmx). Then, type the following command, which contains examplary values, into the command-line: 
 
     $ java -jar ApacheJMeter.jar -t teastore_browse_nogui.jmx -Jhostname 10.1.1.1 -Jport 8080 -JnumUser 10 -JrampUp 1 -l mylogfile.log -n
 
-The example uses the following command-line switches (feel free to use the _-h_ switch for help):
+For the command-line, the following switches are used:
 
 * _-t_ : specifies the jmx user profile scipt (required).
 * _-Jhostname_ : specifies the address of the WebUI or the front load balancer, which handles multiple WebUI (required).
@@ -109,6 +110,8 @@ The example uses the following command-line switches (feel free to use the _-h_ 
 * _-JrampUp_ : specifies the time until all users are active (required).
 * _-l_ : specifies the name of outputfile.
 * _-n_ : starts the scipt without the gui (required).
+
+If the switch _-l_ is set, the results of the run are stored in the specified file.
 
 # 3. Instrumenting the TeaStore
 We provide two ways to monitor the TeaStore. The store can be instrumented manually in code or using an APM tool of your choice. Alternatively, we provide docker containers with [Kieker](http://kieker-monitoring.net/) instrumentation. 
