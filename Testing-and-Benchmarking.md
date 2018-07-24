@@ -92,6 +92,7 @@ The example uses the following command-line switches (feel free to use the _-h_ 
 * _-JnumUser_ : specifies the number of concurrent users (required).
 * _-JrampUp_ : specifies the time until all users are active (required).
 * _-l_ : specifies the name of outputfile.
+* _-n_ : starts the scipt without the gui (required).
 
 # 3. Instrumenting the TeaStore
 We provide two ways to monitor the TeaStore. The store can be instrumented manually in code or using an APM tool of your choice. Alternatively, we provide docker containers with [Kieker](http://kieker-monitoring.net/) instrumentation. 
