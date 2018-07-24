@@ -82,17 +82,16 @@ The example uses the following command-line switches (feel free to use the _-h_ 
 
 Using JMeter should be fairly straight forward. Some documentation will appear here shortly.
 
-    $ java -jar ./ApacheJMeter.jar -t teastore_browse_nogui.jmx -Jhostname 10.1.1.1-Jport 8080 -JnumUser 10 -JrampUp 1 -l mylogfile.log -n
+    $ java -jar ./ApacheJMeter.jar -t teastore_browse_nogui.jmx -Jhostname 10.1.1.1 -Jport 8080 -JnumUser 10 -JrampUp 1 -l mylogfile.log -n
 
 The example uses the following command-line switches (feel free to use the _-h_ switch for help):
 
-* _-d_ : starts the **d**irector mode (required).
-* _-s_ : specifies the addres**s** of the load generator machine. Use comma separated addresses if you use multiple load generator machines (no whitespaces!).
-* _-a_ : specifies the **a**rrival rate file (load intensity profile).
-* _-l_ : specifies the **l**ua user profile script.
-* _-r_ : specifies the **r**andom seed for the exponential distribution that scedules the requests (strongly recommended).
-* _-o_ : specifies the name of the **o**utput result csv file.
-* _-t_ : specifies the number of load generation **t**hreads.
+* _-t_ : specifies the jmx user profile scipt (required).
+* _-Jhostname_ : specifies the address of the load generator machine (required).
+* _-Jport_ : specifies the port (required).
+* _-JnumUser_ : specifies the number of concurrent users (required).
+* _-JrampUp_ : specifies the time until all users are active (required).
+* _-l_ : specifies the name of outputfile.
 
 # 3. Instrumenting the TeaStore
 We provide two ways to monitor the TeaStore. The store can be instrumented manually in code or using an APM tool of your choice. Alternatively, we provide docker containers with [Kieker](http://kieker-monitoring.net/) instrumentation. 
