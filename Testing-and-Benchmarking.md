@@ -82,9 +82,15 @@ The example uses the following command-line switches (feel free to use the _-h_ 
 
 The Apache JMeter™ (download the binary [here](https://jmeter.apache.org/download_jmeter.cgi)) application is open source software, a 100% pure Java application designed to load test functional behavior and measure performance.
 
-For stressing the TeaStore we uploaded two scipts: (i) [Browse Profile]() for the usage of the GUI and (ii) [Browse Profile]() for the usage of a command line. 
+For stressing the TeaStore we uploaded two scipts: (i) [Browse Profile](https://github.com/DescartesResearch/TeaStore/blob/development/examples/jmeter/teastore_browse.jmx) for the usage of the GUI and (ii) [Browse Profile](https://github.com/DescartesResearch/TeaStore/blob/development/examples/jmeter/teastore_browse_nogui.jmx) for the usage of a command line. 
 
 ### 2.2.1 Run JMeter™ with GUI
+First, download the [script](https://github.com/DescartesResearch/TeaStore/blob/development/examples/jmeter/teastore_browse.jmx). Then, open JMeter™ and open teastore_browse.jmx. Afterwards, click on the testplan called TeaStore. Here, 4 variables need to be set:
+
+* _hostname_ : specifies the address of the WebUI or the front load balancer, which handle multiple WebUIs (required). 
+* _port_ : specifies the port of the TeaStore (required).
+* _num\_user_ : specifies the number of users (required)
+* _ramp\_up_ : specifies the time until all users are active (required).
 
 ### 2.2.2 Run JMeter™ with Command Line
 
@@ -93,7 +99,7 @@ For stressing the TeaStore we uploaded two scipts: (i) [Browse Profile]() for th
 The example uses the following command-line switches (feel free to use the _-h_ switch for help):
 
 * _-t_ : specifies the jmx user profile scipt (required).
-* _-Jhostname_ : specifies the address of the load generator machine (required).
+* _-Jhostname_ : specifies the address of the WebUI or the front load balancer, which handle multiple WebUI (required).
 * _-Jport_ : specifies the port (required).
 * _-JnumUser_ : specifies the number of concurrent users (required).
 * _-JrampUp_ : specifies the time until all users are active (required).
