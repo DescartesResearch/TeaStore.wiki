@@ -57,7 +57,7 @@ To start, download one of our TeaStore request profiles and place it on the dire
 
 We provide these two request scripts:
 
-* [Browse Profile](https://github.com/DescartesResearch/teastore/blob/master/examples/httploadgenerator/petsupply_browse.lua): A profile that emulates users browsing the store, adding items to their shopping carts and then discarding the carts. Users place no orders and the database remains unchanged. We also provide a [load balancing version of this profile](https://github.com/DescartesResearch/teastore/blob/master/examples/httploadgenerator/petsupply_browse_lb.lua). The load balancing version is capable of sending requests to multiple UI services in case you want to address multiple web UI instances, but do not plan on using a dedicated front-end load balancer.
+* [Browse Profile](https://github.com/DescartesResearch/teastore/blob/master/examples/httploadgenerator/teastore_browse.lua): A profile that emulates users browsing the store, adding items to their shopping carts and then discarding the carts. Users place no orders and the database remains unchanged.
 * TODO: The purchase profile is still WIP.
 
 ### 2.1.3 Run the load generator
