@@ -7,6 +7,8 @@ The TeaStore is designed to be a reference / test application to be used in benc
 * Testing micro-service and cloud management mechanisms, such as multi-tier auto-scalers
 * Testing energy efficiency and power prediction and management mechanisms
 
+You can watch a short demonstration of the TeaStore running in Kubernetes with its monitoring environment enabled on **[YouTube](https://www.youtube.com/watch?v=6OcSNrErzGE&feature=youtu.be)**.
+
 ## Getting Started
 
 To get started, we recommend running the TeaStore in an environment of your choice. We offer three ways of deploying and running the TeaStore:
