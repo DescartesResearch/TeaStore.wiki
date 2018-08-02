@@ -33,9 +33,9 @@ To run the TeaStore with the LIMBO HTTP Load Generator, you must do the followin
 
 ### 2.1.1 Deploying and starting the Load Generator
 
-First choose a load generator machine. Deploy the HTTP Load Generator Jar (download [here](https://se3.informatik.uni-wuerzburg.de/httploadgenerator/tools.descartes.dlim.httploadgenerator/target/httploadgenerator.jar)) on the load generator machine and start it in load generator mode with the _-l_ switch:
+First choose a load generator machine. Deploy the HTTP Load Generator Jar (download [here](https://se3.informatik.uni-wuerzburg.de/httploadgenerator/tools.descartes.dlim.httploadgenerator/target/httploadgenerator.jar)) on the load generator machine and start it in load generator mode with the _loadgenerator_ command:
 
-    $ java -jar httploadgenerator.jar -l
+    $ java -jar httploadgenerator.jar loadgenerator
 
 ### 2.1.2 Create/Download a Load Intensity Profile
 
@@ -57,24 +57,23 @@ To start, download one of our TeaStore request profiles and place it on the dire
 
 We provide these two request scripts:
 
-* [Browse Profile](https://github.com/DescartesResearch/teastore/blob/master/examples/httploadgenerator/teastore_browse.lua): A profile that emulates users browsing the store, adding items to their shopping carts and then discarding the carts. Users place no orders and the database remains unchanged.
-* TODO: The purchase profile is still WIP.
+* [RECOMMENDED: Browse Profile](https://github.com/DescartesResearch/teastore/blob/master/examples/httploadgenerator/teastore_browse.lua): A profile that emulates users browsing the store, adding items to their shopping carts and then discarding the carts. Users place no orders and the database remains unchanged. Use this one as your go-to profile.
+* [Buy Profile](https://github.com/DescartesResearch/TeaStore/blob/development/examples/httploadgenerator/teastore_buy.lua): A profile that emulates users browsing the store and purchasing items. This profile changes the database over time and may thus lead to less stable behavior.
 
 ### 2.1.3 Run the load generator
 
-To run the load generator, place the request definition script, load intensity profile, and _httploadgenerator.jar_ on your director machine and start the _httploadgenerator.jar_ in load generation mode (using the _-l_ switch) on the load generator machine.
+To run the load generator, place the request definition script, load intensity profile, and _httploadgenerator.jar_ on your director machine and start the _httploadgenerator.jar_ in load generation mode (using the _loadgenerator_ command) on the load generator machine.
 
-You can run the test from your director by starting the _httploadgenerator.jar_ in director mode (using the _-d_ switch). A typical start command looks like this:
+You can run the test from your director machine by starting the _httploadgenerator.jar_ in director mode (using the _-director_ command). A typical start command looks like this:
 
-    $ java -jar httploadgenerator.jar -d -s 10.1.1.1 -a ./MYLOADINTENSITYPROFILE.csv -l ./MYREQUESTPROFILE.lua -r 5 -o MYOUTPUTFILENAME.csv -t 256
+    $ java -jar httploadgenerator.jar director -s 10.1.1.1 -a ./MYLOADINTENSITYPROFILE.csv -l ./MYREQUESTPROFILE.lua -o MYOUTPUTFILENAME.csv -t 256
 
-The example uses the following command-line switches (feel free to use the _-h_ switch for help):
+The example uses the following command-line switches (feel free to use the _director -h_ switch for help):
 
-* _-d_ : starts the **d**irector mode (required).
-* _-s_ : specifies the addres**s** of the load generator machine. Use comma separated addresses if you use multiple load generator machines (no whitespaces!).
+* _director_ : starts the **d**irector mode (required).
+* _-s_ : specifies the addres**s** of the load generator machine. Use comma separated addresses if you use multiple load generator machines.
 * _-a_ : specifies the **a**rrival rate file (load intensity profile).
 * _-l_ : specifies the **l**ua user profile script.
-* _-r_ : specifies the **r**andom seed for the exponential distribution that scedules the requests (strongly recommended).
 * _-o_ : specifies the name of the **o**utput result csv file.
 * _-t_ : specifies the number of load generation **t**hreads.
 
