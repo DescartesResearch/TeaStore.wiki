@@ -171,7 +171,7 @@ The TeaStore can be deployed with Kieker Monitoring and AMQP Logging in Kubernet
 `$ kubectl create -f https://raw.githubusercontent.com/DescartesResearch/TeaStore/development/examples/kubernetes/teastore-ribbon-kieker.yaml`
 
 As with the non-instrumented setup, the TeaStore WebUI is exposed using *NodeIP* on Port `30080`, you can access the UI using `http://K8S_NODE_IP:30080/tools.descartes.teastore.webui/`. You can download the logs from `http://K8S_NODE_IP:30081/logs/`, also exposed using *NodeIP*.
-Again, as with the non-instrumented variant, all deployments, pods and services of the instrumentation infrastructure and the TeaStore itself are labeled with the app=teastore label, making it easy to shutdown everything using `kubectl delete pods,deployments,services -l app=teastore`.
+Again, all deployments, pods and services of the instrumentation infrastructure and the TeaStore itself are labeled with the app=teastore label, making it easy to shutdown everything using `kubectl delete pods,deployments,services -l app=teastore`.
 
 You can watch a short demonstration of the TeaStore running in Kubernetes AMQP Logging on **[YouTube](https://www.youtube.com/watch?v=6OcSNrErzGE&feature=youtu.be)**.
 
