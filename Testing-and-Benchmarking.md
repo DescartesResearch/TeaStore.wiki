@@ -160,6 +160,19 @@ Next, start all other services with their respective `docker run` command. We as
 
 The Kieker traces can now be downloaded at [http://10.1.2.21:8081/logs/](http://10.1.2.21:8081/logs/) as a single file containing the monitoring traces for all service instances. To run analysis on the generated Kieker traces, follow the documentation [here](http://eprints.uni-kiel.de/16537/67/kieker-1.12-userguide.pdf).
 
+#### 3.2.1.1 AMQP Logging in Kubernetes
+
+The TeaStore can be deployed with Kieker Monitoring and AMQP Logging in Kubernetes. We provide two Kubernetes yamls to do so. First, the AMQP server must be deployed. It must be online and ready to receive messages when the instrumented TeaStore services are started.
+
+1. To deploy the AMQP server run:  
+`$ kubectl create -f https://raw.githubusercontent.com/DescartesResearch/TeaStore/development/examples/kubernetes/teastore-rabbitmq.yaml`
+
+2. Next, deploy the instrumented variant of the TeaStore:  
+`$ kubectl create -f https://raw.githubusercontent.com/DescartesResearch/TeaStore/development/examples/kubernetes/teastore-ribbon-kieker.yaml`
+
+As with the non-instrumented setup, the TeaStore WebUI is exposed using *NodeIP* on Port `30080`, you can access the UI using `http://K8S_NODE_IP:30080/tools.descartes.teastore.webui/`. You can download the logs from `http://K8S_NODE_IP:30081/logs/`, also exposed using *NodeIP*.
+Again, as with the non-instrumented variant, all deployments, pods and services of the instrumentation infrastructure and the TeaStore itself are labeled with the app=teastore label, making it easy to shutdown everything using `kubectl delete pods,deployments,services -l app=teastore`.
+
 You can watch a short demonstration of the TeaStore running in Kubernetes AMQP Logging on **[YouTube](https://www.youtube.com/watch?v=6OcSNrErzGE&feature=youtu.be)**.
 
 ### 3.2.2 Local Logging
