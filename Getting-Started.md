@@ -35,12 +35,12 @@ http://10.1.1.2:8080/tools.descartes.teastore.webui/
 
 ## 2. Run as Multiple Single Service Containers
 
-Running the TeaStore as single use containers is the recommended way for benchmarking, testing and modelling. The store consists of the registry image, five service images and a pre-configured database image running MariaDB. All images to run the containers are shown below. All containers except `teastore-db` support different environment variables that can be set on container start.  Note that we provide addional information for users intending to run the TeaStore on KUBERNETES [in the next section](#3-run-the-teastore-on-a-kubernetes-cluster).
+Running the TeaStore as single use containers is the recommended way for benchmarking, testing and modelling. The store consists of the registry image, five service images and a pre-configured database image running MariaDB. All images to run the containers are shown below. All containers except `teastore-db` support different environment variables that can be set on container start.  Note that we provide addional information for users intending to run the TeaStore on Kubernetes [in the next section](#3-run-the-teastore-on-a-kubernetes-cluster).
 
 * _REGISTRY\_HOST_ : The host name or IP of the machine running the registry container.
 * _REGISTRY\_PORT_ : The port of the machine running the registry container.
 * _HOST\_NAME_ : The host name or IP of the machine that will be running the container. Uses the OS-provided hostname if unset.
-  * Alternatively: _USE\_POD\_IP_ : Use the Container's (or Pod's) IP as hostname when set to `true` and ignore the _HOST\_NAME_ variable. Use this instead of _HOST\_NAME_ [when deploying in KUBERNETES](#3-run-the-teastore-on-a-kubernetes-cluster).
+  * Alternatively: _USE\_POD\_IP_ : Use the Container's (or Pod's) IP as hostname when set to `true` and ignore the _HOST\_NAME_ variable. Use this instead of _HOST\_NAME_ [when deploying in Kubernetes](#3-run-the-teastore-on-a-kubernetes-cluster).
 * _SERVICE\_PORT_ : The port of the machine that will be running the container and that is published via `-p`. The service will register at the registry using this port.
 * _DB\_HOST_ : The host name or IP of the machine running the database (only needed for persistence service).
 * _DB\_PORT_ : The port the database is bound to (only needed for persistence servcie).
@@ -57,21 +57,21 @@ All TeaStore docker images with their respective environment variables:
 	* Recommended: HOST\_NAME
 * [`descartesresearch/teastore-webui`](https://hub.docker.com/r/descartesresearch/teastore-webui)
 	* Mandatory: REGISTRY\_HOST, REGISTRY\_PORT, SERVICE\_PORT
-	* Recommended: HOST\_NAME (or USE_POD_IP=true in KUBERNETES)
+	* Recommended: HOST\_NAME (or USE_POD_IP=true in Kubernetes)
 	* Optional: PROXY\_NAME, PROXY\_PORT
 * [`descartesresearch/teastore-auth`](https://hub.docker.com/r/descartesresearch/teastore-auth)
 	* Mandatory: REGISTRY\_HOST, REGISTRY\_PORT, SERVICE\_PORT
-	* Recommended: HOST\_NAME (or USE_POD_IP=true in KUBERNETES)
+	* Recommended: HOST\_NAME (or USE_POD_IP=true in Kubernetes)
 * [`descartesresearch/teastore-persistence`](https://hub.docker.com/r/descartesresearch/teastore-persistence)
 	* Mandatory: REGISTRY\_HOST, REGISTRY\_PORT, SERVICE\_PORT, DB\_HOST, DB\_PORT
-	* Recommended: HOST\_NAME (or USE_POD_IP=true in KUBERNETES)
+	* Recommended: HOST\_NAME (or USE_POD_IP=true in Kubernetes)
 * [`descartesresearch/teastore-recommender`](https://hub.docker.com/r/descartesresearch/teastore-recommender)
 	* Mandatory: REGISTRY\_HOST, REGISTRY\_PORT, SERVICE\_PORT
-	* Recommended: HOST\_NAME (or USE_POD_IP=true in KUBERNETES)
+	* Recommended: HOST\_NAME (or USE_POD_IP=true in Kubernetes)
 	* Optional: RECOMMENDER\_RETRAIN\_LOOP\_TIME, RECOMMENDER\_ALGORITHM
 * [`descartesresearch/teastore-image`](https://hub.docker.com/r/descartesresearch/teastore-image)
 	* Mandatory: REGISTRY\_HOST, REGISTRY\_PORT, SERVICE\_PORT
-	* Recommended: HOST\_NAME (or USE_POD_IP=true in KUBERNETES)
+	* Recommended: HOST\_NAME (or USE_POD_IP=true in Kubernetes)
 * [`descartesresearch/teastore-db`](https://hub.docker.com/r/descartesresearch/teastore-db)
 	* _none_
 
@@ -117,6 +117,8 @@ We provide yamls to quickly deploy setups for both variants:
 
 Both variants expose the TeaStore WebUI using _NodeIP_ on Port `30080`, you can access the UI using `http://K8S_NODE_IP:30080/tools.descartes.teastore.webui/`. You can change the way the TeaStore is exposed starting in line 188 in `teastore-ribbon.yaml` and line 241 in `teastore-clusterip.yaml`.
 Note that both variants label all deployments, pods and services with the `app=teastore` label, making it easy to shutdown the entire teastore using `kubectl delete pods,deployments,services -l app=teastore`.
+
+We also provide yamls to run an [instrumented variant of the TeaStore in Kubernetes](Testing-and-Benchmarking#3211-amqp-logging-in-kubernetes)
 
 # Deploy the TeaStore in Java Application Server(s)
 
