@@ -34,3 +34,9 @@ First, build the container by running `docker build`. From the TeaStore Git work
 ```bash
 $ docker build -t teastore-dockerbase utilities/tools.descartes.teastore.dockerbase/
 ```
+
+Next, edit the Dockerfiles of all services and utilities to use this new base container. To do so, exchange the `descartesresearch` group in the `FROM` line of each Dockerfile with the hostname of your private Docker registry. The easiest way to do this without missing any file is using the `sed` command. From the TeaStore Git working directory root run (replace `MYREGISTRY` with your registry's hostname):
+```bash
+$ sed -i "s|.*FROM descartesresearch/|FROM MYREGISTRY/|g" utilities/tools.descartes.teastore.*/Dockerfile
+sed -i "s|.*FROM descartesresearch/|FROM MYREGISTRY/|g" services/tools.descartes.teastore.*/Dockerfile
+```
