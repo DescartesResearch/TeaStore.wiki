@@ -38,5 +38,21 @@ $ docker build -t teastore-dockerbase utilities/tools.descartes.teastore.dockerb
 Next, edit the Dockerfiles of all services and utilities to use this new base container. To do so, exchange the `descartesresearch` group in the `FROM` line of each Dockerfile with the hostname of your private Docker registry. The easiest way to do this without missing any file is using the `sed` command. From the TeaStore Git working directory root run (replace `MYREGISTRY` with your registry's hostname):
 ```bash
 $ sed -i "s|.*FROM descartesresearch/|FROM MYREGISTRY/|g" utilities/tools.descartes.teastore.*/Dockerfile
-sed -i "s|.*FROM descartesresearch/|FROM MYREGISTRY/|g" services/tools.descartes.teastore.*/Dockerfile
+$ sed -i "s|.*FROM descartesresearch/|FROM MYREGISTRY/|g" services/tools.descartes.teastore.*/Dockerfile
+```
+
+### 2.2. Building the Service Containers
+
+Building the service containers is as easy as running `docker build` for each of the services. To do this quickly, run the following line from the TeaStore Git working directory root (replace `MYREGISTRY` with your registry's hostname):
+```bash
+$ for f in services/tools.descartes.teastore.*/Dockerfile; do p=$(echo $f | sed "s|/Dockerfile||"); t=MYREGISTRY/teastore-$(echo $p | sed "s|\S*descartes.teastore.||"); docker build -t $t $p/; done
+```
+
+### 2.1. (Optional) Building the database and docker.all Containers
+
+You shouldn't need to build these containers, as `docker.all` is usually not needed at all and as the `database` container can just be pulled from DockerHub as is. In case you do need to build them just run:
+
+```bash
+$ docker build -t teastore-db utilities/tools.descartes.teastore.database/
+$ docker build -t teastore-all utilities/tools.descartes.teastore.docker.all/
 ```
