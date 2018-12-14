@@ -22,4 +22,15 @@ The TeaStore has three utility and six service containers. Building the utility 
 * `docker.all`: An all-in-one container that bundles all TeaStore services in a single container. This container is mostly intended for new users to try out the TeaStore UI. Since you are thinking about rebuilding the TeaStore, you are well past this point and don't really need it anymore.
 
 The container build order is as follows:
-1. **(Optional)** Build the `dockerbase` container. It is the base container for all service containers and must be built first. However, the services are configured to use the regular `dockerbase` from DockerHub, which is why you can skip building this container unless you changed the underlying TeaStore libraries bundled by it.
+1. **(Optional)** Build the `dockerbase` container. It is the base container for all service containers and must be built first. However, the services are configured to base themselves off of the regular `dockerbase` from DockerHub, which is why you can skip building this container unless you changed the underlying TeaStore libraries bundled by it.
+1. Build the service containers in any order.
+1. **(Optional)** Build the `database` and/or `docker.all` containers, which shouldn't be necessary. You can just use the `database`from DockerHub.
+
+### 2.1. (Optional) Building the dockerbase Container
+
+As stated above, building the `dockerbase` container is optional and only needed if you intend to make changes to some of the TeaStores libraries, such as the *registryclient* or JSON *entities*. Otherwise, the services are pre-configured to just pull the latest `dockerbase` from DockerHub and base themselves off of that one.
+
+First, build the container by running `docker build`. From the TeaStore Git working directory root, the command is as follows:
+```bash
+$ docker build -t teastore-dockerbase utilities/tools.descartes.teastore.dockerbase/
+```
