@@ -298,5 +298,4 @@ Alternatively: right click on the WebUI Project -> "Run as ..." -> Run on Server
 
 ## 3. Database in Development Environment
 
-Per default, the TeaStore looks for a MySQL/MariaDB database on localhost at port 3306. When running in Eclipse, you may choose to configure the Persistence Service to use an in-memory HyperSQL database instead. Do so by deploying the  persistence.xml from the dev resource directory at `src/dev/resources/META-INF` instead of the one in `src/main/resources/META-INF`. The hsql jar shipped in `src/dev/webapp/WEB-INF/lib` should already be automatically deployed when running in Eclipse.
-
+Per default, the TeaStore looks for a MySQL/MariaDB database on localhost at port 3306. When running in Eclipse, the Persistence service is configured to use a temporary in-memory HyperSQL database instead. This is done by setting the Java env variable `inMemoryDB` to `true`. The Persistence service ships with a `context.xml` file in `src/dev/webapp/META-INF` that sets this variable. It is included in Eclipse's deployment assembly to be automatically deployed on the development environment's Tomcat with along the persistence service, enabling the in-memory database.
