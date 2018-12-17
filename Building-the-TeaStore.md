@@ -30,15 +30,14 @@ The container build order is as follows:
 
 As stated above, building the `dockerbase` container is optional and only needed if you intend to make changes to the common startup scripts or database connector JARs. Otherwise, the services are pre-configured to just pull the latest `dockerbase` from DockerHub and base themselves off of that one.
 
-First, build the container by running `docker build`. From the TeaStore Git working directory root, the command is as follows:
+First, build the container by running `docker build`. From the TeaStore Git working directory root, the command is as follows (replace `MYREGISTRY` with your registry's hostname):
 ```bash
-$ docker build -t teastore-dockerbase utilities/tools.descartes.teastore.dockerbase/
+$ docker build -t MYREGISTRY/teastore-base utilities/tools.descartes.teastore.dockerbase/
 ```
 
 Next, edit the Dockerfiles of all services and utilities to use this new base container. To do so, exchange the `descartesresearch` group in the `FROM` line of each Dockerfile with the hostname of your private Docker registry. The easiest way to do this without missing any file is using the `sed` command. From the TeaStore Git working directory root run (replace `MYREGISTRY` with your registry's hostname):
 ```bash
-$ sed -i "s|.*FROM descartesresearch/|FROM MYREGISTRY/|g" utilities/tools.descartes.teastore.*/Dockerfile
-$ sed -i "s|.*FROM descartesresearch/|FROM MYREGISTRY/|g" services/tools.descartes.teastore.*/Dockerfile
+$ sed -i "s|.*FROM descartesresearch/|FROM MYREGISTRY/|g" */tools.descartes.teastore.*/Dockerfile
 ```
 
 ### 2.2. Building the Service Containers
