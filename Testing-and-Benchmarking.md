@@ -132,6 +132,7 @@ The docker containers we provide for all services are already instrumented using
 Collecting the Kieker logs via AMQP is currently the preferred setup. To set up the TeaStore with log collection via AMQP, the regular setup described here is extended by a "RABBITMQ_HOST=X.X.X.X" flag and a preconfigred RabbitMQ container ([descartesresearch/teastore-kieker-rabbitmq])(https://hub.docker.com/r/descartesresearch/teastore-kieker-rabbitmq/). The RABBITMQ_HOST parameter is only required for services that support Kieker monitoring, i.e. WebUI, ImageProvider, Auth, Recommender, and Persistence. To set up an instrumented TeaStore version, first you start a standard registry and database:
 
 `docker run -e "HOST_NAME=10.1.2.3" -e "SERVICE_PORT=10000" -p 10000:8080 -d descartesresearch/teastore-registry`
+
 `docker run -p 3306:3306 -d descartesresearch/teastore-db`
 
 Next, start the preconfigured AMQP server container and expose the required ports:
