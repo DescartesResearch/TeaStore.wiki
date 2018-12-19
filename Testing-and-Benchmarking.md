@@ -113,13 +113,13 @@ For the command-line, the following switches are used:
 If the switch _-l_ is set, the results of the run are stored in the specified file. The default option is the script loops forever. However, a number of loops can be set. Thus, open the script with the JMeter™ GUI, set _Loop Count_, and save. If a finit number of loops is set, the scipt terminates automatically after the last loop.
 
 # 3. Instrumenting the TeaStore
-We provide two ways to monitor the TeaStore. The store can be instrumented manually in code or using an APM tool of your choice. Alternatively, we provide [docker containers](#32-docker-containers-with-kieker) with [Kieker](http://kieker-monitoring.net/) instrumentation. These containers can also be [run in Kubernetes](#3211-amqp-logging-in-kubernetes).
+We provide two ways to monitor the TeaStore. The store can be instrumented manually in code or using an APM tool of your choice. Alternatively, the [docker containers](#32-docker-containers-with-kieker) are already instrumented with [Kieker](http://kieker-monitoring.net/) monitoring, which can be switched on using enviroment variable. These containers can also be [run in Kubernetes](#3211-amqp-logging-in-kubernetes).
 
 ## 3.1 Manual Instrumentation
 To manually instrument the TeaStore with an APM tool follow the instructions to setup the TeaStore in an [application container](https://github.com/DescartesResearch/teastore/wiki/Getting-Started#deploy-the-teastore-in-java-application-servers) or use the docker containers from [here](https://github.com/DescartesResearch/teastore/wiki/Getting-Started#run-teastore-containers-using-docker). Using such a deployment, the TeaStore can be instrumented just like any other application. For further instruction see the documentation of your APM tool.
 
 ## 3.2 Docker containers with Kieker
-We provide docker containers for all services which are already instrumented using [Kieker](http://kieker-monitoring.net/). These containers can be found at:
+The docker containers we provide for all services are already instrumented using [Kieker](http://kieker-monitoring.net/). These containers can be found at:
 
 * [`descartesresearch/teastore-registry-kieker`](https://hub.docker.com/r/descartesresearch/teastore-registry-kieker)
 * [`descartesresearch/teastore-webui-kieker`](https://hub.docker.com/r/descartesresearch/teastore-webui-kieker)
