@@ -119,14 +119,8 @@ We provide two ways to monitor the TeaStore. The store can be instrumented manua
 To manually instrument the TeaStore with an APM tool follow the instructions to setup the TeaStore in an [application container](https://github.com/DescartesResearch/teastore/wiki/Getting-Started#deploy-the-teastore-in-java-application-servers) or use the docker containers from [here](https://github.com/DescartesResearch/teastore/wiki/Getting-Started#run-teastore-containers-using-docker). Using such a deployment, the TeaStore can be instrumented just like any other application. For further instruction see the documentation of your APM tool.
 
 ## 3.2 Docker containers with Kieker
-The docker containers we provide for all services are already instrumented using [Kieker](http://kieker-monitoring.net/). These containers can be found at:
-
-* [`descartesresearch/teastore-registry-kieker`](https://hub.docker.com/r/descartesresearch/teastore-registry-kieker)
-* [`descartesresearch/teastore-webui-kieker`](https://hub.docker.com/r/descartesresearch/teastore-webui-kieker)
-* [`descartesresearch/teastore-auth-kieker`](https://hub.docker.com/r/descartesresearch/teastore-auth-kieker)
-* [`descartesresearch/teastore-persistence-kieker`](https://hub.docker.com/r/descartesresearch/teastore-persistence-kieker)
-* [`descartesresearch/teastore-recommender-kieker`](https://hub.docker.com/r/descartesresearch/teastore-recommender-kieker)
-* [`descartesresearch/teastore-image-kieker`](https://hub.docker.com/r/descartesresearch/teastore-image-kieker)
+The docker containers we provide for all services are already instrumented using [Kieker](http://kieker-monitoring.net/). 
+They can either log to an AMQP server or locally to a File. Both options are discussed in the following.
 
 ### 3.2.1 AMQP Logging
 Collecting the Kieker logs via AMQP is currently the preferred setup. To set up the TeaStore with log collection via AMQP, the regular setup described here is extended by a "RABBITMQ_HOST=X.X.X.X" flag and a preconfigred RabbitMQ container [descartesresearch/teastore-kieker-rabbitmq](https://hub.docker.com/r/descartesresearch/teastore-kieker-rabbitmq/). The RABBITMQ_HOST parameter is only required for services that support Kieker monitoring, i.e. WebUI, ImageProvider, Auth, Recommender, and Persistence. To set up an instrumented TeaStore version, first you start a standard registry and database:
