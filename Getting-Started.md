@@ -114,7 +114,10 @@ We provide two sample docker-compose files:
 Both Variants by default expose the TeaStore WebUI on port `8080` allowing access to the WebUI under `localhost:8080/tools.descartes.teastore.webui/`.
 See [Section Testing and Benchmarking](Testing-and-Benchmarking#3-instrumenting-the-teastore) for details regarding Kieker monitoring.
 
-Of course, the same environment variables described in the [previous section](#2run-as-multiple-single-service-containers) can be used in the docker-compose file as well.
+Of course, the same environment variables described in the [previous section](#2-run-as-multiple-single-service-containers) can be used in the docker-compose file as well.
+
+To shutdown the containers that were started with docker-compose run:
+`docker-compose -f DOCKER_COMPOSE_FILE down`
 
 ## 4. Run the TeaStore on a Kubernetes Cluster
 The TeaStore Docker containers can be used in a Kubernetes Setup. In general, we see two ways of configuring TeaStore on Kubernetes:
@@ -124,7 +127,7 @@ The TeaStore Docker containers can be used in a Kubernetes Setup. In general, we
 
 We see the following benefits and drawbacks of both methods: (1) Using Ribbon in Kubernetes emulates the communication and performance of a non-Kubernetes setup, enhancing comparability. Therefore, we recommend this option. (2) Using _ClusterIP_ enables use and instrumentation of internal Kubernetes load balancing, which is useful for tests and research focussing on these aspects. It is noteworthy that the second option "tricks" the TeaStore registry into thinking that only a single instance of each service is present. The TeaStore's service status report page will not provide correct results in this case.
 
-We provide yamls to quickly deploy setups for both variants:
+We provide sample manifests to quickly deploy setups for both variants:
 
   1. To deploy TeaStore using the client side load Balancer Ribbon use:  
      `kubectl create -f https://raw.githubusercontent.com/DescartesResearch/TeaStore/master/examples/kubernetes/teastore-ribbon.yaml`
