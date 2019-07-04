@@ -6,6 +6,10 @@ The TeaStore's build is split into two parts:
 1. Building the Java WAR archives using Maven
 1. Building the Docker containers
 
+# Setup the Development Environment
+
+# Building the TeaStore
+
 ## 1. Building the Java WAR
 
 The Java code is built using Maven. To build it, go to the TeaStore Git working directory root and run:
