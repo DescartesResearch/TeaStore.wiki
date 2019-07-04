@@ -195,4 +195,4 @@ Teastore offers the possibility to log the values of method call parameters as w
 This feature works with both file and amqp logging. This feature is currently in beta, so let us know if anything breaks.
 
 ## 3.3 OpenTracing with Kubernetes and Istio
-The TeaStore supports OpenTracing when used in a Kubernetes Cluster that uses Istio as service mesh installed.
+The TeaStore supports OpenTracing when used in a Kubernetes Cluster that uses Istio as service mesh.
