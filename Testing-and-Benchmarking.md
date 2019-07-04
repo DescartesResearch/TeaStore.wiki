@@ -193,3 +193,6 @@ Teastore offers the possibility to log the values of method call parameters as w
 	docker run -v /home/myUserName/myFolder:/kieker/logs/ -e "LOG_PARAMETERS=true" -e "LOG_TO_FILE=true" -e "REGISTRY_HOST=10.1.2.3" -e "REGISTRY_PORT=10000" -e "HOST_NAME=10.1.2.30" -e "SERVICE_PORT=4444" -e "DB_HOST=10.1.2.20" -e "DB_PORT=3306" -p 4444:8080 -d descartesresearch/teastore-persistence
 
 This feature works with both file and amqp logging. This feature is currently in beta, so let us know if anything breaks.
+
+## 3.3 OpenTracing with Kubernetes and Istio
+The TeaStore supports OpenTracing when used in a Kubernetes Cluster that uses Istio as service mesh installed.
