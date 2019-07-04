@@ -3,7 +3,6 @@ To get started, we recommend running the TeaStore in an environment of your choi
 * [Run TeaStore Container(s) using Docker](#run-teastore-containers-using-docker) (Recommended)
   * Run as a Single Container
   * Run as Multiple Single Service Containers
-  * Run the TeaStore using Docker Compose
   * Run the TeaStore on a Kubernetes Cluster
 * [Deploy the TeaStore in one or several Java Application Server(s)](#deploy-the-teastore-in-java-application-servers)
 * [Setup and run the TeaStore Development Environment](#setup-and-run-the-teastore-development-environment)
@@ -36,7 +35,7 @@ http://10.1.1.2:8080/tools.descartes.teastore.webui/
 
 ## 2. Run as Multiple Single Service Containers
 
-Running the TeaStore as single use containers is the recommended way for benchmarking, testing and modelling. The store consists of the registry image, five service images and a pre-configured database image running MariaDB. All images to run the containers are shown below. All containers except `teastore-db` support different environment variables that can be set on container start. Instead of running each service with a seperate `docker run`, we also provide sample docker-compose files [in the next section](#3-run-the-teastore-using-docker-compose). Note that we provide additional information for users intending to run the TeaStore on Kubernetes [in section 4](#4-run-the-teastore-on-a-kubernetes-cluster).
+Running the TeaStore as single use containers is the recommended way for benchmarking, testing and modelling. The store consists of the registry image, five service images and a pre-configured database image running MariaDB. All images to run the containers are shown below. All containers except `teastore-db` support different environment variables that can be set on container start.  Note that we provide addional information for users intending to run the TeaStore on Kubernetes [in the next section](#3-run-the-teastore-on-a-kubernetes-cluster).
 
 * _REGISTRY\_HOST_ : The host name or IP of the machine running the registry container.
 * _REGISTRY\_PORT_ : The port of the machine running the registry container.
@@ -101,22 +100,7 @@ Note that this example does not configure the _PROXY\_NAME_ and _PROXY\_PORT_ va
 
 A new setup may have some common issues, due to JVM and OS configuration. Known issues are documented in the [Troubleshooting](Troubleshooting) page.
 
-## 3. Run the TeaStore using Docker Compose
-The multiple single container setup is suitable for to be used with Docker Compose as well.
-One advantage of using docker-compose is the easy setup of internal networks. This allows the services to communicate with each other using hostnames defined as the service name in the docker-compose file.
-
-We provide two sample docker-compose files:
- 1. To deploy the TeaStore with Kieker monitoring enabled use:
-`docker-compose -f docker-compose_kieker.yaml up -d`
- 2. To deploy the TeaStore without Kieker use:
-`docker-compose -f docker-compose_default.yaml up -d`
-
-Both Variants by default expose the TeaStore WebUI on port `8080` allowing access to the WebUI under `localhost:8080/tools.descartes.teastore.webui/`.
-See [Section Testing and Benchmarking](Testing-and-Benchmarking#3-instrumenting-the-teastore) for details regarding Kieker monitoring.
-
-Of course, the same environment variables described in the [previous section](#2run-as-multiple-single-service-containers) can be used in the docker-compose file as well.
-
-## 4. Run the TeaStore on a Kubernetes Cluster
+## 3. Run the TeaStore on a Kubernetes Cluster
 The TeaStore Docker containers can be used in a Kubernetes Setup. In general, we see two ways of configuring TeaStore on Kubernetes:
 
   1. Configure Kubernetes to deploy the TeaStore pods, but have pods resolve each other and communicate directly using Ribbon (the client side load balancer provided inside each TeaStore service instance).
