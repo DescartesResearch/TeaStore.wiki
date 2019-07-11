@@ -49,6 +49,10 @@ In theory, the TeaStore can be instrumented with any application monitoring solu
 
 For using an application monitoring solution, we recommend using [Kieker](http://kieker-monitoring.net). We provide pre-packaged Docker containers already running Kieker alongside the TeaStore. You can find a description of how to run and use them in our [section on instrumentation](Testing-and-Benchmarking#32-docker-containers-with-kieker).
 
+In certain setups the TeaStore has out-of-the-box support for OpenTracing application monitoring.
+Specifically, when deploying the TeaStore in a Kubernetes cluster, that has [Istio](https://istio.io/) installed as _Service Mesh_, traces are generated and collected by Istio.
+Of course, for this to work the tracing capabilities in the Istio installation have to be enabled.
+
 ## Cite Us
 
 If you use the TeaStore please consider citing us in your work:
