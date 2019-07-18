@@ -6,13 +6,7 @@ The TeaStore's build is split into two parts:
 1. Building the Java WAR archives using Maven
 1. Building the Docker containers
 
-# Setup and Run the TeaStore Development Environment
-
-The TeaStore is developed using the Eclipse IDE and built using Maven. Following, we describe how to setup an Eclipse development environment and Tomcat 8.5 Container for developing, running, and testing the TeaStore.
-
-**Small warning**: When importing the projects into Eclipse and deploying them on the Tomcat, Eclipse tends to modify some of the setting files and break the projects. If that happens, replace all modified files with the HEAD, clean the projects and restart Eclipse (a lot).
-
-## 1. Directory Structure
+# Directory Structure
 
 We structure all projects in the following categories
 (and corresponding directories):
@@ -34,79 +28,51 @@ We structure all projects in the following categories
     * Utilities for Docker images and image creation include the database Docker image at _tools.descartes.teastore.database_, the base Docker image at _tools.descartes.teastore.dockerbase_, the combined Docker image at _tools.descartes.teastore.docker.all_, and a memory configurator utility for Docker at _tools.descartes.teastore.dockermemoryconfigurator_. The use of these projects is optional.
     * Utility projects for the Kieker instrumentation include _tools.descartes.teastore.kieker_, which contains the base image for instrumented services, and _tools.descartes.teastore.kieker.rabbitmq_, which contains the Docker image for our Kieker monitoring data aggregator. The use of these projects is optional.
 
-## 2. Setting up required Software
+# Setup a TeaStore development environment using Docker
+This section describes our recommended setup to develop the TeaStore.
+You will at least need the following software:
 
-* Recommended IDE is Eclipse JavaEE Edition:
-http://www.eclipse.org/downloads/packages/eclipse-ide-java-ee-developers/oxygenr  
-Download and install as usual.
-    * Note: You MUST configure your Eclipse to use a __Java 8 JDK__ as default Java
-      environment. A JRE will not work with Maven.
-* Development also requires a Servlet Container / Application Server. We
-recommend Tomcat 8.5. Eclipse must be configured to run with Tomcat (see below).
+- Working Maven installation
+- Docker
+- Git
 
-### 2.1 Setup Tomcat
+1. If not already done, use the following command to clone the repository:
 
-* Download the latest Tomcat 8.5 from the tomcat website:
-http://tomcat.apache.org/download-80.cgi
-* Extract to a directory of your choice
-* In Eclipse
-    * Window -> Show View -> Servers
-    * Right click in server view -> New -> Server
-    * In the list select "Tomcat v8.5 Server", host name and Server name must
-      remain at default values:  
-    Server's host name: "localhost"  
-    Server name: "Tomcat v8.5 Server at localhost"
-    * click "Next"
-    * Select your tomcat directory for "Tomcat installation directory", as JRE
-      select "Workbench default JRE"
-    * click "Next"
-    * Skip adding any projects to the server for now.
-    * "Finish"
+```bash
+$ git clone https://github.com/DescartesResearch/TeaStore.git
+```
 
-### 2.2 Deploy Application on Tomcat in Eclipse
+2. Open the local project with a code editor of your choice
+3. After you are finished with your changes, build the whole project using the following command:
 
-For this step, all applications must have been imported into the Eclipse
-workspace.
+```bash
+$ mvn clean install
+```
+Alternatively, if you want to skip the tests to shorten build time use the following:
 
-All regular "Jar" (_interfaces_ and _utilities_) projects must
-have been imported into Eclipse. Once that is achieved, we can add the
-web-projects (_services_) to tomcat.
+```bash
+$ mvn clean install -DskipTests
+```
 
-* Add the services to the server:
-    * In the Servers View right click on the Tomcat server
-      -> "Add and Remove..."
-    * Select all avalable _tools.descartes.teastore projects_ and click
-      "Add All >>"
-    * Click "Finish"; You may have to "clean", "publish"
-      and/or restart the server
+4. To build all docker images in one go we provide a simple script found under `examples/docker_build.sh`.
+For more details on building the TeaStore, see [Building the TeaStore](#building-the-teastore).
+The script can be used as follows:
+```bash
+$ cd examples/
+$ ./docker_build.sh -r some-registry-name
+```
 
-### 2.3 Install CheckStyle ###
+Changing directory to the `examples/` folder is important, since the script is working with relative paths.
 
-Install Checkstyle into your Eclipse. You can find it here (Browser Link):
-http://eclipse-cs.sourceforge.net/
+5. To deploy all services at once, we strongly recommend the use of docker-compose.
+We provide some sample docker-compose files found under `examples/docker/docker-compose_default.yaml` and `examples/docker/docker-compose_kieker.yaml`. 
+See [Run the TeaStore using Docker Compose](Getting-Started#3-run-the-teastore-using-docker-compose) for more information regarding docker-compose. 
+Assuming you want the "default" setup, run the following command:
+```bash
+$ docker-compose -f .examples/docker/docker-compose_default.yaml up -d
+```
 
-The TeaStore uses the well-established and SPEC RG approved
-LIMBO-Checkstyle. It is located in the root directory of the TeaStore
-Git repository. To add it to your Eclipse:
-
-* Window -> Preferences -> Checkstyle
-* New...
-* As Type, select _External Configuration File_, enter a name of your choice,
-  as the Location select the _limbo_checkstyle.xml_ in the teastore's Git root
-* "Ok"
-* Select the newly added checkstyle in the list and click "Set as Default"
-* "Ok"
-
-### 2.4 Access the WebUI from Eclipse ###
-
-Start the tomcat, the WebUI should be at:
-http://localhost:8080/tools.descartes.teastore.webui/
-
-Alternatively: right click on the WebUI Project -> "Run as ..." -> Run on Server
-
-## 3. Database in Development Environment
-
-Per default, the TeaStore looks for a MySQL/MariaDB database on localhost at port 3306. When running in Eclipse, the Persistence service is configured to use a temporary in-memory HyperSQL database instead. This is done by setting the Java env variable `inMemoryDB` to `true`. The Persistence service ships with a `context.xml` file in `src/dev/webapp/META-INF` that sets this variable. It is included in Eclipse's deployment assembly to be automatically deployed on the development environment's Tomcat with along the persistence service, enabling the in-memory database.
+6. Access the WebUI under [http://localhost:8080/tools.descartes.teastore.webui/](http://localhost:8080/tools.descartes.teastore.webui/)
 
 # Building the TeaStore
 
@@ -159,3 +125,83 @@ You shouldn't need to build these containers, as `docker.all` is usually not nee
 $ docker build -t teastore-db utilities/tools.descartes.teastore.database/
 $ docker build -t teastore-all utilities/tools.descartes.teastore.docker.all/
 ```
+
+# Setup and Run the TeaStore Development Environment with Eclipse and Tomcat
+
+The TeaStore is developed using the Eclipse IDE and built using Maven. Following, we describe how to setup an Eclipse development environment and Tomcat 8.5 Container for developing, running, and testing the TeaStore.
+
+**Small warning**: When importing the projects into Eclipse and deploying them on the Tomcat, Eclipse tends to modify some of the setting files and break the projects. If that happens, replace all modified files with the HEAD, clean the projects and restart Eclipse (a lot).
+
+## 1. Setting up required Software
+
+* Recommended IDE is Eclipse JavaEE Edition:
+http://www.eclipse.org/downloads/packages/eclipse-ide-java-ee-developers/oxygenr  
+Download and install as usual.
+    * Note: You MUST configure your Eclipse to use a __Java 8 JDK__ as default Java
+      environment. A JRE will not work with Maven.
+* Development also requires a Servlet Container / Application Server. We
+recommend Tomcat 8.5. Eclipse must be configured to run with Tomcat (see below).
+
+### 1.1 Setup Tomcat
+
+* Download the latest Tomcat 8.5 from the tomcat website:
+http://tomcat.apache.org/download-80.cgi
+* Extract to a directory of your choice
+* In Eclipse
+    * Window -> Show View -> Servers
+    * Right click in server view -> New -> Server
+    * In the list select "Tomcat v8.5 Server", host name and Server name must
+      remain at default values:  
+    Server's host name: "localhost"  
+    Server name: "Tomcat v8.5 Server at localhost"
+    * click "Next"
+    * Select your tomcat directory for "Tomcat installation directory", as JRE
+      select "Workbench default JRE"
+    * click "Next"
+    * Skip adding any projects to the server for now.
+    * "Finish"
+
+### 1.2 Deploy Application on Tomcat in Eclipse
+
+For this step, all applications must have been imported into the Eclipse
+workspace.
+
+All regular "Jar" (_interfaces_ and _utilities_) projects must
+have been imported into Eclipse. Once that is achieved, we can add the
+web-projects (_services_) to tomcat.
+
+* Add the services to the server:
+    * In the Servers View right click on the Tomcat server
+      -> "Add and Remove..."
+    * Select all avalable _tools.descartes.teastore projects_ and click
+      "Add All >>"
+    * Click "Finish"; You may have to "clean", "publish"
+      and/or restart the server
+
+### 1.3 Install CheckStyle ###
+
+Install Checkstyle into your Eclipse. You can find it here (Browser Link):
+http://eclipse-cs.sourceforge.net/
+
+The TeaStore uses the well-established and SPEC RG approved
+LIMBO-Checkstyle. It is located in the root directory of the TeaStore
+Git repository. To add it to your Eclipse:
+
+* Window -> Preferences -> Checkstyle
+* New...
+* As Type, select _External Configuration File_, enter a name of your choice,
+  as the Location select the _limbo_checkstyle.xml_ in the teastore's Git root
+* "Ok"
+* Select the newly added checkstyle in the list and click "Set as Default"
+* "Ok"
+
+### 1.4 Access the WebUI from Eclipse ###
+
+Start the tomcat, the WebUI should be at:
+http://localhost:8080/tools.descartes.teastore.webui/
+
+Alternatively: right click on the WebUI Project -> "Run as ..." -> Run on Server
+
+## 2. Database in Development Environment
+
+Per default, the TeaStore looks for a MySQL/MariaDB database on localhost at port 3306. When running in Eclipse, the Persistence service is configured to use a temporary in-memory HyperSQL database instead. This is done by setting the Java env variable `inMemoryDB` to `true`. The Persistence service ships with a `context.xml` file in `src/dev/webapp/META-INF` that sets this variable. It is included in Eclipse's deployment assembly to be automatically deployed on the development environment's Tomcat with along the persistence service, enabling the in-memory database.
