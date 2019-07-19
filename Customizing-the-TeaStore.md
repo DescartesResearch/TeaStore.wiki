@@ -48,7 +48,7 @@ $ git clone https://github.com/DescartesResearch/TeaStore.git
 ```bash
 $ mvn clean install
 ```
-    Alternatively, if you want to skip the tests to shorten build time use the following:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Alternatively, if you want to skip the tests to shorten build time use the following:
 
 ```bash
 $ mvn clean install -DskipTests
