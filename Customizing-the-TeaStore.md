@@ -48,7 +48,7 @@ $ git clone https://github.com/DescartesResearch/TeaStore.git
 ```bash
 $ mvn clean install
 ```
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Alternatively, if you want to skip the tests to shorten build time use the following:
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Alternatively, if you want to skip the tests to shorten build time use the following:
 
 ```bash
 $ mvn clean install -DskipTests
@@ -62,7 +62,7 @@ $ cd examples/
 $ ./docker_build.sh -r some-registry-name
 ```
 
-Changing directory to the `examples/` folder is important, since the script is working with relative paths.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Changing directory to the `examples/` folder is important, since the script is working with relative paths.
 
 5. To deploy all services at once, we strongly recommend the use of docker-compose.
 We provide some sample docker-compose files found under `examples/docker/docker-compose_default.yaml` and `examples/docker/docker-compose_kieker.yaml`. 
