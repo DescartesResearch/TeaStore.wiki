@@ -6,7 +6,7 @@ The TeaStore's build is split into two parts:
 1. Building the Java WAR archives using Maven
 1. Building the Docker containers
 
-# Setup a TeaStore development environment using Docker
+# Development Workflow using Docker
 This section describes our recommended setup to develop the TeaStore.
 You will at least need the following software:
 
