@@ -62,7 +62,7 @@ $ cd examples/
 $ ./docker_build.sh -r some-registry-name
 ```
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Changing directory to the `examples/` folder is important, since the script is working with relative paths.
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Changing directory to the `examples/` folder is important, since the script uses relative paths.
 
 5. To deploy all services at once, we strongly recommend the use of docker-compose.
 We provide some sample docker-compose files found under `examples/docker/docker-compose_default.yaml` and `examples/docker/docker-compose_kieker.yaml`. 
