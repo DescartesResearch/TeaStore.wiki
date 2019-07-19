@@ -6,28 +6,6 @@ The TeaStore's build is split into two parts:
 1. Building the Java WAR archives using Maven
 1. Building the Docker containers
 
-# Directory Structure
-
-We structure all projects in the following categories
-(and corresponding directories):
-
-* _services_: all services build to WARs, they are deployed on an application
-  server (Tomcat 8.5 in the dev environment)
-    * _tools.descartes.teastore.webui_: WebUI Service
-    * _tools.descartes.teastore.auth_: Authentication Service
-    * _tools.descartes.teastore.recommender_: Recommender Service
-    * _tools.descartes.teastore.persistence_: Persistence Provider Service
-    * _tools.descartes.teastore.image_: Image Provider Service
-    * _tools.descartes.teastore.registry_: Registry
-* _interfaces_: build to Jars, services depend on them
-    * _tools.descartes.teastore.entities_: Entities that are passed between
-      services
-* _utilities_: build to Jars, services depend on them
-    * _tools.descartes.teastore.registryclient_: Common client logic for
-      communicating with the registry, client side load balancer, and default REST endpoints and clients
-    * Utilities for Docker images and image creation include the database Docker image at _tools.descartes.teastore.database_, the base Docker image at _tools.descartes.teastore.dockerbase_, the combined Docker image at _tools.descartes.teastore.docker.all_, and a memory configurator utility for Docker at _tools.descartes.teastore.dockermemoryconfigurator_. The use of these projects is optional.
-    * Utility projects for the Kieker instrumentation include _tools.descartes.teastore.kieker_, which contains the base image for instrumented services, and _tools.descartes.teastore.kieker.rabbitmq_, which contains the Docker image for our Kieker monitoring data aggregator. The use of these projects is optional.
-
 # Setup a TeaStore development environment using Docker
 This section describes our recommended setup to develop the TeaStore.
 You will at least need the following software:
@@ -73,6 +51,30 @@ $ docker-compose -f .examples/docker/docker-compose_default.yaml up -d
 ```
 
 6. Access the WebUI under [http://localhost:8080/tools.descartes.teastore.webui/](http://localhost:8080/tools.descartes.teastore.webui/)
+
+
+# Directory Structure
+
+We structure all projects in the following categories
+(and corresponding directories):
+
+* _services_: all services build to WARs, they are deployed on an application
+  server (Tomcat 8.5 in the dev environment)
+    * _tools.descartes.teastore.webui_: WebUI Service
+    * _tools.descartes.teastore.auth_: Authentication Service
+    * _tools.descartes.teastore.recommender_: Recommender Service
+    * _tools.descartes.teastore.persistence_: Persistence Provider Service
+    * _tools.descartes.teastore.image_: Image Provider Service
+    * _tools.descartes.teastore.registry_: Registry
+* _interfaces_: build to Jars, services depend on them
+    * _tools.descartes.teastore.entities_: Entities that are passed between
+      services
+* _utilities_: build to Jars, services depend on them
+    * _tools.descartes.teastore.registryclient_: Common client logic for
+      communicating with the registry, client side load balancer, and default REST endpoints and clients
+    * Utilities for Docker images and image creation include the database Docker image at _tools.descartes.teastore.database_, the base Docker image at _tools.descartes.teastore.dockerbase_, the combined Docker image at _tools.descartes.teastore.docker.all_, and a memory configurator utility for Docker at _tools.descartes.teastore.dockermemoryconfigurator_. The use of these projects is optional.
+    * Utility projects for the Kieker instrumentation include _tools.descartes.teastore.kieker_, which contains the base image for instrumented services, and _tools.descartes.teastore.kieker.rabbitmq_, which contains the Docker image for our Kieker monitoring data aggregator. The use of these projects is optional.
+
 
 # Building the TeaStore
 
