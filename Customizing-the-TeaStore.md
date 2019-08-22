@@ -38,7 +38,7 @@ For more details on building the TeaStore, see [Building the TeaStore](#building
 The script can be used as follows:
 ```bash
 $ cd examples/
-$ ./docker_build.sh -r some-registry-name
+$ ./docker_build.sh
 ```
 
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Changing directory to the `examples/` folder is important, since the script uses relative paths.
@@ -48,7 +48,7 @@ We provide some sample docker-compose files found under `examples/docker/docker-
 See [Run the TeaStore using Docker Compose](Getting-Started#3-run-the-teastore-using-docker-compose) for more information regarding docker-compose. 
 Assuming you want the "default" setup, run the following command:
 ```bash
-$ docker-compose -f .examples/docker/docker-compose_default.yaml up -d
+$ docker-compose -f ./examples/docker/docker-compose_default.yaml up -d
 ```
 
 6. Access the WebUI under [http://localhost:8080/tools.descartes.teastore.webui/](http://localhost:8080/tools.descartes.teastore.webui/)
