@@ -13,6 +13,7 @@ You will at least need the following software:
 - Working Maven installation
 - Docker
 - Git
+- JDK 8
 
 1. If not already done, use the following command to clone the repository:
 
