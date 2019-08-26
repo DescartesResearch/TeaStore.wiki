@@ -22,11 +22,11 @@ You can run the TeaStore in a single container, requiring only an external datab
 
 To set up the database, install it manually or run our TeaStore database container (recommended and easiest way):
 
-`docker run -p 3306:3306 -d descartesresearch/teastore-db`
+`docker run -p 3306:3306 -d --name teastore-db descartesresearch/teastore-db`
 
 Next, start the *teastore-all* container and pass the address of the database as an environment variable. E.g., if the database runs on a host with the IP 10.1.1.1, start it as follows:
 
-`docker run -e "DB_HOST=10.1.1.1" -p 8080:8080 -d descartesresearch/teastore-all`
+`docker run -e "DB_HOST=teastore-db" -p 8080:8080 -d --link teastore-db:teastore-db --name teastore-all descartesresearch/teastore-all`
 
 Note: The _DB\_HOST_ environment variable **must not be "localhost" or "127.0.0.1"**. We recommend using the host machine's host name or externally accessible IP when running the database on the same machine as the TeaStore container.
 
