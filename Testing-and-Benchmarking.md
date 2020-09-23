@@ -33,7 +33,7 @@ To run the TeaStore with the LIMBO HTTP Load Generator, you must do the followin
 
 ### 2.1.1 Deploying and starting the Load Generator
 
-First choose a load generator machine. Deploy the HTTP Load Generator Jar (download [here](https://se3.informatik.uni-wuerzburg.de/httploadgenerator/tools.descartes.dlim.httploadgenerator/target/httploadgenerator.jar)) on the load generator machine and start it in load generator mode with the _loadgenerator_ command:
+First choose a load generator machine. Deploy the HTTP Load Generator Jar (download [here](https://github.com/DescartesResearch/TeaStore/wiki/Testing-and-Benchmarking#21-limbo-http-load-generator)) on the load generator machine and start it in load generator mode with the _loadgenerator_ command:
 
     $ java -jar httploadgenerator.jar loadgenerator
 
