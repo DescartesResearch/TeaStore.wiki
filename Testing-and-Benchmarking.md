@@ -194,5 +194,8 @@ Teastore offers the possibility to log the values of method call parameters as w
 
 This feature works with both file and amqp logging. This feature is currently in beta, so let us know if anything breaks.
 
+### 3.2.4 Modifying Kieker
+In Java 11, the loading of dependencies such as the RabbitMQ client at runtime does not work anymore. TeaStore uses custom kieker packages compiled from source packed with the RabbitMQ client dependency to be able to use AMQP. To use your own kieker package with the Java 11 TeaStore, add `aspectJarConfig "com.rabbitmq:amqp-client:5.13.0"` to the `build.gradle` file of your [kieker reposiroty](https://github.com/kieker-monitoring/kieker).
+
 ## 3.3 OpenTracing with Kubernetes and Istio
 The TeaStore supports OpenTracing when used in a Kubernetes Cluster that uses Istio as service mesh.
